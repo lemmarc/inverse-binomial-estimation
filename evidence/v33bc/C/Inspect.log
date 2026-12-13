@@ -1,0 +1,188 @@
+@Lemmarc.D001.countParameter_contact_of_eq : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ {p₁ p₂ c : ℝ},
+      0 < p₁ →
+        p₁ < p₂ →
+          p₂ < 1 →
+            0 < c →
+              ∀ {L : ℝ → ℝ},
+                ConvexOn ℝ (Set.Ioi 0) L →
+                  MeasureTheory.Integrable (L ∘ Lemmarc.D001.inverseCountPayoff j p₁ c)
+                      (Lemmarc.D001.V31.countMeasure j p₁) →
+                    ∫ (k : ℕ), L (Lemmarc.D001.inverseCountPayoff j p₂ c k) ∂Lemmarc.D001.V31.countMeasure j p₂ =
+                        ∫ (k : ℕ), L (Lemmarc.D001.inverseCountPayoff j p₁ c k) ∂Lemmarc.D001.V31.countMeasure j p₁ →
+                      ∃ a b,
+                        (∀ x ∈ Set.Ioi 0, a * x + b ≤ L x) ∧
+                          ∀ (n : ℕ),
+                            L (Lemmarc.D001.inverseCountPayoff j p₁ c n) =
+                              a * Lemmarc.D001.inverseCountPayoff j p₁ c n + b
+'Lemmarc.D001.countParameter_contact_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.stoppedPayoff_mem_Ioc : ∀ {j : ℕ},
+  1 ≤ j → ∀ {p c : ℝ}, 0 < p → 0 < c → ∀ (ω : ℕ → Bool), Lemmarc.D001.stoppedPayoff j p c ω ∈ Set.Ioc 0 (c / (p * ↑j))
+'Lemmarc.D001.stoppedPayoff_mem_Ioc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.inverseBinomial_parameter_eq_iff_affine : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ {p₁ p₂ c : ℝ},
+      0 < p₁ →
+        p₁ < p₂ →
+          p₂ < 1 →
+            0 < c →
+              ∀ {L : ℝ → ℝ},
+                ConvexOn ℝ (Set.Ioi 0) L →
+                  MeasureTheory.Integrable (L ∘ Lemmarc.D001.stoppedPayoff j p₁ c)
+                      (Lemmarc.D001.bernoulliPathMeasure p₁) →
+                    (∫ (ω : ℕ → Bool), L (Lemmarc.D001.stoppedPayoff j p₂ c ω) ∂Lemmarc.D001.bernoulliPathMeasure p₂ =
+                        ∫ (ω : ℕ → Bool),
+                          L (Lemmarc.D001.stoppedPayoff j p₁ c ω) ∂Lemmarc.D001.bernoulliPathMeasure p₁ ↔
+                      ∃ a b, ∀ x ∈ Set.Ioc 0 (c / (p₁ * ↑j)), L x = a * x + b)
+'Lemmarc.D001.inverseBinomial_parameter_eq_iff_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.inverseBinomial_parameter_lt_iff_not_affine : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ {p₁ p₂ c : ℝ},
+      0 < p₁ →
+        p₁ < p₂ →
+          p₂ < 1 →
+            0 < c →
+              ∀ {L : ℝ → ℝ},
+                ConvexOn ℝ (Set.Ioi 0) L →
+                  MeasureTheory.Integrable (L ∘ Lemmarc.D001.stoppedPayoff j p₁ c)
+                      (Lemmarc.D001.bernoulliPathMeasure p₁) →
+                    (∫ (ω : ℕ → Bool), L (Lemmarc.D001.stoppedPayoff j p₂ c ω) ∂Lemmarc.D001.bernoulliPathMeasure p₂ <
+                        ∫ (ω : ℕ → Bool),
+                          L (Lemmarc.D001.stoppedPayoff j p₁ c ω) ∂Lemmarc.D001.bernoulliPathMeasure p₁ ↔
+                      ¬∃ a b, ∀ x ∈ Set.Ioc 0 (c / (p₁ * ↑j)), L x = a * x + b)
+'Lemmarc.D001.inverseBinomial_parameter_lt_iff_not_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.stopLoss_convexOn : ∀ (h : ℝ), ConvexOn ℝ (Set.Ioi 0) (Lemmarc.D001.stopLoss h)
+'Lemmarc.D001.stopLoss_convexOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.stopLoss_eq_zero_of_le : ∀ {x h : ℝ}, x ≤ h → Lemmarc.D001.stopLoss h x = 0
+'Lemmarc.D001.stopLoss_eq_zero_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.stopLoss_integrable : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ] {f : Ω → ℝ},
+  MeasureTheory.Integrable f μ → ∀ (h : ℝ), MeasureTheory.Integrable (Lemmarc.D001.stopLoss h ∘ f) μ
+'Lemmarc.D001.stopLoss_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.stopLoss_affine_Ioc_iff : ∀ {h M : ℝ},
+  0 < h → ((∃ u v, ∀ x ∈ Set.Ioc 0 M, Lemmarc.D001.stopLoss h x = u * x + v) ↔ M ≤ h)
+'Lemmarc.D001.stopLoss_affine_Ioc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.asymmAbsLoss_eq_affine_add_stopLoss : ∀ (a b x : ℝ),
+  Lemmarc.D001.asymmAbsLoss a b x = a * (1 - x) + (a + b) * Lemmarc.D001.stopLoss 1 x
+'Lemmarc.D001.asymmAbsLoss_eq_affine_add_stopLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.asymmAbsLoss_convexOn : ∀ {a b : ℝ},
+  0 ≤ a → 0 ≤ b → ConvexOn ℝ (Set.Ioi 0) (Lemmarc.D001.asymmAbsLoss a b)
+'Lemmarc.D001.asymmAbsLoss_convexOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.asymmAbsLoss_integrable : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ] {f : Ω → ℝ},
+  MeasureTheory.Integrable f μ → ∀ (a b : ℝ), MeasureTheory.Integrable (Lemmarc.D001.asymmAbsLoss a b ∘ f) μ
+'Lemmarc.D001.asymmAbsLoss_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.asymmAbsLoss_integral : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {f : Ω → ℝ},
+  MeasureTheory.Integrable f μ →
+    ∀ (a b : ℝ),
+      ∫ (x : Ω), Lemmarc.D001.asymmAbsLoss a b (f x) ∂μ =
+        a * (1 - ∫ (x : Ω), f x ∂μ) + (a + b) * ∫ (x : Ω), Lemmarc.D001.stopLoss 1 (f x) ∂μ
+'Lemmarc.D001.asymmAbsLoss_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.asymmAbsLoss_affine_Ioc_iff : ∀ {a b M : ℝ},
+  0 < a → 0 < b → ((∃ u v, ∀ x ∈ Set.Ioc 0 M, Lemmarc.D001.asymmAbsLoss a b x = u * x + v) ↔ M ≤ 1)
+'Lemmarc.D001.asymmAbsLoss_affine_Ioc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.mendo_absoluteRisk_comparison : ∀ {j : ℕ} (hj : 1 ≤ j) {p₁ p₂ : ℝ},
+  0 < p₁ →
+    p₁ < p₂ →
+      p₂ < 1 →
+        Lemmarc.D001.mendoAbsoluteRisk j hj p₂ ≤ Lemmarc.D001.mendoAbsoluteRisk j hj p₁ ∧
+          (Lemmarc.D001.mendoAbsoluteRisk j hj p₂ < Lemmarc.D001.mendoAbsoluteRisk j hj p₁ ↔
+              p₁ < Lemmarc.D001.mendoMedian j hj / ↑j) ∧
+            (Lemmarc.D001.mendoAbsoluteRisk j hj p₂ = Lemmarc.D001.mendoAbsoluteRisk j hj p₁ ↔
+              Lemmarc.D001.mendoMedian j hj / ↑j ≤ p₁)
+'Lemmarc.D001.mendo_absoluteRisk_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.mendo_absoluteRisk_plateau_value : ∀ {j : ℕ} (hj : 1 ≤ j) {p : ℝ},
+  p ∈ Set.Ico (Lemmarc.D001.mendoMedian j hj / ↑j) 1 →
+    Lemmarc.D001.mendoAbsoluteRisk j hj p = 1 - Lemmarc.D001.mendoMedian j hj / ↑j
+'Lemmarc.D001.mendo_absoluteRisk_plateau_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.mendoMedian_one_eq_log_two : Lemmarc.D001.mendoMedian 1 ⋯ = Real.log 2
+'Lemmarc.D001.mendoMedian_one_eq_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.mendo_absoluteRisk_two_successes : Real.log 2 ∈ Set.Ioo 0 1 ∧
+  (∀ (p₁ p₂ : ℝ),
+      0 < p₁ →
+        p₁ < p₂ →
+          p₂ < 1 →
+            (Lemmarc.D001.mendoAbsoluteRisk 1 ⋯ p₂ < Lemmarc.D001.mendoAbsoluteRisk 1 ⋯ p₁ ↔ p₁ < Real.log 2) ∧
+              (Lemmarc.D001.mendoAbsoluteRisk 1 ⋯ p₂ = Lemmarc.D001.mendoAbsoluteRisk 1 ⋯ p₁ ↔ Real.log 2 ≤ p₁)) ∧
+    ∀ p ∈ Set.Ico (Real.log 2) 1, Lemmarc.D001.mendoAbsoluteRisk 1 ⋯ p = 1 - Real.log 2
+'Lemmarc.D001.mendo_absoluteRisk_two_successes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.stoppedStopLoss_eq_zero : ∀ {j : ℕ},
+  1 ≤ j → ∀ {p c h : ℝ}, 0 < p → 0 < c → c / (p * ↑j) ≤ h → Lemmarc.D001.stoppedStopLoss j p c h = 0
+'Lemmarc.D001.stoppedStopLoss_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.inverseBinomial_stopLoss : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ {p₁ p₂ c h : ℝ},
+      0 < p₁ →
+        p₁ < p₂ →
+          p₂ < 1 →
+            0 < c →
+              0 < h →
+                have R₁ := Lemmarc.D001.stoppedStopLoss j p₁ c h;
+                have R₂ := Lemmarc.D001.stoppedStopLoss j p₂ c h;
+                have M := c / (p₁ * ↑j);
+                R₂ ≤ R₁ ∧ (R₂ = R₁ ↔ M ≤ h) ∧ (R₂ < R₁ ↔ h < M) ∧ (M ≤ h → R₂ = 0 ∧ R₁ = 0)
+'Lemmarc.D001.inverseBinomial_stopLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.asymmetricRisk_eq_stopLoss : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ {p c : ℝ},
+      0 < p →
+        p < 1 →
+          0 < c →
+            ∀ (a b : ℝ),
+              Lemmarc.D001.asymmetricRisk j p c a b = a * (1 - c / ↑j) + (a + b) * Lemmarc.D001.stoppedStopLoss j p c 1
+'Lemmarc.D001.asymmetricRisk_eq_stopLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.inverseBinomial_asymmetric_comparison : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ {p₁ p₂ c a b : ℝ},
+      0 < p₁ →
+        p₁ < p₂ →
+          p₂ < 1 →
+            0 < c →
+              0 < a →
+                0 < b →
+                  have R₁ := Lemmarc.D001.asymmetricRisk j p₁ c a b;
+                  have R₂ := Lemmarc.D001.asymmetricRisk j p₂ c a b;
+                  R₂ ≤ R₁ ∧ (R₂ < R₁ ↔ p₁ < c / ↑j) ∧ (R₂ = R₁ ↔ c / ↑j ≤ p₁)
+'Lemmarc.D001.inverseBinomial_asymmetric_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.inverseBinomial_asymmetric_plateau_value : ∀ {j : ℕ},
+  1 ≤ j → ∀ {p c a b : ℝ}, 0 < p → p < 1 → 0 < c → c / ↑j ≤ p → Lemmarc.D001.asymmetricRisk j p c a b = a * (1 - c / ↑j)
+'Lemmarc.D001.inverseBinomial_asymmetric_plateau_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.inverseBinomial_asymmetric_plateau : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ {c a b : ℝ},
+      0 < c →
+        0 < a →
+          0 < b →
+            (c / ↑j < 1 → ∀ p ∈ Set.Ico (c / ↑j) 1, Lemmarc.D001.asymmetricRisk j p c a b = a * (1 - c / ↑j)) ∧
+              (1 ≤ c / ↑j → StrictAntiOn (fun p => Lemmarc.D001.asymmetricRisk j p c a b) (Set.Ioo 0 1))
+'Lemmarc.D001.inverseBinomial_asymmetric_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.inverseCountPayoff_zero : ∀ (j : ℕ) (p c : ℝ), Lemmarc.D001.inverseCountPayoff j p c 0 = c / (p * ↑j)
+'Lemmarc.D001.inverseCountPayoff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.inverseCountPayoff_strictAnti : ∀ {j : ℕ},
+  1 ≤ j → ∀ {p c : ℝ}, 0 < p → 0 < c → StrictAnti (Lemmarc.D001.inverseCountPayoff j p c)
+'Lemmarc.D001.inverseCountPayoff_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.inverseCountPayoff_mem_Ioc : ∀ {j : ℕ},
+  1 ≤ j → ∀ {p c : ℝ}, 0 < p → 0 < c → ∀ (k : ℕ), Lemmarc.D001.inverseCountPayoff j p c k ∈ Set.Ioc 0 (c / (p * ↑j))
+'Lemmarc.D001.inverseCountPayoff_mem_Ioc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.inverseCountPayoff_tendsto_zero : ∀ (j : ℕ) (p c : ℝ),
+  Filter.Tendsto (Lemmarc.D001.inverseCountPayoff j p c) Filter.atTop (nhds 0)
+'Lemmarc.D001.inverseCountPayoff_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.inverseCountPayoff_interval_cover : ∀ {j : ℕ} {p c x : ℝ},
+  x ∈ Set.Ioc 0 (c / (p * ↑j)) →
+    ∃ k, x ∈ Set.Icc (Lemmarc.D001.inverseCountPayoff j p c (k + 1)) (Lemmarc.D001.inverseCountPayoff j p c k)
+'Lemmarc.D001.inverseCountPayoff_interval_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.affine_on_Ioc_of_inverseCountPayoff_contact : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ {p c : ℝ},
+      0 < p →
+        0 < c →
+          ∀ {L : ℝ → ℝ},
+            ConvexOn ℝ (Set.Ioi 0) L →
+              ∀ {a b : ℝ},
+                (∀ x ∈ Set.Ioi 0, a * x + b ≤ L x) →
+                  (∀ (k : ℕ),
+                      L (Lemmarc.D001.inverseCountPayoff j p c k) = a * Lemmarc.D001.inverseCountPayoff j p c k + b) →
+                    ∀ x ∈ Set.Ioc 0 (c / (p * ↑j)), L x = a * x + b
+'Lemmarc.D001.affine_on_Ioc_of_inverseCountPayoff_contact' depends on axioms: [propext, Classical.choice, Quot.sound]

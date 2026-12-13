@@ -1,0 +1,99 @@
+Lemmarc.D001.bernoulliPath_coordinate : ∀ (p : ℝ) (i : ℕ),
+  MeasureTheory.Measure.map (fun ω => ω i) (Lemmarc.D001.bernoulliPathMeasure p) = Lemmarc.D001.bernoulliTrial p
+'Lemmarc.D001.bernoulliPath_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.bernoulliPath_independent : ∀ (p : ℝ),
+  ProbabilityTheory.iIndepFun (fun i ω => ω i) (Lemmarc.D001.bernoulliPathMeasure p)
+'Lemmarc.D001.bernoulliPath_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.stoppedTrials_support : ∀ (j : ℕ) (ω : ℕ → Bool), j + 1 ≤ Lemmarc.D001.stoppedTrials j ω
+'Lemmarc.D001.stoppedTrials_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.stoppedTrials_ae : ∀ (j : ℕ) {p : ℝ},
+  0 < p →
+    p < 1 →
+      ∀ᵐ (ω : ℕ → Bool) ∂Lemmarc.D001.bernoulliPathMeasure p,
+        (∀ m < Lemmarc.D001.stoppedTrials j ω, (Lemmarc.D001.prefixSuccesses ω m).card < j + 1) ∧
+          j + 1 ≤ (Lemmarc.D001.prefixSuccesses ω (Lemmarc.D001.stoppedTrials j ω)).card
+'Lemmarc.D001.stoppedTrials_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.stoppedTrials_measure : ∀ (j n : ℕ) {p : ℝ},
+  0 < p →
+    p < 1 →
+      (Lemmarc.D001.bernoulliPathMeasure p) {ω | Lemmarc.D001.stoppedTrials j ω = n} =
+        if j + 1 ≤ n then ENNReal.ofReal (↑((n - 1).choose j) * p ^ (j + 1) * (1 - p) ^ (n - (j + 1))) else 0
+'Lemmarc.D001.stoppedTrials_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.stoppedFailures_map : ∀ (j : ℕ) {p : ℝ},
+  0 < p →
+    p < 1 →
+      MeasureTheory.Measure.map (Lemmarc.D001.stoppedFailures j) (Lemmarc.D001.bernoulliPathMeasure p) =
+        Lemmarc.D001.V31.countMeasure j p
+'Lemmarc.D001.stoppedFailures_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.gamma_mixture_measure : ∀ (j : ℕ) {p : ℝ},
+  0 < p →
+    p < 1 →
+      (MeasureTheory.Measure.sum fun k =>
+          ENNReal.ofReal (Lemmarc.D001.V31.countWeight j p k) • Lemmarc.D001.gammaComponent j p k) =
+        ProbabilityTheory.gammaMeasure (↑j + 1) 1
+'Lemmarc.D001.gamma_mixture_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.countGammaJoint_fst : ∀ (j : ℕ) {p : ℝ},
+  0 < p → MeasureTheory.Measure.map Prod.fst (Lemmarc.D001.countGammaJoint j p) = Lemmarc.D001.V31.countMeasure j p
+'Lemmarc.D001.countGammaJoint_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.countGammaJoint_snd : ∀ (j : ℕ) {p : ℝ},
+  0 < p →
+    p < 1 →
+      MeasureTheory.Measure.map Prod.snd (Lemmarc.D001.countGammaJoint j p) = ProbabilityTheory.gammaMeasure (↑j + 1) 1
+'Lemmarc.D001.countGammaJoint_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.countGammaJoint_fiber : ∀ (j k : ℕ) (p : ℝ) {s : Set ℝ},
+  MeasurableSet s →
+    (Lemmarc.D001.countGammaJoint j p) ({k} ×ˢ s) =
+      ENNReal.ofReal (Lemmarc.D001.V31.countWeight j p k) * (Lemmarc.D001.gammaComponent j p k) s
+'Lemmarc.D001.countGammaJoint_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.inverseBinomial_convexDomination_qOne : ∀ (j : ℕ),
+  1 ≤ j →
+    ∀ (p c : ℝ),
+      0 < p →
+        p < 1 →
+          0 < c →
+            have μ := Lemmarc.D001.bernoulliPathMeasure p;
+            have ν := ProbabilityTheory.gammaMeasure (↑j + 1) 1;
+            have N := Lemmarc.D001.stoppedTrials j;
+            have X := fun ω => c / (p * (↑(N ω) - 1));
+            have Y := fun g => c / g;
+            MeasureTheory.IsProbabilityMeasure μ ∧
+              MeasureTheory.IsProbabilityMeasure ν ∧
+                ProbabilityTheory.iIndepFun (fun i ω => ω i) μ ∧
+                  (∀ (i : ℕ), μ {ω | ω i = true} = ENNReal.ofReal p) ∧
+                    Measurable N ∧
+                      (∀ (ω : ℕ → Bool), j + 1 ≤ N ω) ∧
+                        (∀ᵐ (ω : ℕ → Bool) ∂μ,
+                            (∀ m < N ω, (Lemmarc.D001.prefixSuccesses ω m).card < j + 1) ∧
+                              j + 1 ≤ (Lemmarc.D001.prefixSuccesses ω (N ω)).card) ∧
+                          (∀ (n : ℕ),
+                              μ {ω | N ω = n} =
+                                if j + 1 ≤ n then
+                                  ENNReal.ofReal (↑((n - 1).choose j) * p ^ (j + 1) * (1 - p) ^ (n - (j + 1)))
+                                else 0) ∧
+                            MeasureTheory.IsProbabilityMeasure (Lemmarc.D001.countGammaJoint j p) ∧
+                              MeasureTheory.Measure.map Prod.fst (Lemmarc.D001.countGammaJoint j p) =
+                                  MeasureTheory.Measure.map (Lemmarc.D001.stoppedFailures j) μ ∧
+                                MeasureTheory.Measure.map Prod.snd (Lemmarc.D001.countGammaJoint j p) = ν ∧
+                                  (∀ (ω : ℕ → Bool), 0 < X ω) ∧
+                                    (∀ᵐ (g : ℝ) ∂ν, 0 < Y g) ∧
+                                      MeasureTheory.Integrable X μ ∧
+                                        MeasureTheory.Integrable Y ν ∧
+                                          ∫ (ω : ℕ → Bool), X ω ∂μ = c / ↑j ∧
+                                            ∫ (g : ℝ), Y g ∂ν = c / ↑j ∧
+                                              ∀ (L : ℝ → ℝ),
+                                                ConvexOn ℝ (Set.Ioi 0) L →
+                                                  (∃ a b, ∀ x ∈ Set.Ioi 0, a * x + b ≤ L x) ∧
+                                                    MeasureTheory.Integrable (fun ω => max (-L (X ω)) 0) μ ∧
+                                                      MeasureTheory.Integrable (fun g => max (-L (Y g)) 0) ν ∧
+                                                        (∀ (a b : ℝ),
+                                                            (∀ x ∈ Set.Ioi 0, a * x + b ≤ L x) →
+                                                              ∫⁻ (ω : ℕ → Bool),
+                                                                  ENNReal.ofReal (L (X ω) - (a * X ω + b)) ∂μ ≤
+                                                                ∫⁻ (g : ℝ),
+                                                                  ENNReal.ofReal (L (Y g) - (a * Y g + b)) ∂ν) ∧
+                                                          Lemmarc.D001.extendedRisk μ (L ∘ X) ≤
+                                                              Lemmarc.D001.extendedRisk ν (L ∘ Y) ∧
+                                                            (MeasureTheory.Integrable (L ∘ Y) ν →
+                                                              MeasureTheory.Integrable (L ∘ X) μ ∧
+                                                                ∫ (ω : ℕ → Bool), L (X ω) ∂μ ≤ ∫ (g : ℝ), L (Y g) ∂ν)
+'Lemmarc.D001.inverseBinomial_convexDomination_qOne' depends on axioms: [propext, Classical.choice, Quot.sound]

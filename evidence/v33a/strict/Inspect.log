@@ -1,0 +1,39 @@
+Lemmarc.D001.gammaMeasure_pos_of_volume_pos {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {U : Set ℝ} (hU : MeasurableSet U)
+  (hUpos : U ⊆ Set.Ioi 0) (hvol : 0 < MeasureTheory.volume U) : 0 < (ProbabilityTheory.gammaMeasure a b) U
+Lemmarc.D001.gammaMeasure_open_pos {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {U : Set ℝ} (hU : IsOpen U) (hUne : U.Nonempty)
+  (hUpos : U ⊆ Set.Ioi 0) : 0 < (ProbabilityTheory.gammaMeasure a b) U
+Lemmarc.D001.gammaComponent_reciprocal_open_pos (j k : ℕ) {p c : ℝ} (hp : 0 < p) (hc : 0 < c) {U : Set ℝ}
+  (hU : IsOpen U) (hUne : U.Nonempty) (hUpos : U ⊆ Set.Ioi 0) : 0 < (gammaComponent j p k) ((fun g => c / g) ⁻¹' U)
+Lemmarc.D001.ray_jensen_eq_iff_affine.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {L : ℝ → ℝ} (hL : ConvexOn ℝ (Set.Ioi 0) L) {f : Ω → ℝ}
+  (hpos : ∀ᵐ (x : Ω) ∂μ, f x ∈ Set.Ioi 0) (hf : MeasureTheory.Integrable f μ) (hm : ∫ (x : Ω), f x ∂μ ∈ Set.Ioi 0)
+  (hLf : MeasureTheory.Integrable (L ∘ f) μ)
+  (hall : ∀ {U : Set ℝ}, IsOpen U → U.Nonempty → U ⊆ Set.Ioi 0 → 0 < μ (f ⁻¹' U)) :
+  L (∫ (x : Ω), f x ∂μ) = ∫ (x : Ω), L (f x) ∂μ ↔ ∃ a b, ∀ x ∈ Set.Ioi 0, L x = a * x + b
+Lemmarc.D001.inverseBinomial_convexDomination_eq_iff_affine (j : ℕ) (hj : 1 ≤ j) (p c : ℝ) (hp : 0 < p) (hp1 : p < 1)
+  (hc : 0 < c) {L : ℝ → ℝ} (hL : ConvexOn ℝ (Set.Ioi 0) L)
+  (hfinite : MeasureTheory.Integrable (fun g => L (c / g)) (ProbabilityTheory.gammaMeasure (↑j + 1) 1)) :
+  have X := fun ω => c / (p * (↑(stoppedTrials j ω) - 1));
+  have Y := fun g => c / g;
+  MeasureTheory.Integrable (L ∘ X) (bernoulliPathMeasure p) ∧
+    (∫ (ω : ℕ → Bool), L (X ω) ∂bernoulliPathMeasure p = ∫ (g : ℝ), L (Y g) ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1 ↔
+      ∃ a b, ∀ x ∈ Set.Ioi 0, L x = a * x + b)
+Lemmarc.D001.inverseBinomial_convexDomination_strict (j : ℕ) (hj : 1 ≤ j) (p c : ℝ) (hp : 0 < p) (hp1 : p < 1)
+  (hc : 0 < c) {L : ℝ → ℝ} (hL : ConvexOn ℝ (Set.Ioi 0) L)
+  (hfinite : MeasureTheory.Integrable (fun g => L (c / g)) (ProbabilityTheory.gammaMeasure (↑j + 1) 1))
+  (hna : ¬∃ a b, ∀ x ∈ Set.Ioi 0, L x = a * x + b) :
+  ∫ (ω : ℕ → Bool), L (c / (p * (↑(stoppedTrials j ω) - 1))) ∂bernoulliPathMeasure p <
+    ∫ (g : ℝ), L (c / g) ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1
+Lemmarc.D001.mendo_conjecture_section42_strict (j : ℕ) (hj : 1 ≤ j) (p : ℝ) (hp : 0 < p) (hp1 : p < 1) :
+  have m := mendoMedian j hj;
+  have μ := bernoulliPathMeasure p;
+  have X := fun ω => m / (p * (↑(stoppedTrials j ω) - 1));
+  MeasureTheory.Integrable (fun ω => |X ω - 1|) μ ∧
+    ∫ (ω : ℕ → Bool), |X ω - 1| ∂μ < 2 * m ^ j * Real.exp (-m) / Real.Gamma (↑j + 1)
+'Lemmarc.D001.gammaMeasure_pos_of_volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemmarc.D001.gammaMeasure_open_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemmarc.D001.gammaComponent_reciprocal_open_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemmarc.D001.ray_jensen_eq_iff_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemmarc.D001.inverseBinomial_convexDomination_eq_iff_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemmarc.D001.inverseBinomial_convexDomination_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemmarc.D001.mendo_conjecture_section42_strict' depends on axioms: [propext, Classical.choice, Quot.sound]

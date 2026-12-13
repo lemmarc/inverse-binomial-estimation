@@ -1,0 +1,49 @@
+OpenLemma.D001.bernoulliTrial_singleton {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) (b : Bool) :
+  (bernoulliTrial p) {b} = ENNReal.ofReal (if b = true then p else 1 - p)
+OpenLemma.D001.bernoulliPath_coordinate (p : ℝ) (i : ℕ) :
+  MeasureTheory.Measure.map (fun ω => ω i) (bernoulliPathMeasure p) = bernoulliTrial p
+OpenLemma.D001.bernoulliPath_independent (p : ℝ) : ProbabilityTheory.iIndepFun (fun i ω => ω i) (bernoulliPathMeasure p)
+OpenLemma.D001.first_reaches_threshold_iff (ω : ℕ → Bool) (j n : ℕ) :
+  (∀ m ≤ n, (prefixSuccesses ω m).card < j + 1) ∧ j + 1 ≤ (prefixSuccesses ω (n + 1)).card ↔
+    (prefixSuccesses ω n).card = j ∧ ω n = true
+OpenLemma.D001.stopsAfterFailures_first (ω : ℕ → Bool) (j k : ℕ) :
+  ω ∈ stopsAfterFailures j k ↔
+    (∀ m ≤ j + k, (prefixSuccesses ω m).card < j + 1) ∧ j + 1 ≤ (prefixSuccesses ω (j + k + 1)).card
+OpenLemma.D001.threshold_support (ω : ℕ → Bool) {j n : ℕ} (h : j + 1 ≤ (prefixSuccesses ω n).card) : j + 1 ≤ n
+OpenLemma.D001.stopsAfterFailures_disjoint (j : ℕ) :
+  Pairwise fun a b => Disjoint (stopsAfterFailures j a) (stopsAfterFailures j b)
+OpenLemma.D001.measurableSet_stopsAfterFailures (j k : ℕ) : MeasurableSet (stopsAfterFailures j k)
+OpenLemma.D001.stopsAfterFailures_measure (j k : ℕ) {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) :
+  (bernoulliPathMeasure p) (stopsAfterFailures j k) = ENNReal.ofReal (D001.V31.countWeight j p k)
+OpenLemma.D001.stopsAfterFailures_ae (j : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) :
+  ∀ᵐ (ω : ℕ → Bool) ∂bernoulliPathMeasure p, ∃ k, ω ∈ stopsAfterFailures j k
+OpenLemma.D001.stoppedFailures_ae (j : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) :
+  ∀ᵐ (ω : ℕ → Bool) ∂bernoulliPathMeasure p, ω ∈ stopsAfterFailures j (stoppedFailures j ω)
+OpenLemma.D001.measurable_stoppedFailures (j : ℕ) : Measurable (stoppedFailures j)
+OpenLemma.D001.stoppedFailures_map (j : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) :
+  MeasureTheory.Measure.map (stoppedFailures j) (bernoulliPathMeasure p) = D001.V31.countMeasure j p
+OpenLemma.D001.measurable_stoppedTrials (j : ℕ) : Measurable (stoppedTrials j)
+OpenLemma.D001.stoppedTrials_support (j : ℕ) (ω : ℕ → Bool) : j + 1 ≤ stoppedTrials j ω
+OpenLemma.D001.stoppedTrials_ae (j : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) :
+  ∀ᵐ (ω : ℕ → Bool) ∂bernoulliPathMeasure p,
+    (∀ m < stoppedTrials j ω, (prefixSuccesses ω m).card < j + 1) ∧ j + 1 ≤ (prefixSuccesses ω (stoppedTrials j ω)).card
+OpenLemma.D001.stoppedTrials_measure (j n : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) :
+  (bernoulliPathMeasure p) {ω | stoppedTrials j ω = n} =
+    if j + 1 ≤ n then ENNReal.ofReal (↑((n - 1).choose j) * p ^ (j + 1) * (1 - p) ^ (n - (j + 1))) else 0
+'OpenLemma.D001.bernoulliTrial_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.bernoulliPath_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.bernoulliPath_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.first_reaches_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.stopsAfterFailures_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.threshold_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.stopsAfterFailures_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.measurableSet_stopsAfterFailures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.stopsAfterFailures_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.stopsAfterFailures_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.stoppedFailures_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.measurable_stoppedFailures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.stoppedFailures_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.measurable_stoppedTrials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.stoppedTrials_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.stoppedTrials_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.stoppedTrials_measure' depends on axioms: [propext, Classical.choice, Quot.sound]

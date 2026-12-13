@@ -1,0 +1,30 @@
+OpenLemma.D001.gammaMedian_existsUnique {a : ℝ} (ha : 0 < a) :
+  ∃! m, 0 < m ∧ ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure a 1)) m = 1 / 2
+OpenLemma.D001.gamma_cdf_sub_succ (j : ℕ) (hj : 1 ≤ j) {c : ℝ} (hc : 0 < c) :
+  ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j) 1)) c -
+      ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1) 1)) c =
+    c ^ j * Real.exp (-c) / Real.Gamma (↑j + 1)
+OpenLemma.D001.gamma_absoluteRisk (j : ℕ) (hj : 1 ≤ j) (c : ℝ) :
+  ∫ (g : ℝ), |c / g - 1| ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1 =
+    c / ↑j * (2 * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j) 1)) c - 1) + 1 -
+      2 * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1) 1)) c
+OpenLemma.D001.mendoMedian_spec (j : ℕ) (hj : 1 ≤ j) :
+  0 < mendoMedian j hj ∧
+    ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j) 1)) (mendoMedian j hj) = 1 / 2 ∧
+      ∀ (m : ℝ),
+        0 < m → ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j) 1)) m = 1 / 2 → m = mendoMedian j hj
+OpenLemma.D001.gamma_absoluteRisk_mendoMedian (j : ℕ) (hj : 1 ≤ j) :
+  have m := mendoMedian j hj;
+  ∫ (g : ℝ), |m / g - 1| ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1 = 2 * m ^ j * Real.exp (-m) / Real.Gamma (↑j + 1)
+OpenLemma.D001.mendo_conjecture_section42 (j : ℕ) (hj : 1 ≤ j) (p : ℝ) (hp : 0 < p) (hp1 : p < 1) :
+  have m := mendoMedian j hj;
+  have μ := bernoulliPathMeasure p;
+  have X := fun ω => m / (p * (↑(stoppedTrials j ω) - 1));
+  MeasureTheory.Integrable (fun ω => |X ω - 1|) μ ∧
+    ∫ (ω : ℕ → Bool), |X ω - 1| ∂μ ≤ 2 * m ^ j * Real.exp (-m) / Real.Gamma (↑j + 1)
+'OpenLemma.D001.gammaMedian_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.gamma_cdf_sub_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.gamma_absoluteRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.mendoMedian_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.gamma_absoluteRisk_mendoMedian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.mendo_conjecture_section42' depends on axioms: [propext, Classical.choice, Quot.sound]

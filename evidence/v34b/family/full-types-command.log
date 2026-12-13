@@ -1,0 +1,2 @@
+lake env lean -DwarningAsError=true build/lemmarc-math001/v34b/family/FullTypes.lean
+exit 0

@@ -1,0 +1,17 @@
+MATH-001 V4 typesetting and figure reproduction
+Date: 2026-12-09
+Tectonic 0.17.0; standard v33 resource bundle
+Observed bundle identity: 6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c
+uv 0.13.13; managed CPython 3.14.10; Matplotlib 3.11.2
+
+uv sync --locked --managed-python --no-python-downloads --no-build
+exit 0; 15 locked packages installed in a disposable copy from the local uv cache (UV_OFFLINE=1)
+MPLCONFIGDIR="$PWD/build/matplotlib" uv run --no-sync python manuscript/figures/mendo_plateau.py
+exit 0; generated vector figure matched the staged PDF byte-for-byte
+sh scripts/build-paper.sh --only-cached
+exit 0 with a populated, writable TECTONIC_CACHE_DIR; BibTeX and converged LaTeX passes completed
+Final logs contain no unresolved citations or cross-references, box warnings, or missing glyph warnings.
+pdfinfo manuscript/paper.pdf
+exit 0; 11 Letter pages; author metadata absent
+pdftoppm -r 105 -png manuscript/paper.pdf page
+exit 0; all eleven rendered pages visually inspected, including formula rows, table, figure, bibliography, page numbering and margins

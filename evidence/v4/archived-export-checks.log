@@ -1,0 +1,21 @@
++ cd build/lemmarc-math001/v33a
+StrictMendo.ndjson: OK
++ shasum -a 256 -c evidence/v33bc/B/export.sha256 (historical workspace)
+build/lemmarc-math001/v33bc/B/V33B.ndjson: OK
++ shasum -a 256 -c evidence/v33bc/E/export.sha256 (historical workspace)
+build/lemmarc-math001/v33bc/E/V33E.ndjson: OK
++ shasum -a 256 -c evidence/v33bc/C/export.sha256 (historical workspace)
+build/lemmarc-math001/v33bc/C/V33C.ndjson: OK
++ shasum -a 256 -c evidence/v34a/moments/export.sha256 (historical workspace)
+build/lemmarc-math001/v34a/moments/V34A-moments.ndjson: OK
++ shasum -a 256 -c evidence/v34a/structure/export.sha256 (historical workspace)
+build/lemmarc-math001/v34a/structure/V34A-structure.ndjson: OK
++ shasum -a 256 -c evidence/v34a/sharpness/export.sha256 (historical workspace)
+build/lemmarc-math001/v34a/sharpness/V34A-sharpness.ndjson: OK
++ shasum -a 256 -c evidence/v34b/family/export.sha256 (historical workspace)
+build/lemmarc-math001/v34b/family/V34B-family.ndjson: OK
++ shasum -a 256 -c evidence/v34b/actions/export.sha256 (historical workspace)
+build/lemmarc-math001/v34b/actions/V34B-actions.ndjson: OK
++ shasum -a 256 -c evidence/v32/artifacts.sha256 (historical workspace)
+build/d001-v32/MATH-001-v32.ndjson: OK
+build/d001-v32/MATH-001-mendo-section42.ndjson: OK

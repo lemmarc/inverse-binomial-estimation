@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript as Lemmarc, MATH-001, with its title and version. See LICENSING.md for the separate software and research content scopes and exclusions."
+title: "Convex Ordering, Exact Risk Equality, and Minimax Estimation under Inverse-Binomial Sampling"
+authors:
+  - name: "Lemmarc"
+contact:
+  - name: "Lemmarc"
+    email: "contact@lemmarc.org"
+repository-code: "https://github.com/lemmarc/inverse-binomial-estimation"
+type: software
+license: Apache-2.0
+version: "1.0.0"
+abstract: "MATH-001 combines a research manuscript on inverse-binomial power estimation with its Lean development and reproducible figure."
+keywords:
+  - inverse-binomial sampling
+  - convex order
+  - minimax estimation
+  - Lean
+preferred-citation:
+  type: unpublished
+  license: CC-BY-4.0
+  version: "1.0.0"
+  title: "Convex Ordering, Exact Risk Equality, and Minimax Estimation under Inverse-Binomial Sampling"
+  authors:
+    - name: "Lemmarc"

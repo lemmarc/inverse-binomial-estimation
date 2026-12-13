@@ -1,0 +1,38 @@
++ lean --version
+exit 0 (discoveries/MATH-001/v34a/logs/sharpness/toolchain.log)
++ git -C .lake/packages/mathlib rev-parse HEAD
+exit 0 (discoveries/MATH-001/v34a/logs/sharpness/mathlib.log)
++ lake build +Lemmarc.D001.V34A.Sharpness
+exit 0 (build/lemmarc-math001/v34a/sharpness/lake-build.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Moments.lean
+exit 0 (build/lemmarc-math001/v34a/sharpness/Moments.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Stopped.lean
+exit 0 (build/lemmarc-math001/v34a/sharpness/Stopped.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Rows.lean
+exit 0 (build/lemmarc-math001/v34a/sharpness/Rows.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Comparison.lean
+exit 0 (build/lemmarc-math001/v34a/sharpness/Comparison.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Chain.lean
+exit 0 (build/lemmarc-math001/v34a/sharpness/Chain.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Histogram.lean
+exit 0 (build/lemmarc-math001/v34a/sharpness/Histogram.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Support.lean
+exit 0 (build/lemmarc-math001/v34a/sharpness/Support.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V34A/HistogramLimits.lean
+exit 0 (build/lemmarc-math001/v34a/sharpness/HistogramLimits.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Fatou.lean
+exit 0 (build/lemmarc-math001/v34a/sharpness/Fatou.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Distribution.lean
+exit 0 (build/lemmarc-math001/v34a/sharpness/Distribution.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Sharpness.lean
+exit 0 (build/lemmarc-math001/v34a/sharpness/Sharpness.log)
++ lake env lean -DwarningAsError=true build/lemmarc-math001/v34a/sharpness/Inspect.lean
+exit 0 (discoveries/MATH-001/v34a/logs/sharpness/Inspect.log)
+Audited 54 elaborated theorem types and axiom reports.
++ lake env leanexport Lemmarc.D001.V34A.Sharpness -- Lemmarc.D001.V34A.gammaRatio_pos Lemmarc.D001.V34A.countPayoff_pos Lemmarc.D001.V34A.mean_pos Lemmarc.D001.V34A.gammaPayoff_ae_pos Lemmarc.D001.V34A.measurable_gammaPayoff Lemmarc.D001.V34A.measurable_countPayoff Lemmarc.D001.V34A.gammaPayoff_moment Lemmarc.D001.V34A.gammaPayoff_mean Lemmarc.D001.V34A.gammaComponent_mean Lemmarc.D001.V34A.countPayoff_mean Lemmarc.D001.V34A.estimator_mean Lemmarc.D001.V34A.estimator_unbiased Lemmarc.D001.V34A.gammaRatio_one Lemmarc.D001.V34A.countPayoff_one Lemmarc.D001.V34A.gammaPayoff_one Lemmarc.D001.V34A.mean_one Lemmarc.D001.V34A.gammaRatio_nat Lemmarc.D001.V34A.stoppedPayoff_eq_count Lemmarc.D001.V34A.measurable_stoppedPayoff Lemmarc.D001.V34A.stoppedRisk_integrable_iff Lemmarc.D001.V34A.stoppedRisk_integral Lemmarc.D001.V34A.stoppedRisk_extended Lemmarc.D001.V34A.stoppedPayoff_moments Lemmarc.D001.V34A.estimator_expectation Lemmarc.D001.V34A.unbiased_estimator Lemmarc.D001.V34A.stoppedPayoff_one Lemmarc.D001.V34A.maximum_one Lemmarc.D001.V34A.countRow_projection Lemmarc.D001.V34A.countGamma_gap_le Lemmarc.D001.V34A.countGamma_comparison Lemmarc.D001.V34A.countRow_gap_le Lemmarc.D001.V34A.countParameter_comparison Lemmarc.D001.V34A.stoppedGamma_comparison Lemmarc.D001.V34A.stopped_parameter_chain Lemmarc.D001.V34A.histogram_lintegral Lemmarc.D001.V34A.tendsto_scaled_gammaRatio Lemmarc.D001.V34A.tendsto_scaled_estimatorRatio Lemmarc.D001.V34A.countPayoff_tendsto_zero Lemmarc.D001.V34A.countPayoff_zero Lemmarc.D001.V34A.countPayoff_succ Lemmarc.D001.V34A.countPayoff_strictAnti Lemmarc.D001.V34A.countPayoff_mem_Ioc Lemmarc.D001.V34A.countPayoff_interval_cover Lemmarc.D001.V34A.iUnion_countPayoff_intervals Lemmarc.D001.V34A.affine_on_Ioc_of_countPayoff_contact Lemmarc.D001.V34A.histogram_payoff_tendsto Lemmarc.D001.V34A.histogram_density_tendsto Lemmarc.D001.V34A.gamma_lintegral_le_liminf Lemmarc.D001.V34A.stopped_distribution_tests Lemmarc.D001.V34A.stopped_distribution_tendsto Lemmarc.D001.V34A.stopped_extendedRisk_tendsto Lemmarc.D001.V34A.stopped_risk_tendsto Lemmarc.D001.V34A.stopped_risk_supremum Lemmarc.D001.V34A.stopped_extendedRisk_supremum
+exit 0 (build/lemmarc-math001/v34a/sharpness/V34A-sharpness.ndjson)
++ lake env leanchecker --from-export build/lemmarc-math001/v34a/sharpness/V34A-sharpness.ndjson
+exit 0 (discoveries/MATH-001/v34a/logs/sharpness/leanchecker.log)
++ lake env lean4lean --import build/lemmarc-math001/v34a/sharpness/V34A-sharpness.ndjson
+exit 0 (discoveries/MATH-001/v34a/logs/sharpness/lean4lean.log)
+Export bytes: 308118989

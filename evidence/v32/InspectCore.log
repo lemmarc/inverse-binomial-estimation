@@ -1,0 +1,55 @@
+OpenLemma.D001.gamma_count_atom (j k : ℕ) {p g : ℝ} (hp : 0 < p) (hp1 : p < 1) (hg : 0 < g) :
+  ProbabilityTheory.gammaPDF (↑j + 1) 1 g * (ProbabilityTheory.poissonMeasure ((1 - p) / p * g).toNNReal) {k} =
+    ENNReal.ofReal (D001.V31.countWeight j p k) * ProbabilityTheory.gammaPDF (↑j + ↑k + 1) (1 / p) g
+OpenLemma.D001.gamma_mixture_measure (j : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) :
+  (MeasureTheory.Measure.sum fun k => ENNReal.ofReal (D001.V31.countWeight j p k) • gammaComponent j p k) =
+    ProbabilityTheory.gammaMeasure (↑j + 1) 1
+OpenLemma.D001.lintegral_gamma_mixture (j : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) (f : ℝ → ENNReal) :
+  ∫⁻ (g : ℝ), f g ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1 =
+    ∑' (k : ℕ), ENNReal.ofReal (D001.V31.countWeight j p k) * ∫⁻ (g : ℝ), f g ∂gammaComponent j p k
+OpenLemma.D001.countGammaJoint_fst (j : ℕ) {p : ℝ} (hp : 0 < p) :
+  MeasureTheory.Measure.map Prod.fst (countGammaJoint j p) = D001.V31.countMeasure j p
+OpenLemma.D001.countGammaJoint_snd (j : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) :
+  MeasureTheory.Measure.map Prod.snd (countGammaJoint j p) = ProbabilityTheory.gammaMeasure (↑j + 1) 1
+OpenLemma.D001.countGammaJoint_fiber (j k : ℕ) (p : ℝ) {s : Set ℝ} (hs : MeasurableSet s) :
+  (countGammaJoint j p) ({k} ×ˢ s) = ENNReal.ofReal (D001.V31.countWeight j p k) * (gammaComponent j p k) s
+OpenLemma.D001.gamma_scaled_reciprocal_mean {a b : ℝ} (ha : 1 < a) (hb : 0 < b) (c : ℝ) :
+  MeasureTheory.Integrable (fun g => c / g) (ProbabilityTheory.gammaMeasure a b) ∧
+    ∫ (g : ℝ), c / g ∂ProbabilityTheory.gammaMeasure a b = c * b / (a - 1)
+OpenLemma.D001.gamma_component_reciprocal_mean {j : ℕ} (hj : 1 ≤ j) (k : ℕ) {p : ℝ} (hp : 0 < p) (c : ℝ) :
+  MeasureTheory.Integrable (fun g => c / g) (ProbabilityTheory.gammaMeasure (↑j + ↑k + 1) (1 / p)) ∧
+    ∫ (g : ℝ), c / g ∂ProbabilityTheory.gammaMeasure (↑j + ↑k + 1) (1 / p) = inverseCountPayoff j p c k
+OpenLemma.D001.inverseCountPayoff_mean {j : ℕ} (hj : 1 ≤ j) {p c : ℝ} (hp : 0 < p) (hp1 : p < 1) (hc : 0 < c) :
+  MeasureTheory.Integrable (inverseCountPayoff j p c) (D001.V31.countMeasure j p) ∧
+    ∫ (k : ℕ), inverseCountPayoff j p c k ∂D001.V31.countMeasure j p = c / ↑j
+OpenLemma.D001.affineGap_le_iff_extendedRisk_le.{u_1, u_2} {Ω : Type u_1} {Ω' : Type u_2} [MeasurableSpace Ω]
+  [MeasurableSpace Ω'] {μ : MeasureTheory.Measure Ω} {ν : MeasureTheory.Measure Ω'}
+  [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν] {f : Ω → ℝ} {g : Ω' → ℝ} {L : ℝ → ℝ}
+  (hL : ConvexOn ℝ (Set.Ioi 0) L) (hfpos : ∀ᵐ (x : Ω) ∂μ, f x ∈ Set.Ioi 0) (hgpos : ∀ᵐ (y : Ω') ∂ν, g y ∈ Set.Ioi 0)
+  (hf : MeasureTheory.Integrable f μ) (hg : MeasureTheory.Integrable g ν)
+  (hmean : ∫ (x : Ω), f x ∂μ = ∫ (y : Ω'), g y ∂ν) (a b : ℝ) (hab : ∀ x ∈ Set.Ioi 0, a * x + b ≤ L x) :
+  ∫⁻ (x : Ω), ENNReal.ofReal (L (f x) - (a * f x + b)) ∂μ ≤ ∫⁻ (y : Ω'), ENNReal.ofReal (L (g y) - (a * g y + b)) ∂ν ↔
+    extendedRisk μ (L ∘ f) ≤ extendedRisk ν (L ∘ g)
+OpenLemma.D001.inverseCountPayoff_gap_le {j : ℕ} (hj : 1 ≤ j) {p c : ℝ} (hp : 0 < p) (hp1 : p < 1) (hc : 0 < c)
+  {L : ℝ → ℝ} (hL : ConvexOn ℝ (Set.Ioi 0) L) (a b : ℝ) (hminor : ∀ x ∈ Set.Ioi 0, a * x + b ≤ L x) :
+  ∫⁻ (k : ℕ),
+      ENNReal.ofReal
+        (L (inverseCountPayoff j p c k) - (a * inverseCountPayoff j p c k + b)) ∂D001.V31.countMeasure j p ≤
+    ∫⁻ (g : ℝ), ENNReal.ofReal (L (c / g) - (a * (c / g) + b)) ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1
+OpenLemma.D001.firstTheoremCountLaw : D001.V31.firstTheoremCountLawSpec
+'OpenLemma.D001.gamma_scaled_reciprocal_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.gamma_component_reciprocal_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.lintegral_countMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.lintegral_ofReal_eq_of_integrable_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.inverseCountPayoff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.inverseGammaPayoff_ae_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.inverseCountPayoff_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.inverseCountPayoff_gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.firstTheoremCountLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.rayLoss_aestronglyMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.rayLoss_exists_affine_minorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.rayLoss_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.integral_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.extendedRisk_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.extendedRisk_eq_gap_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.affineGap_le_iff_extendedRisk_le' depends on axioms: [propext, Classical.choice, Quot.sound]

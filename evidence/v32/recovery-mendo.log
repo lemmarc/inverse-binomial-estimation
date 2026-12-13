@@ -1,0 +1,23 @@
+V31 exit 0
+FirstTarget exit 0
+StoppedBernoulli exit 0
+GammaMixture exit 0
+ReciprocalMean exit 0
+RayRisk exit 0
+ConvexDominationCore exit 0
+ConvexDomination exit 0
+AbsoluteRisk exit 0
+InspectCore exit 0
+Inspect exit 0
+Axiom allowlist exit 0
+GammaMedian exit 0
+GammaCDFRecurrence exit 0
+GammaAbsoluteRisk exit 0
+MendoConjecture exit 0
+InspectMendo exit 0
+Mendo axiom allowlist exit 0
+leanexport exit 0
+mendo-kernel exit 0
+mendo-lean4lean exit 0
+Lean default kernel accepts the solution
+checked 47291 declarations

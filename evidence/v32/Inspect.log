@@ -1,0 +1,76 @@
+OpenLemma.D001.bernoulliPath_coordinate (p : ℝ) (i : ℕ) :
+  Measure.map (fun ω => ω i) (bernoulliPathMeasure p) = bernoulliTrial p
+OpenLemma.D001.bernoulliPath_independent (p : ℝ) : iIndepFun (fun i ω => ω i) (bernoulliPathMeasure p)
+OpenLemma.D001.bernoulliTrial_singleton {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) (b : Bool) :
+  (bernoulliTrial p) {b} = ENNReal.ofReal (if b = true then p else 1 - p)
+OpenLemma.D001.first_reaches_threshold_iff (ω : ℕ → Bool) (j n : ℕ) :
+  (∀ m ≤ n, (prefixSuccesses ω m).card < j + 1) ∧ j + 1 ≤ (prefixSuccesses ω (n + 1)).card ↔
+    (prefixSuccesses ω n).card = j ∧ ω n = true
+OpenLemma.D001.stopsAfterFailures_ae (j : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) :
+  ∀ᵐ (ω : ℕ → Bool) ∂bernoulliPathMeasure p, ∃ k, ω ∈ stopsAfterFailures j k
+OpenLemma.D001.stoppedTrials_support (j : ℕ) (ω : ℕ → Bool) : j + 1 ≤ stoppedTrials j ω
+OpenLemma.D001.stoppedTrials_ae (j : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) :
+  ∀ᵐ (ω : ℕ → Bool) ∂bernoulliPathMeasure p,
+    (∀ m < stoppedTrials j ω, (prefixSuccesses ω m).card < j + 1) ∧ j + 1 ≤ (prefixSuccesses ω (stoppedTrials j ω)).card
+OpenLemma.D001.stoppedTrials_measure (j n : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) :
+  (bernoulliPathMeasure p) {ω | stoppedTrials j ω = n} =
+    if j + 1 ≤ n then ENNReal.ofReal (↑((n - 1).choose j) * p ^ (j + 1) * (1 - p) ^ (n - (j + 1))) else 0
+OpenLemma.D001.stoppedFailures_map (j : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) :
+  Measure.map (stoppedFailures j) (bernoulliPathMeasure p) = D001.V31.countMeasure j p
+OpenLemma.D001.measurable_stoppedTrials (j : ℕ) : Measurable (stoppedTrials j)
+OpenLemma.D001.inverseBinomial_convexDomination_qOne (j : ℕ) (hj : 1 ≤ j) (p c : ℝ) (hp : 0 < p) (hp1 : p < 1)
+  (hc : 0 < c) :
+  have μ := bernoulliPathMeasure p;
+  have ν := gammaMeasure (↑j + 1) 1;
+  have N := stoppedTrials j;
+  have X := fun ω => c / (p * (↑(N ω) - 1));
+  have Y := fun g => c / g;
+  IsProbabilityMeasure μ ∧
+    IsProbabilityMeasure ν ∧
+      iIndepFun (fun i ω => ω i) μ ∧
+        (∀ (i : ℕ), μ {ω | ω i = true} = ENNReal.ofReal p) ∧
+          Measurable N ∧
+            (∀ (ω : ℕ → Bool), j + 1 ≤ N ω) ∧
+              (∀ᵐ (ω : ℕ → Bool) ∂μ,
+                  (∀ m < N ω, (prefixSuccesses ω m).card < j + 1) ∧ j + 1 ≤ (prefixSuccesses ω (N ω)).card) ∧
+                (∀ (n : ℕ),
+                    μ {ω | N ω = n} =
+                      if j + 1 ≤ n then ENNReal.ofReal (↑((n - 1).choose j) * p ^ (j + 1) * (1 - p) ^ (n - (j + 1)))
+                      else 0) ∧
+                  IsProbabilityMeasure (countGammaJoint j p) ∧
+                    Measure.map Prod.fst (countGammaJoint j p) = Measure.map (stoppedFailures j) μ ∧
+                      Measure.map Prod.snd (countGammaJoint j p) = ν ∧
+                        (∀ (ω : ℕ → Bool), 0 < X ω) ∧
+                          (∀ᵐ (g : ℝ) ∂ν, 0 < Y g) ∧
+                            Integrable X μ ∧
+                              Integrable Y ν ∧
+                                ∫ (ω : ℕ → Bool), X ω ∂μ = c / ↑j ∧
+                                  ∫ (g : ℝ), Y g ∂ν = c / ↑j ∧
+                                    ∀ (L : ℝ → ℝ),
+                                      ConvexOn ℝ (Set.Ioi 0) L →
+                                        (∃ a b, ∀ x ∈ Set.Ioi 0, a * x + b ≤ L x) ∧
+                                          Integrable (fun ω => max (-L (X ω)) 0) μ ∧
+                                            Integrable (fun g => max (-L (Y g)) 0) ν ∧
+                                              (∀ (a b : ℝ),
+                                                  (∀ x ∈ Set.Ioi 0, a * x + b ≤ L x) →
+                                                    ∫⁻ (ω : ℕ → Bool), ENNReal.ofReal (L (X ω) - (a * X ω + b)) ∂μ ≤
+                                                      ∫⁻ (g : ℝ), ENNReal.ofReal (L (Y g) - (a * Y g + b)) ∂ν) ∧
+                                                extendedRisk μ (L ∘ X) ≤ extendedRisk ν (L ∘ Y) ∧
+                                                  (Integrable (L ∘ Y) ν →
+                                                    Integrable (L ∘ X) μ ∧
+                                                      ∫ (ω : ℕ → Bool), L (X ω) ∂μ ≤ ∫ (g : ℝ), L (Y g) ∂ν)
+OpenLemma.D001.inverseBinomial_absoluteRisk_le (j : ℕ) (hj : 1 ≤ j) (p c : ℝ) (hp : 0 < p) (hp1 : p < 1) (hc : 0 < c) :
+  ∫ (ω : ℕ → Bool), |c / (p * (↑(stoppedTrials j ω) - 1)) - 1| ∂bernoulliPathMeasure p ≤
+    ∫ (g : ℝ), |c / g - 1| ∂gammaMeasure (↑j + 1) 1
+'OpenLemma.D001.bernoulliPath_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.bernoulliPath_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.bernoulliTrial_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.first_reaches_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.stopsAfterFailures_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.stoppedTrials_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.stoppedTrials_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.stoppedTrials_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.stoppedFailures_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.measurable_stoppedTrials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.inverseBinomial_convexDomination_qOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.inverseBinomial_absoluteRisk_le' depends on axioms: [propext, Classical.choice, Quot.sound]

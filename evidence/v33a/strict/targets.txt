@@ -1,0 +1,8 @@
+Lemmarc.D001.V33A.StrictMendo
+Lemmarc.D001.gammaMeasure_pos_of_volume_pos
+Lemmarc.D001.gammaMeasure_open_pos
+Lemmarc.D001.gammaComponent_reciprocal_open_pos
+Lemmarc.D001.ray_jensen_eq_iff_affine
+Lemmarc.D001.inverseBinomial_convexDomination_eq_iff_affine
+Lemmarc.D001.inverseBinomial_convexDomination_strict
+Lemmarc.D001.mendo_conjecture_section42_strict

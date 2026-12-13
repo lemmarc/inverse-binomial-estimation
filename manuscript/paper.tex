@@ -1,0 +1,641 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks,pdfauthor={Lemmarc},pdfsubject={MATH-001},pdftitle={Convex Ordering, Exact Risk Equality, and Minimax Estimation under Inverse-Binomial Sampling}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Roman{theorem}}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\operatorname{Gamma}}
+\newcommand{\Poi}{\operatorname{Poisson}}
+\newcommand{\cx}{\preceq_{\mathrm{cx}}}
+\title{Convex Ordering, Exact Risk Equality,\texorpdfstring{\\}{ }and Minimax Estimation under\texorpdfstring{\\}{ }Inverse-Binomial Sampling}
+\author{Lemmarc}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider estimation of a positive real power $p^q$ of a Bernoulli
+probability using the number of trials needed to observe $r$ successes,
+where $r\ge2$ and $0<q<r$. We prove that the normalized payoffs of a
+Gamma-ratio estimator decrease in convex order as the success probability
+increases and are dominated by a scaled inverse power of a Gamma variable.
+For finite risks, equality between two sampling parameters holds exactly
+when the loss is affine on the convex hull of the larger payoff's support
+atoms. Equality with the Gamma comparison requires affinity on the
+whole positive ray. The Gamma bound is sharp as $p\downarrow0$, including
+for convex risks with infinite positive part. Under asymmetric absolute
+loss a Gamma quantile gives the unique optimal numerator in the estimator
+family and an exact supremum risk. Applying Mendo's published lower
+bound gives minimaxity, with deterministic attainment on five action
+spaces. This proves a strict form of Mendo's uniform absolute-risk
+conjecture. Lean checks the estimator-specific results and the count-kernel
+minimax implications conditional on the published lower bound. The
+application of that bound and the reduction from stopped histories are
+proved conventionally. The release record distinguishes standard
+kernel acceptance from independent Lean4Lean replay.
+\end{abstract}
+
+\section{Introduction}
+Inverse-binomial sampling fixes the number of successes and allows the
+sample size to depend on the unknown success probability. This design
+permits relative-error guarantees even when the probability is very small.
+For absolute relative error, Mendo \cite[\S4.2]{Mendo2012} conjectured
+that an asymptotically optimal numerator, determined by a Gamma median,
+also gives a uniform risk bound on the full parameter interval. His
+earlier work established monotonicity and a strict Gamma-limit bound
+for the unbiased numerator \cite[arXiv v3, \S2]{Mendo2009}. The
+asymptotic comparison and the arbitrary-estimator lower bound are due to
+Mendo \cite[arXiv v3, Theorems 1 and 3, (10) and (18)]{Mendo2012}.
+His asymmetric one-power analysis gives the optimal Gamma-limit
+quantile and risk, a strict bound for the unbiased rule, and exact
+minimaxity at the weight ratio where these results coincide
+\cite[Theorem 1, Proposition 2 and (26)--(27), (32)]{Mendo2012Linear}.
+
+We study the family $c\Gamma(N-q)/\Gamma(N)$ under losses on its
+ratio to $p^q$. Theorem~\ref{thm:chain} orders these ratios for all
+sampling probabilities and identifies the exact limiting risk.
+Theorem~\ref{thm:equality} characterizes equality for a pair of
+probabilities and for the limiting comparison. The distinction gives
+experiment-specific consequences for stop-loss transforms and plateaus.
+Theorem~\ref{thm:minimax} combines sharpness, a weighted Gamma quantile,
+and the published lower bound to obtain exact asymmetric minimax risks
+and feasibility under action constraints.
+
+\section{Experiment, estimators, and loss}
+Fix an integer $r\ge2$. Let $N_p$ be the total trial count at the
+$r$th success in an infinite independent sequence of Bernoulli$(p)$
+trials, with $0<p<1$. The waiting times between successes are independent
+geometric variables on $\{1,2,\ldots\}$, since any finite sequence
+of waiting times has probability given by the product of the corresponding
+geometric masses. Each waiting time is finite almost surely, so the
+experiment terminates. For $n\ge r$, choosing the $r-1$ earlier successes
+gives
+\begin{equation}\label{eq:nb}
+ \Prob_p(N_p=n)=\binom{n-1}{r-1}p^r(1-p)^{n-r}.
+\end{equation}
+We write $K_p=N_p-r$ for the failure count. Throughout, $\G(s,\lambda)$
+uses shape $s$ and rate $\lambda$, with density
+$\lambda^s g^{s-1}e^{-\lambda g}/\Gamma(s)$ for $g>0$.
+Write $F_s$ and $f_s$ for the CDF and density at unit rate.
+
+Fix any real $q$ with $0<q<r$ and any $c>0$. Set
+\begin{equation}\label{eq:payoffs}
+\begin{aligned}
+ A_q(n)&=\frac{\Gamma(n-q)}{\Gamma(n)}, &
+ \delta_{q,c}(n)&=cA_q(n),\\
+ X_p&=\frac{\delta_{q,c}(N_p)}{p^q}, &
+ Y&=cG^{-q},\qquad G\sim\G(r,1).
+\end{aligned}
+\end{equation}
+We suppress $r,q,c$ in distribution and risk notation when they are
+fixed. The mean and maximal payoff will be
+\begin{equation}\label{eq:mean-endpoint}
+ \mu=c\frac{\Gamma(r-q)}{\Gamma(r)},\qquad
+ M(p)=\frac{\mu}{p^q}.
+\end{equation}
+
+An admissible convex loss is any finite-valued convex function
+$L:(0,\infty)\to\R$. Such a function is continuous and has an affine
+minorant. At any positive integrable payoff, the minorant makes the
+negative part of the loss integrable. The signed expectation therefore
+belongs to $\R\cup\{+\infty\}$. We use $U\cx V$ to mean that positive
+integrable payoffs with equal means satisfy $\E L(U)\le\E L(V)$ for all
+such $L$, allowing these signed extended values. This includes the
+usual convex order on real-valued variables; for positive equal-mean
+variables the stop-loss transforms characterize that order
+\cite[\S3.A]{ShakedShanthikumar2007}. Define $R_L(p)=\E_p L(X_p)$.
+
+\section{Gamma representation and the parameter chain}
+
+\begin{theorem}[Convex order and boundary sharpness]\label{thm:chain}
+For every $0<p_1<p_2<1$,
+\[
+ X_{p_2}\cx X_{p_1}\cx Y,
+ \qquad \E X_{p_2}=\E X_{p_1}=\E Y=\mu<\infty.
+\]
+As $p\downarrow0$, $X_p$ converges in distribution to $Y$. For every
+admissible $L$,
+\[
+  \sup_{0<p<1}R_L(p)=\lim_{p\downarrow0}R_L(p)=\E L(Y)
+\]
+in the signed extended sense. The same identity holds in ordinary real
+expectations if $\E L(Y)$ is finite. In that case every interior risk
+is finite.
+\end{theorem}
+
+\subsection{The fixed-parameter projection}
+Let $G\sim\G(r,1)$ and, conditionally on $G=g$, draw
+$K\sim\Poi(tg)$, where $t=(1-p)/p$. Direct integration gives
+\begin{align}
+  \Prob(K=k)
+  &=\frac{\Gamma(r+k)}{\Gamma(r)k!}\frac{t^k}{(1+t)^{r+k}}
+    =\binom{r+k-1}{r-1}p^r(1-p)^k,\notag\\
+  G\mid K=k&\sim\G(r+k,1/p).\label{eq:posterior}
+\end{align}
+This is the classical Gamma--Poisson mixture. It can also be read from
+Huber's exponential augmentation \cite[\S2]{Huber2017}. Give each
+Bernoulli trial the next interarrival of an independent rate-one Poisson
+process and mark the arrivals by the trial outcomes. Independent
+thinning gives independent success and failure processes of rates
+$p$ and $1-p$. If $T$ is the $r$th success time, $pT$ is unit-rate
+Gamma of shape $r$, and the failures before $T$ have Poisson mean
+$(1-p)T$ conditional on $T$. The count law and the coupling therefore
+describe the same stopped trial count.
+
+For $H\sim\G(s,\lambda)$ and $0<q<s$, the Gamma integral yields
+\begin{equation}\label{eq:inverse}
+ \E H^{-q}=\lambda^q\frac{\Gamma(s-q)}{\Gamma(s)}.
+\end{equation}
+By \eqref{eq:posterior} and \eqref{eq:inverse},
+$\E(Y\mid K)=c p^{-q} A_q(r+K)$, a realization of $X_p$.
+The mean follows from \eqref{eq:inverse} at $s=r,\lambda=1$.
+For any admissible $L$, subtract a supporting affine minorant.
+Conditional Jensen for the nonnegative remainder, followed by restoration
+of the common finite affine expectation, gives $X_p\cx Y$.
+
+\subsection{Projecting between two sampling parameters}
+Use the same $G$ and put $t_i=(1-p_i)/p_i$, so $0<t_2<t_1$.
+Conditionally on $G=g$, take independent counts $K_2$ and $D$ with
+Poisson means $t_2g$ and $(t_1-t_2)g$ and set $K_1=K_2+D$.
+The two marginals follow from the fixed-parameter calculation. The joint
+likelihood for $K_2=k,D=d$ is proportional, as a function of $g$,
+to $g^{k+d} e^{-t_1g}$. Consequently the posterior given the pair
+is $\G(r+k+d,1/p_1)$, the same posterior as for $K_1=k+d$ alone.
+With $Z_i=c p_i^{-q}A_q(r+K_i)$, this proves
+\[
+   Z_1=\E(Y\mid K_2,D),\qquad
+   Z_2=\E(Y\mid K_2),\qquad
+   \E(Z_1\mid K_2)=Z_2.
+\]
+The tower property applies to the nested fields generated by $K_2$
+and $(K_2,D)$. In general the fields generated by $K_1$ and $K_2$
+alone are nonnested, so a tower step using only those fields would
+lack its nesting hypothesis.
+
+Equivalently, given $K_2=k$, the increment has the negative-binomial
+failure law of shape $r+k$ and success probability $p_1/p_2$.
+Indeed, mix $\Poi((t_1-t_2)G)$ against the posterior
+$\G(r+k,1/p_2)$ and note that $(1/p_2)/(1/p_2+t_1-t_2)=p_1/p_2$.
+This specifies a stochastic row on $d\ge0$, with strictly positive
+mass at every $d$. Its mean in the payoff coordinate is $Z_2$.
+Conditional Jensen in this count pair gives the first convex comparison.
+
+\section{Exact equality and risk plateaus}
+
+\begin{theorem}[Equality and strictness]\label{thm:equality}
+Fix an admissible $L$ and $0<p_1<p_2<1$. If $R_L(p_1)$ is finite,
+then $R_L(p_2)$ is finite, and $R_L(p_2)=R_L(p_1)$ if and only if
+$L$ is affine on $(0,M(p_1)]$. For a fixed $p$, if $\E L(Y)$ is
+finite, then $R_L(p)=\E L(Y)$ if and only if $L$ is affine on
+$(0,\infty)$. In each comparison failure of the corresponding
+affinity condition gives a strict inequality under the stated
+finiteness hypothesis.
+\end{theorem}
+
+\begin{proof}
+Write $z_k=c p_1^{-q} A_q(r+k)$ for the atoms of the larger
+finite-parameter payoff. The Gamma recurrence gives
+$z_{k+1}/z_k=1-q/(r+k)\in(0,1)$. The product tends to zero,
+since $\sum_{k\ge0}q/(r+k)=+\infty$ and $\log(1-u)\le-u$.
+Thus $z_0=M(p_1)$ is attained with mass $p_1^r$, and the convex
+hull of the atoms is the half-open interval $(0,M(p_1)]$.
+
+The order and the affine lower bound give finiteness of the smaller risk.
+In the count-pair coupling all row Jensen gaps are nonnegative and
+integrable. Equality forces every positive-probability row to have
+zero gap. In particular $K_2=0$ has probability $p_2^r>0$.
+Its conditional mean is $M(p_2)$ and it charges every $z_k$.
+A supporting line of $L$ at $M(p_2)$ has zero expected contact gap on
+this row, so every $z_k$ lies on the line. Between two consecutive
+atoms, convexity puts $L$ below their chord while the supporting
+line bounds it below. This proves affinity on the asserted interval.
+Conversely, both payoffs lie there and their means agree, so affinity
+gives equality.
+
+For the Gamma comparison, the same argument applies to the zero-failure
+component of \eqref{eq:posterior}. The conditional law of $cG^{-q}$
+charges every positive open interval. The nonnegative contact gap
+from a supporting line must vanish everywhere by continuity.
+Conversely global affinity gives equality by the mean identity.
+\end{proof}
+
+\begin{corollary}[Stop-loss and asymmetric absolute loss]\label{cor:plateau}
+For $h>0$ and $0<p_1<p_2<1$,
+\[
+ \E(X_{p_2}-h)_+<\E(X_{p_1}-h)_+
+ \quad\Longleftrightarrow\quad h<M(p_1).
+\]
+At and above $M(p_1)$ both expectations vanish. For every $h>0$ and
+interior $p$, the finite-parameter stop-loss expectation is strictly
+smaller than the Gamma stop-loss expectation.
+
+For $a,b>0$, define $L_{a,b}(x)=a(1-x)_++b(x-1)_+$. The unclipped
+risk strictly decreases between $p_1$ and $p_2$ exactly when
+$p_1<p_*:=\mu^{1/q}$. If $p_*<1$, the plateau on $[p_*,1)$ has
+value $a(1-\mu)$. If $p_*\ge1$, the risk is strictly decreasing
+on $(0,1)$.
+\end{corollary}
+
+\begin{proof}
+The losses have at most linear growth, so all relevant expectations
+are finite. The hinge at $h$ is affine on $(0,M(p_1)]$ exactly
+when $h\ge M(p_1)$. The asymmetric absolute loss has a kink at
+one and is affine on that interval exactly when $M(p_1)\le1$,
+equivalently $p_1\ge p_*$. If $p\ge p_*$, then $X_p\le1$,
+giving $R_{L_{a,b}}(p)=a(1-\mu)$. The positive hinge is nonaffine
+on the full ray, so Theorem~\ref{thm:equality} gives the strict
+Gamma stop-loss comparison.
+\end{proof}
+
+The finiteness qualifications matter even at an interior parameter.
+For example, $r=2$, $q=c=1$ and $L(x)=\exp(1/x^2)$ yield infinite
+risk at every $p$. In \eqref{eq:nb} the decay is geometric up to
+a polynomial factor, whereas the loss at $N_p=n$ grows as
+$\exp(p^2(n-1)^2)$. Equality of infinite extended risks therefore
+does not force affinity. A hinge at $M(p_1)$ instead gives finite
+equality between the two parameters and strict inequality against Gamma.
+
+\section{Weak convergence and signed risk sharpness}
+To complete Theorem~\ref{thm:chain}, take independent unit exponentials
+$E_1,\ldots,E_r$ on a common space. For each $p$,
+$W_i(p)=\lceil E_i/[-\log(1-p)]\rceil$ has the geometric law
+with success probability $p$, since $\Prob(W_i(p)>k)=(1-p)^k$
+for integers $k\ge0$. The sum $\widetilde N_p=\sum_i W_i(p)$
+has the law of $N_p$. As $p\downarrow0$, almost surely
+$p\widetilde N_p\to\sum_i E_i=:\widetilde G$ and
+$\widetilde N_p\to\infty$. The two limits follow from
+$p/[-\log(1-p)]\to1$ and a rounding error bounded by $rp$ in the
+scaled count. The fixed-shift Gamma ratio asymptotic
+$\Gamma(n-q)/\Gamma(n)\sim n^{-q}$ follows from Stirling's formula.
+Hence on this common space
+\[
+ \frac{c A_q(\widetilde N_p)}{p^q}
+ =c\bigl(\widetilde N_p^q A_q(\widetilde N_p)\bigr)
+       (p\widetilde N_p)^{-q}
+ \longrightarrow c\widetilde G^{-q}
+ \quad\text{almost surely}.
+\]
+The limit has the law of $Y$ because $\widetilde G\sim\G(r,1)$.
+This proves weak convergence.
+
+Let $\ell$ be an affine minorant of $L$. For each sequence
+$p_j\to0$ in $(0,1)$ apply Fatou's lemma to $L-\ell\ge0$ under
+this coupling, using continuity of $L$ on the ray. The common
+expectation $\ell(\mu)$ then gives
+$\E L(Y)\le\liminf_j R_L(p_j)$. The opposite bound for the
+limsup follows from the fixed-parameter convex order.
+The limit holds along every such sequence, including when it is
+$+\infty$. The limit and uniform upper bound give the supremum
+identity. This proof uses only first moments. In fact,
+$\E Y^2<\infty$ exactly when $2q<r$.
+
+\section{Asymmetric absolute-risk minimaxity}\label{sec:minimax}
+Fix $a,b>0$. For an action $A$, the loss at $p$ is
+$L_{a,b}(A/p^q)$, with $L_{a,b}(0)=a$ in spaces that permit zero.
+A randomized count rule assigns to each $n\ge r$ a probability measure
+on the specified action space, independently of $p$. A randomized
+stopped-history rule instead assigns a measure to each stopped word.
+A deterministic rule assigns a point mass. The risk is the
+nonnegative expectation over the trials and the conditional action law.
+A worst-case risk is a supremum over $p\in(0,1)$.
+
+\begin{theorem}[Exact fractional-power minimax risk]\label{thm:minimax}
+Let $m>0$ be the unique solution of $F_{r-q}(m)=a/(a+b)$ and let
+\begin{equation}\label{eq:minimax}
+ \delta_*(n)=m^q A_q(n),\qquad
+ R^*=a-(a+b)F_r(m)>0.
+\end{equation}
+The numerator $m^q$ uniquely minimizes the worst-case risk within the
+Gamma-ratio family with positive numerator. The rule $\delta_*$ has
+risk strictly below $R^*$ for every $0<p<1$, with limit $R^*$ as
+$p\downarrow0$.
+
+For each of the following five action spaces, the infimum of the
+worst-case risks equals $R^*$. The stated deterministic count rule
+attains it, for count or stopped-history observations and for
+deterministic or randomized competitors. Its risk is strictly below
+$R^*$ in the interior and tends to $R^*$ as $p\downarrow0$.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Action space & Attaining rule \\
+\midrule
+$(0,\infty)$ & $\delta_*$ \\
+$[0,\infty)$ & $\delta_*$ \\
+$(0,1]$ & $\min(\delta_*,1)$ \\
+$(0,1)$ & $\min(\delta_*,h)$ for one fixed $0<h<1$ chosen as in Section~\ref{sec:constrained-actions} \\
+$[0,1]$ & $\min(\delta_*,1)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\subsection{The Gamma quantile and the family optimum}
+The Gamma CDF with shape $r-q>0$ is continuous, strictly increasing
+on the ray, and has endpoint limits zero and one. This proves the
+claim about $m$. Put $J(c)=\E L_{a,b}(cG^{-q})$ and
+$B=\Gamma(r-q)/\Gamma(r)$. The density tilt is
+$g^{-q}f_r(g)=B f_{r-q}(g)$. At $c>0$ the kink occurs at
+$G=c^{1/q}$, an event of probability zero. Since $L_{a,b}$ is
+$C$-Lipschitz with $C=\max(a,b)$, the difference quotients in $c$
+are dominated by $C G^{-q}$, which is integrable. Differentiation
+therefore gives
+\[
+ J'(c)=B\bigl((a+b)F_{r-q}(c^{1/q})-a\bigr).
+\]
+It is negative below $m^q$ and positive above. This proves strict
+uniqueness. Equivalently, the right-hand side is a supporting slope
+for $J$ by pointwise convexity. Applying that slope at an intermediate
+numerator between $m^q$ and a competing one also gives strict uniqueness.
+
+For $u=c^{1/q}$, split at $G=u$ to obtain
+\begin{equation}\label{eq:split}
+ J(c)=a-(a+b)F_r(u)
+       +cB\bigl((a+b)F_{r-q}(u)-a\bigr).
+\end{equation}
+The first term results from the probabilities of under- and overestimation,
+and the last term from the tilted integrals on the same two regions.
+At $u=m$ the last term vanishes. The resulting $R^*$ is positive
+because $G>m$ has positive probability and the loss is positive there.
+Theorem~\ref{thm:chain} identifies $J(c)$ as the worst-case risk
+for each positive $c$. The strict Gamma comparison in
+Theorem~\ref{thm:equality} applies at $c=m^q$ because
+$L_{a,b}$ is nonaffine and has finite Gamma risk. This proves the
+family assertions, including the right limit and the strict interior bound.
+
+\subsection{From family optimization to a decision-theoretic lower bound}
+Mendo's Theorem 3 and (18) \cite[pp.~6--7 of arXiv v3]{Mendo2012}
+supply the following lower-bound direction. For any fixed positive
+randomized count rule $D$ estimating $p$ under a nonnegative
+loss $\widetilde L$ satisfying Assumptions 1, 2$'$, 3$'$ and 4,
+\begin{equation}\label{eq:mendo-lower}
+ \limsup_{p\downarrow0}\E_p\widetilde L(D/p)
+ \ \ge\ \inf_{\Omega>0}\E\widetilde L(\Omega/G).
+\end{equation}
+Here a fixed rule means that the conditional action laws given the count
+do not depend on $p$. Equations (8)--(9) in the source specify these
+laws and the risk, allowing infinite risk. The comparison in (18) uses
+the subclass with a positive limit of the scaled deterministic action
+$nD(n)$ to compute the benchmark. The competitors in Theorem 3 include
+all the count kernels in (9).
+
+For a positive rule $A$ estimating $p^q$, push each conditional
+action law forward by $z\mapsto z^{1/q}$ to obtain $D=A^{1/q}$.
+Both power maps are continuous on the ray. With
+$\widetilde L(x)=L_{a,b}(x^q)$ the risk is preserved because
+$\widetilde L(D/p)=L_{a,b}(A/p^q)$ pointwise. Appendix~\ref{app:mendo}
+checks all four groups of hypotheses. Since $\Omega\mapsto\Omega^q$
+is onto the positive numerator range, the infimum in
+\eqref{eq:mendo-lower} is $\inf_{c>0}J(c)=R^*$. A supremum over the
+entire parameter interval is at least the one-sided limsup at zero.
+This proves the lower bound for positive randomized count rules.
+The deterministic count rule $\delta_*$ gives the matching upper
+bound and hence minimax attainment. Positive deterministic count
+rules inherit the same lower bound.
+
+\subsection{Stopped histories and constrained actions}\label{sec:constrained-actions}
+Every possible stopped word of length $n$ has probability
+$p^r(1-p)^{n-r}$. Its last trial is a success, with $r-1$
+successes preceding it. Thus conditional on $N_p=n$, the word
+is uniform on the $\binom{n-1}{r-1}$ admissible words.
+Average any word-level decision kernel uniformly over this finite
+fiber. The resulting count kernel is measurable on the discrete
+count space and preserves the joint law of count and action for
+every $p$. It can randomize even if the original word rule is
+deterministic. Since the lower bound permits randomized count rules
+and the witnesses in the theorem are deterministic count rules, the
+argument applies to both classes of competitors in either information
+structure.
+
+For action constraints write $A_* = \delta_*(N_p)$ and
+$R(p)=\E_p L_{a,b}(A_*/p^q)$. Clipping at one only changes actions
+above the target $p^q<1$ and weakly improves the loss. To obtain a
+single cutoff strictly below one, fix any $p_0\in(0,1)$ and let
+$d=R^*-R(p_0)>0$. Choose
+\[
+ \max\{p_0^q,\,1-dp_0^q/C\}<h<1,\qquad C=\max(a,b).
+\]
+For $p\le p_0$, clipping at $h$ weakly improves the loss since
+$h>p^q$. For $p>p_0$, compare first to clipping at one. The two
+clipped actions differ by at most $1-h$, so Lipschitz continuity
+bounds the risk at cutoff $h$ by
+$R(p)+C(1-h)/p^q\le R(p_0)+C(1-h)/p_0^q<R^*$.
+Both clipped rules are positive, so their worst-case risks are
+at least $R^*$ by the positive lower bound. For any fixed cutoff
+$H>0$, the counts with $\delta_*(n)>H$ form a finite set since
+$A_q(n)\to0$. Their total probability is $O(p^r)$ by
+\eqref{eq:nb}. The absolute change of loss on that set is at most
+$C\delta_*(r)/p^q$. The resulting risk difference tends to zero
+since $q<r$. This gives the boundary limits for both clipped rules.
+
+For a nonnegative count competitor $Z$, let its supremum risk be
+$S$. An infinite $S$ already satisfies the lower bound. Otherwise,
+form the midpoint output $W=(Z+A_*)/2$, using the same count and
+randomization.
+This yields a positive kernel because $A_*>0$ at every count.
+Convexity of the loss on $[0,\infty)$ implies that the supremum
+risk of $W$ is at most $(S+R^*)/2$.
+The positive lower bound gives $R^*\le S$. The raw rule is feasible
+on $[0,\infty)$ and the unit-clipped rule on $[0,1]$. The argument
+mixes realized actions, so every resulting output is positive.
+This completes Theorem~\ref{thm:minimax}.
+
+\section{Mendo's conjecture and prior-art recoveries}
+\begin{corollary}[Mendo's uniform absolute-risk conjecture, strict form]
+\label{cor:mendo}
+Let $r\ge2$, and let $m_r$ be the median of $\G(r-1,1)$. For
+$\widehat p=m_r/(N_p-1)$ and every $0<p<1$,
+\[
+ \E_p\left|\frac{\widehat p}{p}-1\right|
+ <\frac{2m_r^{r-1}e^{-m_r}}{\Gamma(r)}.
+\]
+The right-hand side is both the limit as $p\downarrow0$ and the
+supremum over $0<p<1$.
+\end{corollary}
+\begin{proof}
+Set $q=a=b=1$ in the family assertions of Theorem~\ref{thm:minimax},
+using the Gamma
+recurrence to identify $A_1(n)=1/(n-1)$. Integration by parts gives
+$F_{r-1}(m_r)-F_r(m_r)=m_r^{r-1}e^{-m_r}/\Gamma(r)$.
+Then $F_{r-1}(m_r)=1/2$ turns \eqref{eq:minimax} into the displayed
+constant. For general $a,b>0$ and $q=1$ the same computation gives
+$(a+b)m^{r-1}e^{-m}/\Gamma(r)$ at the corresponding quantile.
+\end{proof}
+
+The non-strict conjecture appears in \cite[arXiv v1, \S4.3]{MendoHernando2010}
+and \cite[arXiv v3, \S4.2]{Mendo2012}. In the symmetric case
+Alm's Gamma median bound \cite[Theorem 1]{Alm2003} gives
+$m_r\le r-2+\log 2<r-1$, so the raw rule takes values in $(0,1)$.
+Corollary~\ref{cor:plateau} gives its threshold $p_*=m_r/(r-1)$.
+At $r=2$, $m_2=\log 2$, so the threshold and supremum risk are both
+$\log 2$ and the plateau value is $1-\log 2$.
+For $p>0$, Figure~\ref{fig:mendo} evaluates the risk from the finite sum
+\begin{equation}\label{eq:figure}
+ 1-\log 2+2\sum_{1\le j<\log(2)/p}
+    (\log(2)-jp)p(1-p)^{j-1},
+ \qquad j=N_p-1.
+\end{equation}
+This follows from \eqref{eq:nb} and
+$|x-1|=1-x+2(x-1)_+$. The truncation at the positive excess is exact.
+
+\begin{figure}[tb]
+ \centering
+ \includegraphics[width=0.88\linewidth]{figures/mendo-plateau.pdf}
+ \caption{Symmetric absolute relative risk of the unclipped
+ $\log(2)/(N_p-1)$ rule with $r=2$ and $q=a=b=1$.
+ The curve uses the finite sum \eqref{eq:figure} at sampled interior
+ probabilities. The open marker is the boundary supremum, and the
+ vertical guide marks the start of the exact plateau. Floating-point
+ evaluations illustrate the proof.}
+ \label{fig:mendo}
+\end{figure}
+
+\paragraph{Unbiased estimation.}
+The common mean gives
+$\E_p[A_q(N_p)/A_q(r)]=p^q$. To see uniqueness among integrable
+unbiased count rules, subtract two such rules to obtain $u(n)$ of
+mean zero at every $p$. Divide its expectation by $p^r$. This gives
+a power series with coefficients $\binom{r+k-1}{r-1}u(r+k)$
+vanishing for every $1-p\in(0,1)$. Absolute convergence at each such
+point follows from integrability. Uniqueness of power-series
+coefficients makes every $u(n)$ zero. This is DeGroot's
+coefficient argument \cite[Theorem~4.1]{DeGroot1959}. At integer
+$q$ the ratio is $\prod_{j=1}^q(r-j)/(N_p-j)$. The argument concerns
+unbiased estimation by a function of the count.
+
+\paragraph{Squared relative error.}
+For $r\ge3$, $q=1$ and $L(x)=(x-1)^2$, the comparison risk is
+$1-2c/(r-1)+c^2/[(r-1)(r-2)]$ by \eqref{eq:inverse}.
+Its minimum at $c=r-2$ is $1/(r-1)$. Theorems~\ref{thm:chain}
+and \ref{thm:equality} give that supremum and strict inequality
+in the interior. Minimaxity over positive randomized count rules
+follows from the published result
+\cite[arXiv v3, \S4.3, Proposition 4 and Corollary 3]{Mendo2012}.
+This is an established special case, with a finite second
+inverse moment in its stated range.
+
+\section{Formal verification and scope}\label{sec:verification}
+The formal development models the infinite product Bernoulli
+experiment, almost-sure termination, the count law and the count--Gamma
+coupling in \texttt{Lemmarc.D001.V32}. Its path count has a default value
+on the null set of nonterminating paths. V33B constructs the count-pair
+law. V34A uses these couplings for the fractional fiber means and the
+moment, order and equality assertions, and uses a Gamma-density histogram
+to prove weak convergence and risk sharpness.
+Section~5 gives a conventional coupling proof of the same limit.
+Lean expresses signed extended comparison through the integral of
+the nonnegative gap above a supporting affine minorant, whose
+common affine expectation is finite. Some component statements
+are written for $r=j+1$ with $j$ a natural number. The manuscript
+uses the frozen $r\ge2$ scope.
+
+The V34B modules establish the positive Gamma quantile, exact
+risk and numerator optimization, and the full stopped-path
+supremum and strict risk assertions. The five action-space
+minimax conclusions are kernel-checked for count rules with
+the explicit hypothesis \texttt{MendoLimsupLower}. The clipping
+and positive midpoint estimates are unconditional. The application
+of Mendo's theorem and the finite stopped-history reduction in
+Section~\ref{sec:minimax} are conventional proofs. The calculation
+of the clipped boundary limits is also conventional.
+
+The artifact inventory records the elaborated theorem types,
+transitive axioms, source hashes, standard Lean kernel checks,
+and independent Lean4Lean replay on the pinned Lean 4.36.0
+toolchain. An independent technical audit rebuilt the unchanged
+Lean sources using freshly acquired dependencies, inspected 180
+distinct target declarations, and replayed all eleven fresh exports
+with both kernels. The transitive foundational axioms across the
+targets are \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}. Ten export digests matched their comparison
+records. The migrated V3.2 Mendo export had a different digest and
+passed both kernels. The technical audit used independent workspaces
+and caches on a shared host (Level B). The artifact's verification
+record gives the comparison details. An independent AI mathematical
+review checked the manuscript's arguments and the published-source
+application. Independent human peer review has not been obtained.
+
+\section{Related work and limitations}
+DeGroot's unbiased-estimation framework \cite[Theorem 4.1]{DeGroot1959}
+gives the unbiased scaling of the Gamma ratio. Hubert and Pyke
+\cite{HubertPyke2000} study sequential estimation of functions of $p$.
+Huber's Gamma Bernoulli construction \cite{Huber2017} supplies
+the augmentation behind the fixed-parameter Jensen comparison.
+
+The ordinary non-strict comparison of Theorem~\ref{thm:chain}
+between sampling parameters follows throughout $0<q<r$ from the
+conditional-mean comparison of Denuit and Robert
+\cite[Proposition 2.1, p.~48]{DenuitRobert2023}. Take $U_1=Y$,
+$U_2=K_1$ and $W=K_2-K_1$. Given $K_1$, the thinning that retains
+each count with probability $t_2/t_1$ is independent of $G$. Thus
+$\E(U_1\mid U_2,W)=\E(U_1\mid U_2)$, and their proposition compares
+the conditional means given $U_2+W$ and $U_2$. It requires no
+second moment here. We treat signed extended risks explicitly
+by subtracting an affine minorant. Dendoncker, Denuit, and Robert
+\cite[Propositions 2.1 and 3.1]{DendonckerDenuitRobert2026}
+give related latent-mixture comparisons.
+
+Our focus is the exact finite-parameter affinity interval, signed
+extended risks and their boundary sharpness, the fractional-power
+asymmetric minimax synthesis, and the Lean development. The strict
+resolution of Mendo's conjecture uses established projection and
+Jensen arguments. The literature review establishes neither
+mathematical nor formalization priority.
+
+The results concern a fixed number of Bernoulli successes and
+$0<q<r$. The minimax result concerns the specified asymmetric
+absolute loss and action spaces, and the uniqueness claim
+concerns the positive-numerator family. A fully formal proof of
+Mendo's general theorem, a formal stopped-history kernel reduction,
+and a general formal Gamma median-versus-mean theorem are outside
+this verification scope.
+
+\paragraph{Contributions.}
+Lemmarc is the project attribution. The maintainer directed the
+research and oversees release. AI systems contributed proofs,
+formalization, literature checks, internal review and writing.
+
+\paragraph{Correspondence.}
+\begin{tabular}[t]{@{}ll@{}}
+General correspondence & \href{mailto:contact@lemmarc.org}{\texttt{contact@lemmarc.org}}\\
+Research inquiries & \href{mailto:research@lemmarc.org}{\texttt{research@lemmarc.org}}\\
+Corrections and attribution & \href{mailto:corrections@lemmarc.org}{\texttt{corrections@lemmarc.org}}
+\end{tabular}
+
+\appendix
+\section{Applicability of the published lower bound}\label{app:mendo}
+The transformed loss has branches $\widetilde L(x)=a(1-x^q)$
+for $0<x\le1$ and $\widetilde L(x)=b(x^q-1)$ for $x\ge1$.
+For Assumption 1 of \cite{Mendo2012}, continuity and monotonicity
+on each side of one give bounded variation on every compact
+subinterval of the ray. There are no discontinuities, as required
+by 2$'$. For 3$'$, the ratio to $x^0$ at zero tends to $a>0$,
+and the ratio to $x^q$ at infinity tends to $b>0$.
+These supply the two-sided power bounds with exponents $0$ and $q$,
+both below $r$.
+
+For Assumption 4.1 take $0<\xi<1$. The loss decreases on
+$(0,\xi)$. Integration by parts, splitting at one, gives (14)'s integral
+\begin{align*}
+ \int_\xi^\infty[\widetilde L(\xi)-\widetilde L(x)]x^{-r-1}\,dx
+ &= -\frac1r\int_\xi^\infty \widetilde L'(x)x^{-r}\,dx \\
+ &=\frac qr\left[a\int_\xi^1x^{q-r-1}\,dx
+             -b\int_1^\infty x^{q-r-1}\,dx\right] \\
+ &=\frac{q}{r(r-q)}\left[a\xi^{q-r}-(a+b)\right].
+\end{align*}
+At $\xi$ the boundary term is zero, the two terms at one cancel
+by continuity, and the term at infinity vanishes since $q<r$.
+Taking $\xi=[a/(2(a+b))]^{1/(r-q)}$ makes the bracket $a+b>0$.
+For Assumption 4.2(b), choose $\xi'=2$ and derivative order one.
+The loss is nondecreasing beyond two and smooth near it, with
+first derivative $bq2^{q-1}>0$. There are no lower positive-order
+derivatives to check in (15), and (16) has the required sign.
+This establishes the hypotheses behind \eqref{eq:mendo-lower}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

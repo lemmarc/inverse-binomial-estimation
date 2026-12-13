@@ -1,0 +1,51 @@
+MATH-001 V3.2, milestone B, 2026-12-08. Commands run from the repository root.
+V3.1 oleans were already populated by the strict baseline driver.
+
+lake env sh -c 'LEAN_PATH="$PWD/build/d001-v31:$LEAN_PATH"; export LEAN_PATH; exec lean -DwarningAsError=true --root=discoveries/D001/formalization/v32 -o build/d001-v32/GammaMixture.olean discoveries/D001/formalization/v32/GammaMixture.lean'
+Exit 0.
+'OpenLemma.D001.gammaComponent_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.gamma_count_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.gamma_mixture_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.lintegral_gamma_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.countGammaJoint_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.countGammaJoint_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.countGammaJoint_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenLemma.D001.countGammaJoint_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Elaborated statements from a strict scratch file importing GammaMixture and issuing #check.
+Exit 0.
+OpenLemma.D001.gammaComponent (j : ℕ) (p : ℝ) (k : ℕ) : MeasureTheory.Measure ℝ
+OpenLemma.D001.gammaComponent_probability (j k : ℕ) {p : ℝ} (hp : 0 < p) :
+  MeasureTheory.IsProbabilityMeasure (gammaComponent j p k)
+OpenLemma.D001.gamma_count_atom (j k : ℕ) {p g : ℝ} (hp : 0 < p) (hp1 : p < 1) (hg : 0 < g) :
+  ProbabilityTheory.gammaPDF (↑j + 1) 1 g * (ProbabilityTheory.poissonMeasure ((1 - p) / p * g).toNNReal) {k} =
+    ENNReal.ofReal (D001.V31.countWeight j p k) * ProbabilityTheory.gammaPDF (↑j + ↑k + 1) (1 / p) g
+OpenLemma.D001.gamma_mixture_measure (j : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) :
+  (MeasureTheory.Measure.sum fun k => ENNReal.ofReal (D001.V31.countWeight j p k) • gammaComponent j p k) =
+    ProbabilityTheory.gammaMeasure (↑j + 1) 1
+OpenLemma.D001.lintegral_gamma_mixture (j : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) (f : ℝ → ENNReal) :
+  ∫⁻ (g : ℝ), f g ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1 =
+    ∑' (k : ℕ), ENNReal.ofReal (D001.V31.countWeight j p k) * ∫⁻ (g : ℝ), f g ∂gammaComponent j p k
+OpenLemma.D001.countGammaJoint (j : ℕ) (p : ℝ) : MeasureTheory.Measure (ℕ × ℝ)
+OpenLemma.D001.countGammaJoint_fst (j : ℕ) {p : ℝ} (hp : 0 < p) :
+  MeasureTheory.Measure.map Prod.fst (countGammaJoint j p) = D001.V31.countMeasure j p
+OpenLemma.D001.countGammaJoint_snd (j : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) :
+  MeasureTheory.Measure.map Prod.snd (countGammaJoint j p) = ProbabilityTheory.gammaMeasure (↑j + 1) 1
+OpenLemma.D001.countGammaJoint_probability (j : ℕ) {p : ℝ} (hp : 0 < p) (hp1 : p < 1) :
+  MeasureTheory.IsProbabilityMeasure (countGammaJoint j p)
+OpenLemma.D001.countGammaJoint_fiber (j k : ℕ) (p : ℝ) {s : Set ℝ} (hs : MeasurableSet s) :
+  (countGammaJoint j p) ({k} ×ˢ s) = ENNReal.ofReal (D001.V31.countWeight j p k) * (gammaComponent j p k) s
+
+lake env sh -c 'LEAN_PATH="$PWD/build/d001-v32:$PWD/build/d001-v31:$LEAN_PATH"; export LEAN_PATH; exec leanexport GammaMixture -- OpenLemma.D001.gammaComponent_probability OpenLemma.D001.gamma_count_atom OpenLemma.D001.gamma_mixture_measure OpenLemma.D001.lintegral_gamma_mixture OpenLemma.D001.countGammaJoint_fst OpenLemma.D001.countGammaJoint_snd OpenLemma.D001.countGammaJoint_probability OpenLemma.D001.countGammaJoint_fiber' > build/d001-v32/GammaMixture.ndjson
+Exit 0, stderr empty.
+ 282000238 build/d001-v32/GammaMixture.ndjson
+01d690e0c1edb180a5ab4f688d83dff6eef12d4346c1764cf588090fa92b141e  build/d001-v32/GammaMixture.ndjson
+
+lean_dist=$(lean --print-prefix)
+"$lean_dist/bin/leanchecker" --from-export build/d001-v32/GammaMixture.ndjson
+Exit 0.
+Lean default kernel accepts the solution
+
+"$lean_dist/bin/lean4lean" --import build/d001-v32/GammaMixture.ndjson
+Exit 0.
+checked 44114 declarations

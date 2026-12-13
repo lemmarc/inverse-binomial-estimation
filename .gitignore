@@ -1,0 +1,7 @@
+/.lake/
+/.mathlib-cache/
+/.venv/
+/.uv-cache/
+/build/
+__pycache__/
+.DS_Store

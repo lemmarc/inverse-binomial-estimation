@@ -1,0 +1,22 @@
+2026-12-08 America/New_York. Repository root. Lean 4.36.0, Mathlib v4.36.0.
+Strict compilation:
+lake env sh -c 'export LEAN_PATH="$PWD/build/d001-v31:${LEAN_PATH:-}"; src=discoveries/D001/formalization/v32; exec lean -DwarningAsError=true --root="$src" -o build/d001-v32/StoppedBernoulli.olean "$src/StoppedBernoulli.lean"'
+Exit 0, empty compiler output.
+
+Export:
+lake env sh -c 'export LEAN_PATH="$PWD/build/d001-v32:$PWD/build/d001-v31:${LEAN_PATH:-}"; exec leanexport StoppedBernoulli -- OpenLemma.D001.bernoulliTrial_singleton OpenLemma.D001.bernoulliPath_coordinate OpenLemma.D001.bernoulliPath_independent OpenLemma.D001.stoppedTrials_support OpenLemma.D001.stoppedTrials_ae OpenLemma.D001.stoppedTrials_measure OpenLemma.D001.stoppedFailures_map' > build/d001-v32/StoppedBernoulli.ndjson
+Exit 0. 2,847,523 lines, 154,096,144 bytes.
+
+Standard kernel replay:
+"$(lean --print-prefix)/bin/leanchecker" --from-export build/d001-v32/StoppedBernoulli.ndjson
+Lean default kernel accepts the solution
+Exit 0.
+
+Independent replay:
+"$(lean --print-prefix)/bin/lean4lean" --import build/d001-v32/StoppedBernoulli.ndjson
+checked 29166 declarations
+Exit 0.
+
+Source and export SHA-256:
+c0e68f8c7ad867ac38631759cad2fd0da1ec2af32fd1893b60141b6fa442e708  discoveries/D001/formalization/v32/StoppedBernoulli.lean
+b0254e662940e729be2d9fe9eddb16a38b9080d24b7b7ccea0e8bef2cd1cdfe6  build/d001-v32/StoppedBernoulli.ndjson

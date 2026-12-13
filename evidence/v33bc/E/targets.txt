@@ -1,0 +1,11 @@
+Lemmarc.D001.V33C.Equality
+Lemmarc.D001.countParameter_contact_of_eq
+Lemmarc.D001.inverseCountPayoff_zero
+Lemmarc.D001.inverseCountPayoff_strictAnti
+Lemmarc.D001.inverseCountPayoff_mem_Ioc
+Lemmarc.D001.inverseCountPayoff_tendsto_zero
+Lemmarc.D001.inverseCountPayoff_interval_cover
+Lemmarc.D001.affine_on_Ioc_of_inverseCountPayoff_contact
+Lemmarc.D001.stoppedPayoff_mem_Ioc
+Lemmarc.D001.inverseBinomial_parameter_eq_iff_affine
+Lemmarc.D001.inverseBinomial_parameter_lt_iff_not_affine

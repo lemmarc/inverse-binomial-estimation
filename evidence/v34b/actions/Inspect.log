@@ -1,0 +1,343 @@
+@Lemmarc.D001.V34B.gammaRisk_integrable : ∀ {j : ℕ} {q : ℝ},
+  0 < q →
+    q < ↑j + 1 →
+      ∀ (c a b : ℝ),
+        MeasureTheory.Integrable (Lemmarc.D001.asymmAbsLoss a b ∘ Lemmarc.D001.V34A.gammaPayoff q c)
+          (ProbabilityTheory.gammaMeasure (↑j + 1) 1)
+'Lemmarc.D001.V34B.gammaRisk_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.family_risk_bounds : ∀ {j : ℕ} {q c a b : ℝ},
+  0 < q →
+    q < ↑j + 1 →
+      0 < c →
+        0 < a →
+          0 < b →
+            (∀ p ∈ Set.Ioo 0 1, Lemmarc.D001.V34A.asymmetricRisk j p q c a b < Lemmarc.D001.V34B.gammaRisk j q c a b) ∧
+              Filter.Tendsto (fun p => Lemmarc.D001.V34A.asymmetricRisk j p q c a b) (nhdsWithin 0 (Set.Ioi 0))
+                  (nhds (Lemmarc.D001.V34B.gammaRisk j q c a b)) ∧
+                Lemmarc.D001.V34B.familySup j q c a b = Lemmarc.D001.V34B.gammaRisk j q c a b
+'Lemmarc.D001.V34B.family_risk_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gammaRisk_pos : ∀ {j : ℕ} {q c a b : ℝ},
+  0 < q → q < ↑j + 1 → 0 < c → 0 < a → 0 < b → 0 < Lemmarc.D001.V34B.gammaRisk j q c a b
+'Lemmarc.D001.V34B.gammaRisk_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gamma_withDensity_inversePower : ∀ {r q : ℝ},
+  0 < q →
+    q < r →
+      ((ProbabilityTheory.gammaMeasure r 1).withDensity fun x => ENNReal.ofReal (x ^ (-q))) =
+        ENNReal.ofReal (Lemmarc.D001.V34A.gammaRatio r q) • ProbabilityTheory.gammaMeasure (r - q) 1
+'Lemmarc.D001.V34B.gamma_withDensity_inversePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gammaPayoff_setIntegral : ∀ {r q : ℝ},
+  0 < q →
+    q < r →
+      ∀ (c : ℝ) {s : Set ℝ},
+        MeasurableSet s →
+          ∫ (x : ℝ) in s, Lemmarc.D001.V34A.gammaPayoff q c x ∂ProbabilityTheory.gammaMeasure r 1 =
+            c * Lemmarc.D001.V34A.gammaRatio r q * (ProbabilityTheory.gammaMeasure (r - q) 1).real s
+'Lemmarc.D001.V34B.gammaPayoff_setIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gammaRisk_split : ∀ {r q m : ℝ},
+  0 < q →
+    q < r →
+      0 < m →
+        ∀ (a b : ℝ),
+          ∫ (x : ℝ),
+              Lemmarc.D001.asymmAbsLoss a b
+                (Lemmarc.D001.V34A.gammaPayoff q (m ^ q) x) ∂ProbabilityTheory.gammaMeasure r 1 =
+            a - (a + b) * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure r 1)) m +
+              m ^ q * Lemmarc.D001.V34A.gammaRatio r q *
+                ((a + b) * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (r - q) 1)) m - a)
+'Lemmarc.D001.V34B.gammaRisk_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gammaRisk_of_numerator : ∀ {r q c : ℝ},
+  0 < q →
+    q < r →
+      0 < c →
+        ∀ (a b : ℝ),
+          ∫ (x : ℝ),
+              Lemmarc.D001.asymmAbsLoss a b (Lemmarc.D001.V34A.gammaPayoff q c x) ∂ProbabilityTheory.gammaMeasure r 1 =
+            a - (a + b) * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure r 1)) (c ^ (1 / q)) +
+              c * Lemmarc.D001.V34A.gammaRatio r q *
+                ((a + b) * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (r - q) 1)) (c ^ (1 / q)) - a)
+'Lemmarc.D001.V34B.gammaRisk_of_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gammaRisk_reweight : ∀ {r q : ℝ},
+  0 < q →
+    q < r →
+      ∀ (a b c : ℝ),
+        ∫ (x : ℝ),
+            Lemmarc.D001.asymmAbsLoss a b (Lemmarc.D001.V34A.gammaPayoff q c x) ∂ProbabilityTheory.gammaMeasure r 1 =
+          Lemmarc.D001.V34A.gammaRatio r q *
+            ∫ (x : ℝ), a * max (x ^ q - c) 0 + b * max (c - x ^ q) 0 ∂ProbabilityTheory.gammaMeasure (r - q) 1
+'Lemmarc.D001.V34B.gammaRisk_reweight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gammaRisk_integrable_pos : ∀ {r q m a b : ℝ},
+  0 < q →
+    q < r →
+      0 < m →
+        0 < a →
+          0 < b →
+            MeasureTheory.Integrable (Lemmarc.D001.asymmAbsLoss a b ∘ Lemmarc.D001.V34A.gammaPayoff q (m ^ q))
+                (ProbabilityTheory.gammaMeasure r 1) ∧
+              0 <
+                ∫ (x : ℝ),
+                  Lemmarc.D001.asymmAbsLoss a b
+                    (Lemmarc.D001.V34A.gammaPayoff q (m ^ q) x) ∂ProbabilityTheory.gammaMeasure r 1
+'Lemmarc.D001.V34B.gammaRisk_integrable_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gammaRisk_at_quantile : ∀ {r q m a b : ℝ},
+  0 < q →
+    q < r →
+      0 < m →
+        0 < a →
+          0 < b →
+            ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (r - q) 1)) m = a / (a + b) →
+              ∫ (x : ℝ),
+                  Lemmarc.D001.asymmAbsLoss a b
+                    (Lemmarc.D001.V34A.gammaPayoff q (m ^ q) x) ∂ProbabilityTheory.gammaMeasure r 1 =
+                a - (a + b) * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure r 1)) m
+'Lemmarc.D001.V34B.gammaRisk_at_quantile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gammaRisk_at_quantile_sub : ∀ {r q m a b : ℝ},
+  0 < q →
+    q < r →
+      0 < m →
+        0 < a →
+          0 < b →
+            ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (r - q) 1)) m = a / (a + b) →
+              ∫ (x : ℝ),
+                  Lemmarc.D001.asymmAbsLoss a b
+                    (Lemmarc.D001.V34A.gammaPayoff q (m ^ q) x) ∂ProbabilityTheory.gammaMeasure r 1 =
+                (a + b) *
+                  (↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (r - q) 1)) m -
+                    ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure r 1)) m)
+'Lemmarc.D001.V34B.gammaRisk_at_quantile_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gammaRisk_one_at_quantile : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ {m a b : ℝ},
+      0 < m →
+        0 < a →
+          0 < b →
+            ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j) 1)) m = a / (a + b) →
+              ∫ (x : ℝ), Lemmarc.D001.asymmAbsLoss a b (m / x) ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1 =
+                (a + b) * (m ^ j * Real.exp (-m) / Real.Gamma (↑j + 1))
+'Lemmarc.D001.V34B.gammaRisk_one_at_quantile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gammaRisk_mendoMedian : ∀ {j : ℕ} (hj : 1 ≤ j),
+  have m := Lemmarc.D001.mendoMedian j hj;
+  ∫ (x : ℝ), Lemmarc.D001.asymmAbsLoss 1 1 (m / x) ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1 =
+    2 * m ^ j * Real.exp (-m) / Real.Gamma (↑j + 1)
+'Lemmarc.D001.V34B.gammaRisk_mendoMedian' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gammaCDF_endpoints : ∀ {s : ℝ},
+  0 < s →
+    Filter.Tendsto (↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure s 1))) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧
+      Filter.Tendsto (↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure s 1))) Filter.atTop (nhds 1)
+'Lemmarc.D001.V34B.gammaCDF_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gammaQuantile_existsUnique : ∀ {s u : ℝ},
+  0 < s → 0 < u → u < 1 → ∃! m, 0 < m ∧ ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure s 1)) m = u
+'Lemmarc.D001.V34B.gammaQuantile_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.asymmetricQuantile_existsUnique : ∀ {s a b : ℝ},
+  0 < s → 0 < a → 0 < b → ∃! m, 0 < m ∧ ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure s 1)) m = a / (a + b)
+'Lemmarc.D001.V34B.asymmetricQuantile_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gammaRisk_support : ∀ {j : ℕ} {q t a b : ℝ},
+  0 < q →
+    q < ↑j + 1 →
+      0 < t →
+        0 < a →
+          0 < b →
+            ∀ (c : ℝ),
+              Lemmarc.D001.V34B.gammaRisk j q (t ^ q) a b +
+                  (c - t ^ q) * Lemmarc.D001.V34A.gammaRatio (↑j + 1) q *
+                    ((a + b) * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1 - q) 1)) t - a) ≤
+                Lemmarc.D001.V34B.gammaRisk j q c a b
+'Lemmarc.D001.V34B.gammaRisk_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gammaRisk_strict_min : ∀ {j : ℕ} {q m a b c : ℝ},
+  0 < q →
+    q < ↑j + 1 →
+      0 < m →
+        0 < a →
+          0 < b →
+            ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1 - q) 1)) m = a / (a + b) →
+              0 < c → c ≠ m ^ q → Lemmarc.D001.V34B.gammaRisk j q (m ^ q) a b < Lemmarc.D001.V34B.gammaRisk j q c a b
+'Lemmarc.D001.V34B.gammaRisk_strict_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.optimalFamily : ∀ {j : ℕ} {q m a b : ℝ},
+  0 < q →
+    q < ↑j + 1 →
+      0 < m →
+        0 < a →
+          0 < b →
+            ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1 - q) 1)) m = a / (a + b) →
+              have R := a - (a + b) * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1) 1)) m;
+              0 < R ∧
+                (∀ p ∈ Set.Ioo 0 1, Lemmarc.D001.V34A.asymmetricRisk j p q (m ^ q) a b < R) ∧
+                  Filter.Tendsto (fun p => Lemmarc.D001.V34A.asymmetricRisk j p q (m ^ q) a b)
+                      (nhdsWithin 0 (Set.Ioi 0)) (nhds R) ∧
+                    Lemmarc.D001.V34B.familySup j q (m ^ q) a b = R ∧
+                      ∀ (c : ℝ), 0 < c → c ≠ m ^ q → R < Lemmarc.D001.V34B.familySup j q c a b
+'Lemmarc.D001.V34B.optimalFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.clippedPayoff_eq : ∀ {p q : ℝ},
+  0 < p →
+    ∀ (j : ℕ) (c h : ℝ) (ω : ℕ → Bool),
+      min (Lemmarc.D001.V34A.stoppedPayoff j p q c ω) (h / p ^ q) =
+        min (Lemmarc.D001.V34A.estimator j q c (Lemmarc.D001.stoppedFailures j ω)) h / p ^ q
+'Lemmarc.D001.V34B.clippedPayoff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.clippedEstimator_mem : ∀ {j : ℕ} {q c h : ℝ},
+  0 < q → q < ↑j + 1 → 0 < c → 0 < h → h < 1 → ∀ (k : ℕ), min (Lemmarc.D001.V34A.estimator j q c k) h ∈ Set.Ioo 0 1
+'Lemmarc.D001.V34B.clippedEstimator_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.clippedRisk_le_of_target_le : ∀ {j : ℕ} {p q c a b h : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            0 ≤ b →
+              p ^ q ≤ h → Lemmarc.D001.V34B.clippedRisk j p q c a b h ≤ Lemmarc.D001.V34A.asymmetricRisk j p q c a b
+'Lemmarc.D001.V34B.clippedRisk_le_of_target_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.clippedRisk_le_slack : ∀ {j : ℕ} {p q c a b h : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            0 ≤ a →
+              0 ≤ b →
+                h ≤ 1 →
+                  Lemmarc.D001.V34B.clippedRisk j p q c a b h ≤
+                    Lemmarc.D001.V34A.asymmetricRisk j p q c a b + max a b * (1 - h) / p ^ q
+'Lemmarc.D001.V34B.clippedRisk_le_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.exists_open_cutoff : ∀ {j : ℕ} {q c a b p₀ : ℝ},
+  0 < p₀ →
+    p₀ < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            0 < a →
+              0 < b →
+                ∃ h ∈ Set.Ioo (p₀ ^ q) 1,
+                  ∀ p ∈ Set.Ioo 0 1, Lemmarc.D001.V34B.clippedRisk j p q c a b h < Lemmarc.D001.V34B.gammaRisk j q c a b
+'Lemmarc.D001.V34B.exists_open_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.action_loss_transform : ∀ {p q : ℝ},
+  0 < p →
+    0 < q →
+      ∀ (a b : ℝ) (z : ↑(Set.Ioi 0)),
+        Lemmarc.D001.asymmAbsLoss a b ((↑(Lemmarc.D001.V34B.rootAction q z) / p) ^ q) =
+          Lemmarc.D001.asymmAbsLoss a b (↑z / p ^ q)
+'Lemmarc.D001.V34B.action_loss_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.rootRule_risk : ∀ {p q : ℝ},
+  0 < p →
+    0 < q →
+      ∀ (j : ℕ) (K : Lemmarc.D001.V34B.PositiveCountRule) (a b : ℝ),
+        Lemmarc.D001.V34B.transformedRisk j (Lemmarc.D001.V34B.rootRule q K) p q a b =
+          Lemmarc.D001.V34B.countRuleRisk j K p q a b
+'Lemmarc.D001.V34B.rootRule_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.positive_lower_of_mendo : ∀ {j : ℕ} {q a b m : ℝ},
+  0 < q →
+    q < ↑j + 1 →
+      0 < m →
+        0 < a →
+          0 < b →
+            ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1 - q) 1)) m = a / (a + b) →
+              Lemmarc.D001.V34B.MendoLimsupLower j q a b →
+                ∀ (K : Lemmarc.D001.V34B.PositiveCountRule),
+                  ENNReal.ofReal
+                      (a - (a + b) * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1) 1)) m) ≤
+                    ⨆ p, Lemmarc.D001.V34B.countRuleRisk j K (↑p) q a b
+'Lemmarc.D001.V34B.positive_lower_of_mendo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.gammaRatioRule_risk : ∀ {j : ℕ} {p q c a b : ℝ},
+  0 < p →
+    p < 1 →
+      ∀ (hq : 0 < q) (hqr : q < ↑j + 1) (hc : 0 < c),
+        0 < a →
+          0 < b →
+            Lemmarc.D001.V34B.countRuleRisk j (Lemmarc.D001.V34B.gammaRatioRule hq hqr hc) p q a b =
+              ENNReal.ofReal (Lemmarc.D001.V34A.asymmetricRisk j p q c a b)
+'Lemmarc.D001.V34B.gammaRatioRule_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.positive_minimax_of_mendo : ∀ {j : ℕ} {q a b m : ℝ} (hq : 0 < q) (hqr : q < ↑j + 1) (hm : 0 < m),
+  0 < a →
+    0 < b →
+      ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1 - q) 1)) m = a / (a + b) →
+        Lemmarc.D001.V34B.MendoLimsupLower j q a b →
+          have V :=
+            ENNReal.ofReal (a - (a + b) * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1) 1)) m);
+          have Kstar := Lemmarc.D001.V34B.gammaRatioRule hq hqr ⋯;
+          ⨅ K, ⨆ p, Lemmarc.D001.V34B.countRuleRisk j K (↑p) q a b = V ∧
+            ⨆ p, Lemmarc.D001.V34B.countRuleRisk j Kstar (↑p) q a b = V
+'Lemmarc.D001.V34B.positive_minimax_of_mendo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.clippedRule_risk : ∀ {j : ℕ} {p q c a b h : ℝ},
+  0 < p →
+    p < 1 →
+      ∀ (hq : 0 < q) (hqr : q < ↑j + 1) (hc : 0 < c),
+        0 < a →
+          0 < b →
+            ∀ (hh : 0 < h),
+              Lemmarc.D001.V34B.countRuleRisk j (Lemmarc.D001.V34B.clippedRule hq hqr hc hh) p q a b =
+                ENNReal.ofReal (Lemmarc.D001.V34B.clippedRisk j p q c a b h)
+'Lemmarc.D001.V34B.clippedRule_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.unit_minimax_of_mendo : ∀ {j : ℕ} {q m a b : ℝ} (hq : 0 < q) (hqr : q < ↑j + 1) (hm : 0 < m),
+  0 < a →
+    0 < b →
+      ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1 - q) 1)) m = a / (a + b) →
+        Lemmarc.D001.V34B.MendoLimsupLower j q a b →
+          have V :=
+            ENNReal.ofReal (a - (a + b) * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1) 1)) m);
+          ⨅ K, ⨆ p, Lemmarc.D001.V34B.countRuleRisk j (↑K) (↑p) q a b = V ∧
+            ⨆ p, Lemmarc.D001.V34B.countRuleRisk j (Lemmarc.D001.V34B.clippedRule hq hqr ⋯ ⋯) (↑p) q a b = V
+'Lemmarc.D001.V34B.unit_minimax_of_mendo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.open_unit_minimax_of_mendo : ∀ {j : ℕ} {q m a b : ℝ} (hq : 0 < q) (hqr : q < ↑j + 1) (hm : 0 < m),
+  0 < a →
+    0 < b →
+      ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1 - q) 1)) m = a / (a + b) →
+        Lemmarc.D001.V34B.MendoLimsupLower j q a b →
+          have V :=
+            ENNReal.ofReal (a - (a + b) * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1) 1)) m);
+          ∃ h,
+            ∃ (hh : 0 < h),
+              h < 1 ∧
+                ⨅ K, ⨆ p, Lemmarc.D001.V34B.countRuleRisk j (↑K) (↑p) q a b = V ∧
+                  ⨆ p, Lemmarc.D001.V34B.countRuleRisk j (Lemmarc.D001.V34B.clippedRule hq hqr ⋯ hh) (↑p) q a b = V
+'Lemmarc.D001.V34B.open_unit_minimax_of_mendo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.asymmAbsLoss_midpoint : ∀ {a b : ℝ},
+  0 ≤ a →
+    0 ≤ b →
+      ∀ (u v : ℝ),
+        2 * Lemmarc.D001.asymmAbsLoss a b ((u + v) / 2) ≤
+          Lemmarc.D001.asymmAbsLoss a b u + Lemmarc.D001.asymmAbsLoss a b v
+'Lemmarc.D001.V34B.asymmAbsLoss_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.V34B.midpointRule_risk_le : ∀ (j : ℕ) (A : ℕ → ↑(Set.Ioi 0)) (K : Lemmarc.D001.V34B.NonnegativeCountRule)
+  (p q : ℝ) {a b : ℝ},
+  0 ≤ a →
+    0 ≤ b →
+      2 * Lemmarc.D001.V34B.countRuleRisk j (Lemmarc.D001.V34B.midpointRule A K) p q a b ≤
+        Lemmarc.D001.V34B.nonnegativeRuleRisk j K p q a b +
+          Lemmarc.D001.V34B.countRuleRisk j (Lemmarc.D001.V34B.referenceRule A) p q a b
+'Lemmarc.D001.V34B.midpointRule_risk_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.nonnegative_lower_of_mendo : ∀ {j : ℕ} {q a b m : ℝ},
+  0 < q →
+    q < ↑j + 1 →
+      0 < m →
+        0 < a →
+          0 < b →
+            ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1 - q) 1)) m = a / (a + b) →
+              Lemmarc.D001.V34B.MendoLimsupLower j q a b →
+                ∀ (K : Lemmarc.D001.V34B.NonnegativeCountRule),
+                  ENNReal.ofReal
+                      (a - (a + b) * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1) 1)) m) ≤
+                    ⨆ p, Lemmarc.D001.V34B.nonnegativeRuleRisk j K (↑p) q a b
+'Lemmarc.D001.V34B.nonnegative_lower_of_mendo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.V34B.includePositiveRule_risk : ∀ (j : ℕ) (K : Lemmarc.D001.V34B.PositiveCountRule) (p q a b : ℝ),
+  Lemmarc.D001.V34B.nonnegativeRuleRisk j (Lemmarc.D001.V34B.includePositiveRule K) p q a b =
+    Lemmarc.D001.V34B.countRuleRisk j K p q a b
+'Lemmarc.D001.V34B.includePositiveRule_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.nonnegative_minimax_of_mendo : ∀ {j : ℕ} {q a b m : ℝ} (hq : 0 < q) (hqr : q < ↑j + 1) (hm : 0 < m),
+  0 < a →
+    0 < b →
+      ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1 - q) 1)) m = a / (a + b) →
+        Lemmarc.D001.V34B.MendoLimsupLower j q a b →
+          have V :=
+            ENNReal.ofReal (a - (a + b) * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1) 1)) m);
+          have Kstar := Lemmarc.D001.V34B.includePositiveRule (Lemmarc.D001.V34B.gammaRatioRule hq hqr ⋯);
+          ⨅ K, ⨆ p, Lemmarc.D001.V34B.nonnegativeRuleRisk j K (↑p) q a b = V ∧
+            ⨆ p, Lemmarc.D001.V34B.nonnegativeRuleRisk j Kstar (↑p) q a b = V
+'Lemmarc.D001.V34B.nonnegative_minimax_of_mendo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34B.closed_unit_minimax_of_mendo : ∀ {j : ℕ} {q m a b : ℝ} (hq : 0 < q) (hqr : q < ↑j + 1) (hm : 0 < m),
+  0 < a →
+    0 < b →
+      ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1 - q) 1)) m = a / (a + b) →
+        Lemmarc.D001.V34B.MendoLimsupLower j q a b →
+          have V :=
+            ENNReal.ofReal (a - (a + b) * ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure (↑j + 1) 1)) m);
+          have Kstar := Lemmarc.D001.V34B.includePositiveRule (Lemmarc.D001.V34B.clippedRule hq hqr ⋯ ⋯);
+          ⨅ K, ⨆ p, Lemmarc.D001.V34B.nonnegativeRuleRisk j (↑K) (↑p) q a b = V ∧
+            ⨆ p, Lemmarc.D001.V34B.nonnegativeRuleRisk j Kstar (↑p) q a b = V
+'Lemmarc.D001.V34B.closed_unit_minimax_of_mendo' depends on axioms: [propext, Classical.choice, Quot.sound]

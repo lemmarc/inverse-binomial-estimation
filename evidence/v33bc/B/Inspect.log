@@ -1,0 +1,175 @@
+@Lemmarc.D001.countRow_gap_le : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ {p₁ p₂ c : ℝ},
+      0 < p₁ →
+        p₁ < p₂ →
+          0 < c →
+            ∀ {L : ℝ → ℝ},
+              ConvexOn ℝ (Set.Ioi 0) L →
+                ∀ (a b : ℝ),
+                  (∀ x ∈ Set.Ioi 0, a * x + b ≤ L x) →
+                    ∀ (k : ℕ),
+                      ENNReal.ofReal
+                          (L (Lemmarc.D001.inverseCountPayoff j p₂ c k) -
+                            (a * Lemmarc.D001.inverseCountPayoff j p₂ c k + b)) ≤
+                        ∫⁻ (n : ℕ),
+                          ENNReal.ofReal
+                            (L (Lemmarc.D001.inverseCountPayoff j p₁ c (k + n)) -
+                              (a * Lemmarc.D001.inverseCountPayoff j p₁ c (k + n) + b)) ∂Lemmarc.D001.countRow j p₁ p₂ k
+'Lemmarc.D001.countRow_gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.countParameter_comparison : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ {p₁ p₂ c : ℝ},
+      0 < p₁ →
+        p₁ < p₂ →
+          p₂ < 1 →
+            0 < c →
+              ∀ {L : ℝ → ℝ},
+                ConvexOn ℝ (Set.Ioi 0) L →
+                  have X₁ := Lemmarc.D001.inverseCountPayoff j p₁ c;
+                  have X₂ := Lemmarc.D001.inverseCountPayoff j p₂ c;
+                  have μ₁ := Lemmarc.D001.V31.countMeasure j p₁;
+                  have μ₂ := Lemmarc.D001.V31.countMeasure j p₂;
+                  MeasureTheory.Integrable (fun k => max (-L (X₂ k)) 0) μ₂ ∧
+                    MeasureTheory.Integrable (fun k => max (-L (X₁ k)) 0) μ₁ ∧
+                      Lemmarc.D001.extendedRisk μ₂ (L ∘ X₂) ≤ Lemmarc.D001.extendedRisk μ₁ (L ∘ X₁) ∧
+                        (MeasureTheory.Integrable (L ∘ X₁) μ₁ →
+                          MeasureTheory.Integrable (L ∘ X₂) μ₂ ∧ ∫ (k : ℕ), L (X₂ k) ∂μ₂ ≤ ∫ (k : ℕ), L (X₁ k) ∂μ₁)
+'Lemmarc.D001.countParameter_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.countRow_probability : ∀ (j k : ℕ) {p₁ p₂ : ℝ},
+  0 < p₁ → p₁ < p₂ → MeasureTheory.IsProbabilityMeasure (Lemmarc.D001.countRow j p₁ p₂ k)
+'Lemmarc.D001.countRow_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.countRow_singleton_pos : ∀ (j k n : ℕ) {p₁ p₂ : ℝ},
+  0 < p₁ → p₁ < p₂ → 0 < (Lemmarc.D001.countRow j p₁ p₂ k) {n}
+'Lemmarc.D001.countRow_singleton_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.countRow_projection : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ {p₁ p₂ c : ℝ},
+      0 < p₁ →
+        p₁ < p₂ →
+          0 < c →
+            ∀ (k : ℕ),
+              MeasureTheory.Integrable (fun n => Lemmarc.D001.inverseCountPayoff j p₁ c (k + n))
+                  (Lemmarc.D001.countRow j p₁ p₂ k) ∧
+                ∫ (n : ℕ), Lemmarc.D001.inverseCountPayoff j p₁ c (k + n) ∂Lemmarc.D001.countRow j p₁ p₂ k =
+                  Lemmarc.D001.inverseCountPayoff j p₂ c k
+'Lemmarc.D001.countRow_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.countPair_fst : ∀ (j : ℕ) {p₁ p₂ : ℝ},
+  0 < p₁ →
+    p₁ < p₂ → MeasureTheory.Measure.map Prod.fst (Lemmarc.D001.countPair j p₁ p₂) = Lemmarc.D001.V31.countMeasure j p₂
+'Lemmarc.D001.countPair_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.countPair_probability : ∀ (j : ℕ) {p₁ p₂ : ℝ},
+  0 < p₁ → p₁ < p₂ → p₂ < 1 → MeasureTheory.IsProbabilityMeasure (Lemmarc.D001.countPair j p₁ p₂)
+'Lemmarc.D001.countPair_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.countPair_fiber : ∀ (j k : ℕ) (p₁ p₂ : ℝ) (s : Set ℕ),
+  (Lemmarc.D001.countPair j p₁ p₂) ({k} ×ˢ s) =
+    ENNReal.ofReal (Lemmarc.D001.V31.countWeight j p₂ k) * (Lemmarc.D001.countRow j p₁ p₂ k) s
+'Lemmarc.D001.countPair_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.countPair_singleton_pos : ∀ (j k n : ℕ) {p₁ p₂ : ℝ},
+  0 < p₁ → p₁ < p₂ → p₂ < 1 → 0 < (Lemmarc.D001.countPair j p₁ p₂) {(k, n)}
+'Lemmarc.D001.countPair_singleton_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.countWeight_antidiagonal : ∀ (j m : ℕ) {p₁ p₂ : ℝ},
+  0 < p₂ →
+    ∑ a ∈ Finset.antidiagonal m,
+        Lemmarc.D001.V31.countWeight j p₂ a.1 * Lemmarc.D001.V31.countWeight (j + a.1) (p₁ / p₂) a.2 =
+      Lemmarc.D001.V31.countWeight j p₁ m
+'Lemmarc.D001.countWeight_antidiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.lintegral_countRow_mixture : ∀ (j : ℕ) {p₁ p₂ : ℝ},
+  0 < p₁ →
+    p₁ < p₂ →
+      p₂ < 1 →
+        ∀ (f : ℕ → ENNReal),
+          ∫⁻ (m : ℕ), f m ∂Lemmarc.D001.V31.countMeasure j p₁ =
+            ∑' (k : ℕ),
+              ENNReal.ofReal (Lemmarc.D001.V31.countWeight j p₂ k) *
+                ∫⁻ (n : ℕ), f (k + n) ∂Lemmarc.D001.countRow j p₁ p₂ k
+'Lemmarc.D001.lintegral_countRow_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.countPair_total : ∀ (j : ℕ) {p₁ p₂ : ℝ},
+  0 < p₁ →
+    p₁ < p₂ →
+      p₂ < 1 →
+        MeasureTheory.Measure.map (fun a => a.1 + a.2) (Lemmarc.D001.countPair j p₁ p₂) =
+          Lemmarc.D001.V31.countMeasure j p₁
+'Lemmarc.D001.countPair_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.countPair_stopped_marginals : ∀ (j : ℕ) {p₁ p₂ : ℝ},
+  0 < p₁ →
+    p₁ < p₂ →
+      p₂ < 1 →
+        MeasureTheory.IsProbabilityMeasure (Lemmarc.D001.countPair j p₁ p₂) ∧
+          MeasureTheory.Measure.map Prod.fst (Lemmarc.D001.countPair j p₁ p₂) =
+              MeasureTheory.Measure.map (Lemmarc.D001.stoppedFailures j) (Lemmarc.D001.bernoulliPathMeasure p₂) ∧
+            MeasureTheory.Measure.map (fun a => a.1 + a.2) (Lemmarc.D001.countPair j p₁ p₂) =
+              MeasureTheory.Measure.map (Lemmarc.D001.stoppedFailures j) (Lemmarc.D001.bernoulliPathMeasure p₁)
+'Lemmarc.D001.countPair_stopped_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.inverseBinomial_parameter_chain : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ {p₁ p₂ c : ℝ},
+      0 < p₁ →
+        p₁ < p₂ →
+          p₂ < 1 →
+            0 < c →
+              have X₁ := Lemmarc.D001.stoppedPayoff j p₁ c;
+              have X₂ := Lemmarc.D001.stoppedPayoff j p₂ c;
+              have Y := fun g => c / g;
+              have μ₁ := Lemmarc.D001.bernoulliPathMeasure p₁;
+              have μ₂ := Lemmarc.D001.bernoulliPathMeasure p₂;
+              have ν := ProbabilityTheory.gammaMeasure (↑j + 1) 1;
+              (∀ (ω : ℕ → Bool), 0 < X₂ ω) ∧
+                (∀ (ω : ℕ → Bool), 0 < X₁ ω) ∧
+                  (∀ᵐ (g : ℝ) ∂ν, 0 < Y g) ∧
+                    MeasureTheory.Integrable X₂ μ₂ ∧
+                      MeasureTheory.Integrable X₁ μ₁ ∧
+                        MeasureTheory.Integrable Y ν ∧
+                          ∫ (ω : ℕ → Bool), X₂ ω ∂μ₂ = c / ↑j ∧
+                            ∫ (ω : ℕ → Bool), X₁ ω ∂μ₁ = c / ↑j ∧
+                              ∫ (g : ℝ), Y g ∂ν = c / ↑j ∧
+                                ∀ (L : ℝ → ℝ),
+                                  ConvexOn ℝ (Set.Ioi 0) L →
+                                    MeasureTheory.Integrable (fun ω => max (-L (X₂ ω)) 0) μ₂ ∧
+                                      MeasureTheory.Integrable (fun ω => max (-L (X₁ ω)) 0) μ₁ ∧
+                                        MeasureTheory.Integrable (fun g => max (-L (Y g)) 0) ν ∧
+                                          Lemmarc.D001.extendedRisk μ₂ (L ∘ X₂) ≤
+                                              Lemmarc.D001.extendedRisk μ₁ (L ∘ X₁) ∧
+                                            Lemmarc.D001.extendedRisk μ₁ (L ∘ X₁) ≤
+                                                Lemmarc.D001.extendedRisk ν (L ∘ Y) ∧
+                                              (MeasureTheory.Integrable (L ∘ X₁) μ₁ →
+                                                  MeasureTheory.Integrable (L ∘ X₂) μ₂ ∧
+                                                    ∫ (ω : ℕ → Bool), L (X₂ ω) ∂μ₂ ≤ ∫ (ω : ℕ → Bool), L (X₁ ω) ∂μ₁) ∧
+                                                (MeasureTheory.Integrable (L ∘ Y) ν →
+                                                  MeasureTheory.Integrable (L ∘ X₁) μ₁ ∧
+                                                    ∫ (ω : ℕ → Bool), L (X₁ ω) ∂μ₁ ≤ ∫ (g : ℝ), L (Y g) ∂ν)
+'Lemmarc.D001.inverseBinomial_parameter_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.stoppedPayoff_eq_count : ∀ (j : ℕ) (p c : ℝ) (ω : ℕ → Bool),
+  Lemmarc.D001.stoppedPayoff j p c ω = Lemmarc.D001.inverseCountPayoff j p c (Lemmarc.D001.stoppedFailures j ω)
+'Lemmarc.D001.stoppedPayoff_eq_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.stoppedRisk_integrable_iff : ∀ (j : ℕ) {p : ℝ},
+  0 < p →
+    p < 1 →
+      ∀ (c : ℝ) (L : ℝ → ℝ),
+        MeasureTheory.Integrable (L ∘ Lemmarc.D001.stoppedPayoff j p c) (Lemmarc.D001.bernoulliPathMeasure p) ↔
+          MeasureTheory.Integrable (L ∘ Lemmarc.D001.inverseCountPayoff j p c) (Lemmarc.D001.V31.countMeasure j p)
+'Lemmarc.D001.stoppedRisk_integrable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.stoppedRisk_integral : ∀ (j : ℕ) {p : ℝ},
+  0 < p →
+    p < 1 →
+      ∀ (c : ℝ) (L : ℝ → ℝ),
+        ∫ (ω : ℕ → Bool), L (Lemmarc.D001.stoppedPayoff j p c ω) ∂Lemmarc.D001.bernoulliPathMeasure p =
+          ∫ (k : ℕ), L (Lemmarc.D001.inverseCountPayoff j p c k) ∂Lemmarc.D001.V31.countMeasure j p
+'Lemmarc.D001.stoppedRisk_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.stoppedRisk_extended : ∀ (j : ℕ) {p : ℝ},
+  0 < p →
+    p < 1 →
+      ∀ (c : ℝ) (L : ℝ → ℝ),
+        Lemmarc.D001.extendedRisk (Lemmarc.D001.bernoulliPathMeasure p) (L ∘ Lemmarc.D001.stoppedPayoff j p c) =
+          Lemmarc.D001.extendedRisk (Lemmarc.D001.V31.countMeasure j p) (L ∘ Lemmarc.D001.inverseCountPayoff j p c)
+'Lemmarc.D001.stoppedRisk_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.stoppedPayoff_moments : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ {p c : ℝ},
+      0 < p →
+        p < 1 →
+          0 < c →
+            (∀ (ω : ℕ → Bool), 0 < Lemmarc.D001.stoppedPayoff j p c ω) ∧
+              MeasureTheory.Integrable (Lemmarc.D001.stoppedPayoff j p c) (Lemmarc.D001.bernoulliPathMeasure p) ∧
+                ∫ (ω : ℕ → Bool), Lemmarc.D001.stoppedPayoff j p c ω ∂Lemmarc.D001.bernoulliPathMeasure p = c / ↑j
+'Lemmarc.D001.stoppedPayoff_moments' depends on axioms: [propext, Classical.choice, Quot.sound]

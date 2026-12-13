@@ -1,0 +1,19 @@
+import Lemmarc.D001.V33A.StrictMendo
+
+open Lemmarc.D001
+
+#check gammaMeasure_pos_of_volume_pos
+#check gammaMeasure_open_pos
+#check gammaComponent_reciprocal_open_pos
+#check ray_jensen_eq_iff_affine
+#check inverseBinomial_convexDomination_eq_iff_affine
+#check inverseBinomial_convexDomination_strict
+#check mendo_conjecture_section42_strict
+
+#print axioms gammaMeasure_pos_of_volume_pos
+#print axioms gammaMeasure_open_pos
+#print axioms gammaComponent_reciprocal_open_pos
+#print axioms ray_jensen_eq_iff_affine
+#print axioms inverseBinomial_convexDomination_eq_iff_affine
+#print axioms inverseBinomial_convexDomination_strict
+#print axioms mendo_conjecture_section42_strict

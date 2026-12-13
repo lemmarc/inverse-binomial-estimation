@@ -1,0 +1,551 @@
+@Lemmarc.D001.V34A.gammaRatio_pos : ∀ {n q : ℝ}, 0 < q → q < n → 0 < Lemmarc.D001.V34A.gammaRatio n q
+'Lemmarc.D001.V34A.gammaRatio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countPayoff_pos : ∀ {j k : ℕ} {p q c : ℝ},
+  0 < p → 0 < q → q < ↑j + 1 → 0 < c → 0 < Lemmarc.D001.V34A.countPayoff j p q c k
+'Lemmarc.D001.V34A.countPayoff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.mean_pos : ∀ {j : ℕ} {q c : ℝ}, 0 < q → q < ↑j + 1 → 0 < c → 0 < Lemmarc.D001.V34A.mean j q c
+'Lemmarc.D001.V34A.mean_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.V34A.gammaPayoff_ae_pos : ∀ (a b q : ℝ) {c : ℝ},
+  0 < c → ∀ᵐ (x : ℝ) ∂ProbabilityTheory.gammaMeasure a b, 0 < Lemmarc.D001.V34A.gammaPayoff q c x
+'Lemmarc.D001.V34A.gammaPayoff_ae_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.V34A.measurable_gammaPayoff : ∀ (q c : ℝ), Measurable (Lemmarc.D001.V34A.gammaPayoff q c)
+'Lemmarc.D001.V34A.measurable_gammaPayoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.V34A.measurable_countPayoff : ∀ (j : ℕ) (p q c : ℝ), Measurable (Lemmarc.D001.V34A.countPayoff j p q c)
+'Lemmarc.D001.V34A.measurable_countPayoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.gammaPayoff_moment : ∀ {a b q : ℝ},
+  0 < q →
+    q < a →
+      0 < b →
+        ∀ (c : ℝ),
+          MeasureTheory.Integrable (Lemmarc.D001.V34A.gammaPayoff q c) (ProbabilityTheory.gammaMeasure a b) ∧
+            ∫ (x : ℝ), Lemmarc.D001.V34A.gammaPayoff q c x ∂ProbabilityTheory.gammaMeasure a b =
+              c * b ^ q * Lemmarc.D001.V34A.gammaRatio a q
+'Lemmarc.D001.V34A.gammaPayoff_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.gammaPayoff_mean : ∀ {j : ℕ} {q : ℝ},
+  0 < q →
+    q < ↑j + 1 →
+      ∀ (c : ℝ),
+        MeasureTheory.Integrable (Lemmarc.D001.V34A.gammaPayoff q c) (ProbabilityTheory.gammaMeasure (↑j + 1) 1) ∧
+          ∫ (x : ℝ), Lemmarc.D001.V34A.gammaPayoff q c x ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1 =
+            Lemmarc.D001.V34A.mean j q c
+'Lemmarc.D001.V34A.gammaPayoff_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.gammaComponent_mean : ∀ {j : ℕ} (k : ℕ) {p q : ℝ},
+  0 < p →
+    0 < q →
+      q < ↑j + 1 →
+        ∀ (c : ℝ),
+          MeasureTheory.Integrable (Lemmarc.D001.V34A.gammaPayoff q c) (Lemmarc.D001.gammaComponent j p k) ∧
+            ∫ (x : ℝ), Lemmarc.D001.V34A.gammaPayoff q c x ∂Lemmarc.D001.gammaComponent j p k =
+              Lemmarc.D001.V34A.countPayoff j p q c k
+'Lemmarc.D001.V34A.gammaComponent_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countPayoff_mean : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            MeasureTheory.Integrable (Lemmarc.D001.V34A.countPayoff j p q c) (Lemmarc.D001.V31.countMeasure j p) ∧
+              ∫ (k : ℕ), Lemmarc.D001.V34A.countPayoff j p q c k ∂Lemmarc.D001.V31.countMeasure j p =
+                Lemmarc.D001.V34A.mean j q c
+'Lemmarc.D001.V34A.countPayoff_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.estimator_mean : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            MeasureTheory.Integrable (Lemmarc.D001.V34A.estimator j q c) (Lemmarc.D001.V31.countMeasure j p) ∧
+              ∫ (k : ℕ), Lemmarc.D001.V34A.estimator j q c k ∂Lemmarc.D001.V31.countMeasure j p =
+                p ^ q * Lemmarc.D001.V34A.mean j q c
+'Lemmarc.D001.V34A.estimator_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.estimator_unbiased : ∀ {j : ℕ} {p q : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          have c := Real.Gamma (↑j + 1) / Real.Gamma (↑j + 1 - q);
+          MeasureTheory.Integrable (Lemmarc.D001.V34A.estimator j q c) (Lemmarc.D001.V31.countMeasure j p) ∧
+            ∫ (k : ℕ), Lemmarc.D001.V34A.estimator j q c k ∂Lemmarc.D001.V31.countMeasure j p = p ^ q
+'Lemmarc.D001.V34A.estimator_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.gammaRatio_one : ∀ {n : ℝ}, 1 < n → Lemmarc.D001.V34A.gammaRatio n 1 = 1 / (n - 1)
+'Lemmarc.D001.V34A.gammaRatio_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countPayoff_one : ∀ {j : ℕ},
+  1 ≤ j → ∀ (p c : ℝ) (k : ℕ), Lemmarc.D001.V34A.countPayoff j p 1 c k = Lemmarc.D001.inverseCountPayoff j p c k
+'Lemmarc.D001.V34A.countPayoff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.V34A.gammaPayoff_one : ∀ (c x : ℝ), Lemmarc.D001.V34A.gammaPayoff 1 c x = c / x
+'Lemmarc.D001.V34A.gammaPayoff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.mean_one : ∀ {j : ℕ}, 1 ≤ j → ∀ (c : ℝ), Lemmarc.D001.V34A.mean j 1 c = c / ↑j
+'Lemmarc.D001.V34A.mean_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.V34A.gammaRatio_nat : ∀ (n m : ℕ),
+  m ≤ n → Lemmarc.D001.V34A.gammaRatio (↑n + 1) ↑m = 1 / ↑(n.descFactorial m)
+'Lemmarc.D001.V34A.gammaRatio_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.V34A.stoppedPayoff_eq_count : ∀ (j : ℕ) (p q c : ℝ) (ω : ℕ → Bool),
+  Lemmarc.D001.V34A.stoppedPayoff j p q c ω = Lemmarc.D001.V34A.countPayoff j p q c (Lemmarc.D001.stoppedFailures j ω)
+'Lemmarc.D001.V34A.stoppedPayoff_eq_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.V34A.measurable_stoppedPayoff : ∀ (j : ℕ) (p q c : ℝ), Measurable (Lemmarc.D001.V34A.stoppedPayoff j p q c)
+'Lemmarc.D001.V34A.measurable_stoppedPayoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.V34A.stoppedRisk_integrable_iff : ∀ (j : ℕ) {p : ℝ},
+  0 < p →
+    p < 1 →
+      ∀ (q c : ℝ) (L : ℝ → ℝ),
+        MeasureTheory.Integrable (L ∘ Lemmarc.D001.V34A.stoppedPayoff j p q c) (Lemmarc.D001.bernoulliPathMeasure p) ↔
+          MeasureTheory.Integrable (L ∘ Lemmarc.D001.V34A.countPayoff j p q c) (Lemmarc.D001.V31.countMeasure j p)
+'Lemmarc.D001.V34A.stoppedRisk_integrable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.V34A.stoppedRisk_integral : ∀ (j : ℕ) {p : ℝ},
+  0 < p →
+    p < 1 →
+      ∀ (q c : ℝ) (L : ℝ → ℝ),
+        ∫ (ω : ℕ → Bool), L (Lemmarc.D001.V34A.stoppedPayoff j p q c ω) ∂Lemmarc.D001.bernoulliPathMeasure p =
+          ∫ (k : ℕ), L (Lemmarc.D001.V34A.countPayoff j p q c k) ∂Lemmarc.D001.V31.countMeasure j p
+'Lemmarc.D001.V34A.stoppedRisk_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.V34A.stoppedRisk_extended : ∀ (j : ℕ) {p : ℝ},
+  0 < p →
+    p < 1 →
+      ∀ (q c : ℝ) (L : ℝ → ℝ),
+        Lemmarc.D001.extendedRisk (Lemmarc.D001.bernoulliPathMeasure p) (L ∘ Lemmarc.D001.V34A.stoppedPayoff j p q c) =
+          Lemmarc.D001.extendedRisk (Lemmarc.D001.V31.countMeasure j p) (L ∘ Lemmarc.D001.V34A.countPayoff j p q c)
+'Lemmarc.D001.V34A.stoppedRisk_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.stoppedPayoff_moments : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            (∀ (ω : ℕ → Bool), 0 < Lemmarc.D001.V34A.stoppedPayoff j p q c ω) ∧
+              MeasureTheory.Integrable (Lemmarc.D001.V34A.stoppedPayoff j p q c) (Lemmarc.D001.bernoulliPathMeasure p) ∧
+                ∫ (ω : ℕ → Bool), Lemmarc.D001.V34A.stoppedPayoff j p q c ω ∂Lemmarc.D001.bernoulliPathMeasure p =
+                  Lemmarc.D001.V34A.mean j q c
+'Lemmarc.D001.V34A.stoppedPayoff_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.estimator_expectation : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            have δ := fun ω =>
+              c * (Real.Gamma (↑(Lemmarc.D001.stoppedTrials j ω) - q) / Real.Gamma ↑(Lemmarc.D001.stoppedTrials j ω));
+            MeasureTheory.Integrable δ (Lemmarc.D001.bernoulliPathMeasure p) ∧
+              ∫ (ω : ℕ → Bool), δ ω ∂Lemmarc.D001.bernoulliPathMeasure p = p ^ q * Lemmarc.D001.V34A.mean j q c
+'Lemmarc.D001.V34A.estimator_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.unbiased_estimator : ∀ {j : ℕ} {p q : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          have r := ↑j + 1;
+          have c := Real.Gamma r / Real.Gamma (r - q);
+          have δ := fun ω =>
+            c * (Real.Gamma (↑(Lemmarc.D001.stoppedTrials j ω) - q) / Real.Gamma ↑(Lemmarc.D001.stoppedTrials j ω));
+          MeasureTheory.Integrable δ (Lemmarc.D001.bernoulliPathMeasure p) ∧
+            ∫ (ω : ℕ → Bool), δ ω ∂Lemmarc.D001.bernoulliPathMeasure p = p ^ q
+'Lemmarc.D001.V34A.unbiased_estimator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.stoppedPayoff_one : ∀ {j : ℕ},
+  1 ≤ j → ∀ (p c : ℝ) (ω : ℕ → Bool), Lemmarc.D001.V34A.stoppedPayoff j p 1 c ω = Lemmarc.D001.stoppedPayoff j p c ω
+'Lemmarc.D001.V34A.stoppedPayoff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.maximum_one : ∀ {j : ℕ}, 1 ≤ j → ∀ (p c : ℝ), Lemmarc.D001.V34A.mean j 1 c / p ^ 1 = c / (p * ↑j)
+'Lemmarc.D001.V34A.maximum_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countRow_projection : ∀ {j : ℕ} {p₁ p₂ q c : ℝ},
+  0 < p₁ →
+    p₁ < p₂ →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            ∀ (k : ℕ),
+              MeasureTheory.Integrable (fun n => Lemmarc.D001.V34A.countPayoff j p₁ q c (k + n))
+                  (Lemmarc.D001.countRow j p₁ p₂ k) ∧
+                ∫ (n : ℕ), Lemmarc.D001.V34A.countPayoff j p₁ q c (k + n) ∂Lemmarc.D001.countRow j p₁ p₂ k =
+                  Lemmarc.D001.V34A.countPayoff j p₂ q c k
+'Lemmarc.D001.V34A.countRow_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countGamma_gap_le : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            ∀ {L : ℝ → ℝ},
+              ConvexOn ℝ (Set.Ioi 0) L →
+                ∀ (a b : ℝ),
+                  (∀ x ∈ Set.Ioi 0, a * x + b ≤ L x) →
+                    have X := Lemmarc.D001.V34A.countPayoff j p q c;
+                    have Y := Lemmarc.D001.V34A.gammaPayoff q c;
+                    ∫⁻ (k : ℕ), ENNReal.ofReal (L (X k) - (a * X k + b)) ∂Lemmarc.D001.V31.countMeasure j p ≤
+                      ∫⁻ (g : ℝ), ENNReal.ofReal (L (Y g) - (a * Y g + b)) ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1
+'Lemmarc.D001.V34A.countGamma_gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countGamma_comparison : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            ∀ {L : ℝ → ℝ},
+              ConvexOn ℝ (Set.Ioi 0) L →
+                have X := Lemmarc.D001.V34A.countPayoff j p q c;
+                have Y := Lemmarc.D001.V34A.gammaPayoff q c;
+                have μ := Lemmarc.D001.V31.countMeasure j p;
+                have ν := ProbabilityTheory.gammaMeasure (↑j + 1) 1;
+                MeasureTheory.Integrable (fun k => max (-L (X k)) 0) μ ∧
+                  MeasureTheory.Integrable (fun g => max (-L (Y g)) 0) ν ∧
+                    Lemmarc.D001.extendedRisk μ (L ∘ X) ≤ Lemmarc.D001.extendedRisk ν (L ∘ Y) ∧
+                      (MeasureTheory.Integrable (L ∘ Y) ν →
+                        MeasureTheory.Integrable (L ∘ X) μ ∧ ∫ (k : ℕ), L (X k) ∂μ ≤ ∫ (g : ℝ), L (Y g) ∂ν)
+'Lemmarc.D001.V34A.countGamma_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countRow_gap_le : ∀ {j : ℕ} {p₁ p₂ q c : ℝ},
+  0 < p₁ →
+    p₁ < p₂ →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            ∀ {L : ℝ → ℝ},
+              ConvexOn ℝ (Set.Ioi 0) L →
+                ∀ (a b : ℝ),
+                  (∀ x ∈ Set.Ioi 0, a * x + b ≤ L x) →
+                    ∀ (k : ℕ),
+                      ENNReal.ofReal
+                          (L (Lemmarc.D001.V34A.countPayoff j p₂ q c k) -
+                            (a * Lemmarc.D001.V34A.countPayoff j p₂ q c k + b)) ≤
+                        ∫⁻ (n : ℕ),
+                          ENNReal.ofReal
+                            (L (Lemmarc.D001.V34A.countPayoff j p₁ q c (k + n)) -
+                              (a * Lemmarc.D001.V34A.countPayoff j p₁ q c (k + n) + b)) ∂Lemmarc.D001.countRow j p₁ p₂ k
+'Lemmarc.D001.V34A.countRow_gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countParameter_comparison : ∀ {j : ℕ} {p₁ p₂ q c : ℝ},
+  0 < p₁ →
+    p₁ < p₂ →
+      p₂ < 1 →
+        0 < q →
+          q < ↑j + 1 →
+            0 < c →
+              ∀ {L : ℝ → ℝ},
+                ConvexOn ℝ (Set.Ioi 0) L →
+                  have X₁ := Lemmarc.D001.V34A.countPayoff j p₁ q c;
+                  have X₂ := Lemmarc.D001.V34A.countPayoff j p₂ q c;
+                  have μ₁ := Lemmarc.D001.V31.countMeasure j p₁;
+                  have μ₂ := Lemmarc.D001.V31.countMeasure j p₂;
+                  MeasureTheory.Integrable (fun k => max (-L (X₂ k)) 0) μ₂ ∧
+                    MeasureTheory.Integrable (fun k => max (-L (X₁ k)) 0) μ₁ ∧
+                      Lemmarc.D001.extendedRisk μ₂ (L ∘ X₂) ≤ Lemmarc.D001.extendedRisk μ₁ (L ∘ X₁) ∧
+                        (MeasureTheory.Integrable (L ∘ X₁) μ₁ →
+                          MeasureTheory.Integrable (L ∘ X₂) μ₂ ∧ ∫ (k : ℕ), L (X₂ k) ∂μ₂ ≤ ∫ (k : ℕ), L (X₁ k) ∂μ₁)
+'Lemmarc.D001.V34A.countParameter_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.stoppedGamma_comparison : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            ∀ {L : ℝ → ℝ},
+              ConvexOn ℝ (Set.Ioi 0) L →
+                have X := Lemmarc.D001.V34A.stoppedPayoff j p q c;
+                have Y := Lemmarc.D001.V34A.gammaPayoff q c;
+                have μ := Lemmarc.D001.bernoulliPathMeasure p;
+                have ν := ProbabilityTheory.gammaMeasure (↑j + 1) 1;
+                MeasureTheory.Integrable (fun ω => max (-L (X ω)) 0) μ ∧
+                  MeasureTheory.Integrable (fun g => max (-L (Y g)) 0) ν ∧
+                    Lemmarc.D001.extendedRisk μ (L ∘ X) ≤ Lemmarc.D001.extendedRisk ν (L ∘ Y) ∧
+                      (MeasureTheory.Integrable (L ∘ Y) ν →
+                        MeasureTheory.Integrable (L ∘ X) μ ∧ ∫ (ω : ℕ → Bool), L (X ω) ∂μ ≤ ∫ (g : ℝ), L (Y g) ∂ν)
+'Lemmarc.D001.V34A.stoppedGamma_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.stopped_parameter_chain : ∀ {j : ℕ} {p₁ p₂ q c : ℝ},
+  0 < p₁ →
+    p₁ < p₂ →
+      p₂ < 1 →
+        0 < q →
+          q < ↑j + 1 →
+            0 < c →
+              ∀ {L : ℝ → ℝ},
+                ConvexOn ℝ (Set.Ioi 0) L →
+                  have X₁ := Lemmarc.D001.V34A.stoppedPayoff j p₁ q c;
+                  have X₂ := Lemmarc.D001.V34A.stoppedPayoff j p₂ q c;
+                  have Y := Lemmarc.D001.V34A.gammaPayoff q c;
+                  have μ₁ := Lemmarc.D001.bernoulliPathMeasure p₁;
+                  have μ₂ := Lemmarc.D001.bernoulliPathMeasure p₂;
+                  have ν := ProbabilityTheory.gammaMeasure (↑j + 1) 1;
+                  MeasureTheory.Integrable (fun ω => max (-L (X₂ ω)) 0) μ₂ ∧
+                    MeasureTheory.Integrable (fun ω => max (-L (X₁ ω)) 0) μ₁ ∧
+                      MeasureTheory.Integrable (fun g => max (-L (Y g)) 0) ν ∧
+                        Lemmarc.D001.extendedRisk μ₂ (L ∘ X₂) ≤ Lemmarc.D001.extendedRisk μ₁ (L ∘ X₁) ∧
+                          Lemmarc.D001.extendedRisk μ₁ (L ∘ X₁) ≤ Lemmarc.D001.extendedRisk ν (L ∘ Y) ∧
+                            (MeasureTheory.Integrable (L ∘ X₁) μ₁ →
+                                MeasureTheory.Integrable (L ∘ X₂) μ₂ ∧
+                                  ∫ (ω : ℕ → Bool), L (X₂ ω) ∂μ₂ ≤ ∫ (ω : ℕ → Bool), L (X₁ ω) ∂μ₁) ∧
+                              (MeasureTheory.Integrable (L ∘ Y) ν →
+                                MeasureTheory.Integrable (L ∘ X₁) μ₁ ∧
+                                  ∫ (ω : ℕ → Bool), L (X₁ ω) ∂μ₁ ≤ ∫ (g : ℝ), L (Y g) ∂ν)
+'Lemmarc.D001.V34A.stopped_parameter_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countParameter_contact_of_eq : ∀ {j : ℕ} {p₁ p₂ q c : ℝ},
+  0 < p₁ →
+    p₁ < p₂ →
+      p₂ < 1 →
+        0 < q →
+          q < ↑j + 1 →
+            0 < c →
+              ∀ {L : ℝ → ℝ},
+                ConvexOn ℝ (Set.Ioi 0) L →
+                  MeasureTheory.Integrable (L ∘ Lemmarc.D001.V34A.countPayoff j p₁ q c)
+                      (Lemmarc.D001.V31.countMeasure j p₁) →
+                    ∫ (k : ℕ), L (Lemmarc.D001.V34A.countPayoff j p₂ q c k) ∂Lemmarc.D001.V31.countMeasure j p₂ =
+                        ∫ (k : ℕ), L (Lemmarc.D001.V34A.countPayoff j p₁ q c k) ∂Lemmarc.D001.V31.countMeasure j p₁ →
+                      ∃ a b,
+                        (∀ x ∈ Set.Ioi 0, a * x + b ≤ L x) ∧
+                          ∀ (n : ℕ),
+                            L (Lemmarc.D001.V34A.countPayoff j p₁ q c n) =
+                              a * Lemmarc.D001.V34A.countPayoff j p₁ q c n + b
+'Lemmarc.D001.V34A.countParameter_contact_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.tendsto_scaled_gammaRatio : ∀ {a b : ℝ},
+  0 < a →
+    0 < b → Filter.Tendsto (fun k => ↑k ^ (b - a) * (Real.Gamma (a + ↑k) / Real.Gamma (b + ↑k))) Filter.atTop (nhds 1)
+'Lemmarc.D001.V34A.tendsto_scaled_gammaRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.tendsto_scaled_estimatorRatio : ∀ {j : ℕ} {q : ℝ},
+  q < ↑j + 1 → Filter.Tendsto (fun k => ↑k ^ q * Lemmarc.D001.V34A.gammaRatio (↑j + ↑k + 1) q) Filter.atTop (nhds 1)
+'Lemmarc.D001.V34A.tendsto_scaled_estimatorRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countPayoff_tendsto_zero : ∀ {j : ℕ} (p : ℝ) {q : ℝ} (c : ℝ),
+  0 < q → q < ↑j + 1 → Filter.Tendsto (Lemmarc.D001.V34A.countPayoff j p q c) Filter.atTop (nhds 0)
+'Lemmarc.D001.V34A.countPayoff_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.V34A.countPayoff_zero : ∀ (j : ℕ) (p q c : ℝ),
+  Lemmarc.D001.V34A.countPayoff j p q c 0 = Lemmarc.D001.V34A.mean j q c / p ^ q
+'Lemmarc.D001.V34A.countPayoff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countPayoff_succ : ∀ {j : ℕ} (p : ℝ) {q : ℝ} (c : ℝ) (k : ℕ),
+  0 < q →
+    q < ↑j + 1 →
+      Lemmarc.D001.V34A.countPayoff j p q c (k + 1) =
+        Lemmarc.D001.V34A.countPayoff j p q c k * ((↑j + ↑k + 1 - q) / (↑j + ↑k + 1))
+'Lemmarc.D001.V34A.countPayoff_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countPayoff_strictAnti : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p → 0 < q → q < ↑j + 1 → 0 < c → StrictAnti (Lemmarc.D001.V34A.countPayoff j p q c)
+'Lemmarc.D001.V34A.countPayoff_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countPayoff_mem_Ioc : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    0 < q →
+      q < ↑j + 1 →
+        0 < c → ∀ (k : ℕ), Lemmarc.D001.V34A.countPayoff j p q c k ∈ Set.Ioc 0 (Lemmarc.D001.V34A.mean j q c / p ^ q)
+'Lemmarc.D001.V34A.countPayoff_mem_Ioc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countPayoff_interval_cover : ∀ {j : ℕ} {p q c x : ℝ},
+  0 < q →
+    q < ↑j + 1 →
+      x ∈ Set.Ioc 0 (Lemmarc.D001.V34A.mean j q c / p ^ q) →
+        ∃ k, x ∈ Set.Icc (Lemmarc.D001.V34A.countPayoff j p q c (k + 1)) (Lemmarc.D001.V34A.countPayoff j p q c k)
+'Lemmarc.D001.V34A.countPayoff_interval_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.iUnion_countPayoff_intervals : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    0 < q →
+      q < ↑j + 1 →
+        0 < c →
+          ⋃ k, Set.Icc (Lemmarc.D001.V34A.countPayoff j p q c (k + 1)) (Lemmarc.D001.V34A.countPayoff j p q c k) =
+            Set.Ioc 0 (Lemmarc.D001.V34A.mean j q c / p ^ q)
+'Lemmarc.D001.V34A.iUnion_countPayoff_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.affine_on_Ioc_of_countPayoff_contact : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    0 < q →
+      q < ↑j + 1 →
+        0 < c →
+          ∀ {L : ℝ → ℝ},
+            ConvexOn ℝ (Set.Ioi 0) L →
+              ∀ {a b : ℝ},
+                (∀ x ∈ Set.Ioi 0, a * x + b ≤ L x) →
+                  (∀ (k : ℕ),
+                      L (Lemmarc.D001.V34A.countPayoff j p q c k) = a * Lemmarc.D001.V34A.countPayoff j p q c k + b) →
+                    ∀ x ∈ Set.Ioc 0 (Lemmarc.D001.V34A.mean j q c / p ^ q), L x = a * x + b
+'Lemmarc.D001.V34A.affine_on_Ioc_of_countPayoff_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countParameter_eq_iff_affine : ∀ {j : ℕ} {p₁ p₂ q c : ℝ},
+  0 < p₁ →
+    p₁ < p₂ →
+      p₂ < 1 →
+        0 < q →
+          q < ↑j + 1 →
+            0 < c →
+              ∀ {L : ℝ → ℝ},
+                ConvexOn ℝ (Set.Ioi 0) L →
+                  MeasureTheory.Integrable (L ∘ Lemmarc.D001.V34A.countPayoff j p₁ q c)
+                      (Lemmarc.D001.V31.countMeasure j p₁) →
+                    (∫ (k : ℕ), L (Lemmarc.D001.V34A.countPayoff j p₂ q c k) ∂Lemmarc.D001.V31.countMeasure j p₂ =
+                        ∫ (k : ℕ), L (Lemmarc.D001.V34A.countPayoff j p₁ q c k) ∂Lemmarc.D001.V31.countMeasure j p₁ ↔
+                      ∃ a b, ∀ x ∈ Set.Ioc 0 (Lemmarc.D001.V34A.mean j q c / p₁ ^ q), L x = a * x + b)
+'Lemmarc.D001.V34A.countParameter_eq_iff_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countParameter_lt_iff_not_affine : ∀ {j : ℕ} {p₁ p₂ q c : ℝ},
+  0 < p₁ →
+    p₁ < p₂ →
+      p₂ < 1 →
+        0 < q →
+          q < ↑j + 1 →
+            0 < c →
+              ∀ {L : ℝ → ℝ},
+                ConvexOn ℝ (Set.Ioi 0) L →
+                  MeasureTheory.Integrable (L ∘ Lemmarc.D001.V34A.countPayoff j p₁ q c)
+                      (Lemmarc.D001.V31.countMeasure j p₁) →
+                    (∫ (k : ℕ), L (Lemmarc.D001.V34A.countPayoff j p₂ q c k) ∂Lemmarc.D001.V31.countMeasure j p₂ <
+                        ∫ (k : ℕ), L (Lemmarc.D001.V34A.countPayoff j p₁ q c k) ∂Lemmarc.D001.V31.countMeasure j p₁ ↔
+                      ¬∃ a b, ∀ x ∈ Set.Ioc 0 (Lemmarc.D001.V34A.mean j q c / p₁ ^ q), L x = a * x + b)
+'Lemmarc.D001.V34A.countParameter_lt_iff_not_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.V34A.gammaComponent_open_pos : ∀ (j k : ℕ) {p q c : ℝ},
+  0 < p →
+    0 < q →
+      0 < c →
+        ∀ {U : Set ℝ},
+          IsOpen U →
+            U.Nonempty →
+              U ⊆ Set.Ioi 0 → 0 < (Lemmarc.D001.gammaComponent j p k) (Lemmarc.D001.V34A.gammaPayoff q c ⁻¹' U)
+'Lemmarc.D001.V34A.gammaComponent_open_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countGamma_strict : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            ∀ {L : ℝ → ℝ},
+              ConvexOn ℝ (Set.Ioi 0) L →
+                MeasureTheory.Integrable (L ∘ Lemmarc.D001.V34A.gammaPayoff q c)
+                    (ProbabilityTheory.gammaMeasure (↑j + 1) 1) →
+                  (¬∃ a b, ∀ x ∈ Set.Ioi 0, L x = a * x + b) →
+                    ∫ (k : ℕ), L (Lemmarc.D001.V34A.countPayoff j p q c k) ∂Lemmarc.D001.V31.countMeasure j p <
+                      ∫ (g : ℝ), L (Lemmarc.D001.V34A.gammaPayoff q c g) ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1
+'Lemmarc.D001.V34A.countGamma_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.countGamma_eq_iff_affine : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            ∀ {L : ℝ → ℝ},
+              ConvexOn ℝ (Set.Ioi 0) L →
+                MeasureTheory.Integrable (L ∘ Lemmarc.D001.V34A.gammaPayoff q c)
+                    (ProbabilityTheory.gammaMeasure (↑j + 1) 1) →
+                  (∫ (k : ℕ), L (Lemmarc.D001.V34A.countPayoff j p q c k) ∂Lemmarc.D001.V31.countMeasure j p =
+                      ∫ (g : ℝ), L (Lemmarc.D001.V34A.gammaPayoff q c g) ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1 ↔
+                    ∃ a b, ∀ x ∈ Set.Ioi 0, L x = a * x + b)
+'Lemmarc.D001.V34A.countGamma_eq_iff_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.stopped_parameter_eq_iff_affine : ∀ {j : ℕ} {p₁ p₂ q c : ℝ},
+  0 < p₁ →
+    p₁ < p₂ →
+      p₂ < 1 →
+        0 < q →
+          q < ↑j + 1 →
+            0 < c →
+              ∀ {L : ℝ → ℝ},
+                ConvexOn ℝ (Set.Ioi 0) L →
+                  MeasureTheory.Integrable (L ∘ Lemmarc.D001.V34A.stoppedPayoff j p₁ q c)
+                      (Lemmarc.D001.bernoulliPathMeasure p₁) →
+                    (∫ (ω : ℕ → Bool),
+                          L (Lemmarc.D001.V34A.stoppedPayoff j p₂ q c ω) ∂Lemmarc.D001.bernoulliPathMeasure p₂ =
+                        ∫ (ω : ℕ → Bool),
+                          L (Lemmarc.D001.V34A.stoppedPayoff j p₁ q c ω) ∂Lemmarc.D001.bernoulliPathMeasure p₁ ↔
+                      ∃ a b, ∀ x ∈ Set.Ioc 0 (Lemmarc.D001.V34A.mean j q c / p₁ ^ q), L x = a * x + b)
+'Lemmarc.D001.V34A.stopped_parameter_eq_iff_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.stopped_parameter_lt_iff_not_affine : ∀ {j : ℕ} {p₁ p₂ q c : ℝ},
+  0 < p₁ →
+    p₁ < p₂ →
+      p₂ < 1 →
+        0 < q →
+          q < ↑j + 1 →
+            0 < c →
+              ∀ {L : ℝ → ℝ},
+                ConvexOn ℝ (Set.Ioi 0) L →
+                  MeasureTheory.Integrable (L ∘ Lemmarc.D001.V34A.stoppedPayoff j p₁ q c)
+                      (Lemmarc.D001.bernoulliPathMeasure p₁) →
+                    (∫ (ω : ℕ → Bool),
+                          L (Lemmarc.D001.V34A.stoppedPayoff j p₂ q c ω) ∂Lemmarc.D001.bernoulliPathMeasure p₂ <
+                        ∫ (ω : ℕ → Bool),
+                          L (Lemmarc.D001.V34A.stoppedPayoff j p₁ q c ω) ∂Lemmarc.D001.bernoulliPathMeasure p₁ ↔
+                      ¬∃ a b, ∀ x ∈ Set.Ioc 0 (Lemmarc.D001.V34A.mean j q c / p₁ ^ q), L x = a * x + b)
+'Lemmarc.D001.V34A.stopped_parameter_lt_iff_not_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.stoppedGamma_eq_iff_affine : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            ∀ {L : ℝ → ℝ},
+              ConvexOn ℝ (Set.Ioi 0) L →
+                MeasureTheory.Integrable (L ∘ Lemmarc.D001.V34A.gammaPayoff q c)
+                    (ProbabilityTheory.gammaMeasure (↑j + 1) 1) →
+                  (∫ (ω : ℕ → Bool),
+                        L (Lemmarc.D001.V34A.stoppedPayoff j p q c ω) ∂Lemmarc.D001.bernoulliPathMeasure p =
+                      ∫ (g : ℝ), L (Lemmarc.D001.V34A.gammaPayoff q c g) ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1 ↔
+                    ∃ a b, ∀ x ∈ Set.Ioi 0, L x = a * x + b)
+'Lemmarc.D001.V34A.stoppedGamma_eq_iff_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.stoppedGamma_lt_iff_not_affine : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            ∀ {L : ℝ → ℝ},
+              ConvexOn ℝ (Set.Ioi 0) L →
+                MeasureTheory.Integrable (L ∘ Lemmarc.D001.V34A.gammaPayoff q c)
+                    (ProbabilityTheory.gammaMeasure (↑j + 1) 1) →
+                  (∫ (ω : ℕ → Bool),
+                        L (Lemmarc.D001.V34A.stoppedPayoff j p q c ω) ∂Lemmarc.D001.bernoulliPathMeasure p <
+                      ∫ (g : ℝ), L (Lemmarc.D001.V34A.gammaPayoff q c g) ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1 ↔
+                    ¬∃ a b, ∀ x ∈ Set.Ioi 0, L x = a * x + b)
+'Lemmarc.D001.V34A.stoppedGamma_lt_iff_not_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.stoppedStopLoss_eq_zero : ∀ {j : ℕ} {p q c h : ℝ},
+  0 < p →
+    0 < q →
+      q < ↑j + 1 → 0 < c → Lemmarc.D001.V34A.mean j q c / p ^ q ≤ h → Lemmarc.D001.V34A.stoppedStopLoss j p q c h = 0
+'Lemmarc.D001.V34A.stoppedStopLoss_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.stopped_stopLoss_comparison : ∀ {j : ℕ} {p₁ p₂ q c h : ℝ},
+  0 < p₁ →
+    p₁ < p₂ →
+      p₂ < 1 →
+        0 < q →
+          q < ↑j + 1 →
+            0 < c →
+              0 < h →
+                have R₁ := Lemmarc.D001.V34A.stoppedStopLoss j p₁ q c h;
+                have R₂ := Lemmarc.D001.V34A.stoppedStopLoss j p₂ q c h;
+                have M := Lemmarc.D001.V34A.mean j q c / p₁ ^ q;
+                R₂ ≤ R₁ ∧ (R₂ = R₁ ↔ M ≤ h) ∧ (R₂ < R₁ ↔ h < M) ∧ (M ≤ h → R₂ = 0 ∧ R₁ = 0)
+'Lemmarc.D001.V34A.stopped_stopLoss_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.plateauThreshold_one : ∀ {j : ℕ},
+  1 ≤ j → ∀ (c : ℝ), Lemmarc.D001.V34A.plateauThreshold j 1 c = c / ↑j
+'Lemmarc.D001.V34A.plateauThreshold_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.asymmetricRisk_eq_stopLoss : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            ∀ (a b : ℝ),
+              Lemmarc.D001.V34A.asymmetricRisk j p q c a b =
+                a * (1 - Lemmarc.D001.V34A.mean j q c) + (a + b) * Lemmarc.D001.V34A.stoppedStopLoss j p q c 1
+'Lemmarc.D001.V34A.asymmetricRisk_eq_stopLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.maximum_le_one_iff : ∀ {j : ℕ} {p q c : ℝ},
+  0 < p →
+    0 < q →
+      q < ↑j + 1 → 0 < c → (Lemmarc.D001.V34A.mean j q c / p ^ q ≤ 1 ↔ Lemmarc.D001.V34A.plateauThreshold j q c ≤ p)
+'Lemmarc.D001.V34A.maximum_le_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.stopped_asymmetric_comparison : ∀ {j : ℕ} {p₁ p₂ q c a b : ℝ},
+  0 < p₁ →
+    p₁ < p₂ →
+      p₂ < 1 →
+        0 < q →
+          q < ↑j + 1 →
+            0 < c →
+              0 < a →
+                0 < b →
+                  have R₁ := Lemmarc.D001.V34A.asymmetricRisk j p₁ q c a b;
+                  have R₂ := Lemmarc.D001.V34A.asymmetricRisk j p₂ q c a b;
+                  R₂ ≤ R₁ ∧
+                    (R₂ < R₁ ↔ p₁ < Lemmarc.D001.V34A.plateauThreshold j q c) ∧
+                      (R₂ = R₁ ↔ Lemmarc.D001.V34A.plateauThreshold j q c ≤ p₁)
+'Lemmarc.D001.V34A.stopped_asymmetric_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.stopped_asymmetric_plateau_value : ∀ {j : ℕ} {p q c a b : ℝ},
+  0 < p →
+    p < 1 →
+      0 < q →
+        q < ↑j + 1 →
+          0 < c →
+            Lemmarc.D001.V34A.plateauThreshold j q c ≤ p →
+              Lemmarc.D001.V34A.asymmetricRisk j p q c a b = a * (1 - Lemmarc.D001.V34A.mean j q c)
+'Lemmarc.D001.V34A.stopped_asymmetric_plateau_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.V34A.stopped_asymmetric_plateau : ∀ {j : ℕ} {q c a b : ℝ},
+  0 < q →
+    q < ↑j + 1 →
+      0 < c →
+        0 < a →
+          0 < b →
+            (Lemmarc.D001.V34A.plateauThreshold j q c < 1 →
+                ∀ p ∈ Set.Ico (Lemmarc.D001.V34A.plateauThreshold j q c) 1,
+                  Lemmarc.D001.V34A.asymmetricRisk j p q c a b = a * (1 - Lemmarc.D001.V34A.mean j q c)) ∧
+              (1 ≤ Lemmarc.D001.V34A.plateauThreshold j q c →
+                StrictAntiOn (fun p => Lemmarc.D001.V34A.asymmetricRisk j p q c a b) (Set.Ioo 0 1))
+'Lemmarc.D001.V34A.stopped_asymmetric_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,24 @@
++ lean --version
+exit 0 (discoveries/MATH-001/v33bc/logs/B/toolchain.log)
++ git -C .lake/packages/mathlib rev-parse HEAD
+exit 0 (discoveries/MATH-001/v33bc/logs/B/mathlib.log)
++ lake build +Lemmarc.D001.V33B.ParameterChain
+exit 0 (build/lemmarc-math001/v33bc/B/lake-build.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V33B/CountComparison.lean
+exit 0 (build/lemmarc-math001/v33bc/B/CountComparison.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V33B/Coupling.lean
+exit 0 (build/lemmarc-math001/v33bc/B/Coupling.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V33B/ParameterChain.lean
+exit 0 (build/lemmarc-math001/v33bc/B/ParameterChain.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V33B/StoppedRisk.lean
+exit 0 (build/lemmarc-math001/v33bc/B/StoppedRisk.log)
++ lake env lean -DwarningAsError=true build/lemmarc-math001/v33bc/B/Inspect.lean
+exit 0 (discoveries/MATH-001/v33bc/logs/B/Inspect.log)
+Audited 19 elaborated theorem types and axiom reports.
++ lake env leanexport Lemmarc.D001.V33B.ParameterChain -- Lemmarc.D001.countRow_gap_le Lemmarc.D001.countParameter_comparison Lemmarc.D001.countRow_probability Lemmarc.D001.countRow_singleton_pos Lemmarc.D001.countRow_projection Lemmarc.D001.countPair_fst Lemmarc.D001.countPair_probability Lemmarc.D001.countPair_fiber Lemmarc.D001.countPair_singleton_pos Lemmarc.D001.countWeight_antidiagonal Lemmarc.D001.lintegral_countRow_mixture Lemmarc.D001.countPair_total Lemmarc.D001.countPair_stopped_marginals Lemmarc.D001.inverseBinomial_parameter_chain Lemmarc.D001.stoppedPayoff_eq_count Lemmarc.D001.stoppedRisk_integrable_iff Lemmarc.D001.stoppedRisk_integral Lemmarc.D001.stoppedRisk_extended Lemmarc.D001.stoppedPayoff_moments
+exit 0 (build/lemmarc-math001/v33bc/B/V33B.ndjson)
++ lake env leanchecker --from-export build/lemmarc-math001/v33bc/B/V33B.ndjson
+exit 0 (discoveries/MATH-001/v33bc/logs/B/leanchecker.log)
++ lake env lean4lean --import build/lemmarc-math001/v33bc/B/V33B.ndjson
+exit 0 (discoveries/MATH-001/v33bc/logs/B/lean4lean.log)
+Export bytes: 305275316

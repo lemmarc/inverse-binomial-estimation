@@ -1,0 +1,54 @@
+# Formal verification
+
+The estimator-specific convex ordering, equality criteria, asymptotic risk claims and optimized family theorem are Lean statements about the inverse-binomial experiment with $r\ge 2$, $0<q<r$, and the other frozen hypotheses. Their proofs use the pinned foundations and project definitions. Theorem III additionally compares against arbitrary competing estimators. Seven V3.4B declarations invoke the explicit mathematical premise `MendoLimsupLower`, including all five general count-kernel minimax implications. The manuscript applies Mendo's Theorem 3 to discharge that premise by a conventional proof. The reduction of full stopped histories to count kernels is also conventional. [Theorem correspondence](THEOREMS.md) · [External premise](Lemmarc/D001/V34B/External.lean) · [Manuscript](manuscript/paper.tex)
+
+## Meaning of the checks
+
+- **Standard Lean kernel.** Pinned Lean accepts the elaborated declarations and their proofs relative to their assumptions and transitive axioms. The archived standard checker also accepted each selected export.
+- **Independent Lean4Lean replay.** The bundled independent kernel accepts the same exported declarations. The recorded counts include overlapping and transitive definitions, lemmas and theorems.
+- **Mathematical validity.** The manuscript proves the mathematical statements, including the applicability of the published lower bound to the transformed loss and the stopped-history extension.
+- **Historical priority and peer review.** Mathematical and formalization priority remain unresolved. The research has had internal AI review and independent proof-checker replay. Independent human peer review has not been obtained. [Prior art](PRIOR-ART.md) · [AI disclosure](AI-DISCLOSURE.md)
+
+The V3.4A audits cover 72 distinct public theorem declarations. The V3.4B actions bundle audits 38 public theorems, 31 without an external lower-bound premise and seven with it. These audits report exactly `propext`, `Classical.choice` and `Quot.sound` as the transitive axioms. The explicit Mendo premise appears in the elaborated theorem types as a mathematical hypothesis. [V3.4A structural audit](evidence/v34a/structure/Inspect.log) · [V3.4A sharpness audit](evidence/v34a/sharpness/Inspect.log) · [V3.4B full types](evidence/v34b/actions/FullTypes.log)
+
+## Version 1.0.0 candidate
+
+The 61 formal source and pin entries, all eleven ordered target lists, verification drivers, [theorem map](THEOREMS.md) and retained evidence are byte-identical to V5C. The historical replay results apply to those unchanged inputs. No new kernel exports were run for the attribution revision. The paper now explains the [Denuit–Robert comparison](PRIOR-ART.md#probabilistic-mechanism) and credits the project. The [rebuild](REPRODUCE.md#figure-and-manuscript) used cached inputs, separate from the fresh dependency acquisition for V4.
+
+## Independent V5 audits and the V5C candidate
+
+V5A independently reviewed Theorems I–III, Corollaries 1–2 and Appendix A using AI. It found no material proof gap or counterexample in the stated domains and independently checked Mendo's lower-bound application in arXiv v3, the signed expectation argument, both equality domains, the stopped-history reduction and attainment on all five action spaces. V5C clarifies the choice of fixed cutoff for the open unit interval and records the source-text note. Independent human peer review has not been obtained. [Selected audit findings](evidence/v5/README.md)
+
+V5B.1 verified all 191 V4 payload files, rebuilt the selected Lean modules with fresh public dependencies and inspected 271 target entries covering 180 distinct declarations. Every inspected entry reported exactly `propext`, `Classical.choice` and `Quot.sound` as transitive axioms. The elaborated types include five count-kernel minimax implications and two supporting lower bounds with the explicit `MendoLimsupLower` argument. All eleven fresh exports passed both the standard kernel and Lean4Lean. The 22 checker runs exited zero. The declaration counts include dependencies and overlapping targets. [Selected audit findings](evidence/v5/README.md) · [Fresh digests and coverage](evidence/v5/replay-digests.tsv)
+
+All eleven checked declaration counts matched their comparison records. Ten fresh digests matched, including V3.2 primary against its migrated V4 record. The V3.2 Mendo comparison used the original `OpenLemma` export and the migrated `Lemmarc` export, with differing selected roots and ordering. Both kernels accepted the fresh artifact with 47,291 checked declarations. The matched count and differing digests describe distinct properties of the exports. [Export comparison](evidence/v5/README.md#v32-mendo-export-comparison)
+
+The technical audit acquired 3,257 Mathlib archives from the official public cache and used independent workspaces and caches on a shared host (Level B). Its subprocess read test succeeded both inside and outside the audit root. The regenerated figure and both manuscript builds matched V4 byte-for-byte. V5C preserves the Lean source, pins, formal verification drivers and ordered target files. V5C separately built the revised manuscript twice with the pinned toolchain and populated resource cache. See the reproduction record for details. [Reproduce](REPRODUCE.md)
+
+## Archived replay results
+
+Every bundle from V3.3A through V3.4B includes its archived command and exit-status transcript, target list, elaborated types, axiom report, source hashes, historical export digest, standard kernel result and independent kernel result. V3.4B also includes `FullTypes.log` with fully elaborated types. Transcripts keep the original relative output paths, with a private absolute path prefix removed from the V3.3A transcript. V3.2 archival checks use the original `OpenLemma` namespace. The release sources use the migrated `Lemmarc` namespace.
+
+| Bundle and source anchor | Selected theorem targets | Declaration count in archived Lean4Lean log | Evidence |
+| --- | ---: | ---: | --- |
+| V3.2 primary, historical inverse-binomial experiment with $q=1$ | Historical | 46,468 | [Run with both checker reports](evidence/v32/recovery-primary.log), [types and axioms](evidence/v32/Inspect.log) |
+| V3.2 non-strict Mendo bound | Historical | 47,291 | [Run with both checker reports](evidence/v32/recovery-mendo.log), [types and axioms](evidence/v32/InspectMendo.log) |
+| V3.3A strict Mendo bound, `e966049` | 7 | 47,326 | [Commands](evidence/v33a/strict/commands.log), [standard kernel](evidence/v33a/strict/leanchecker.log), [independent replay](evidence/v33a/strict/lean4lean.log) |
+| V3.3B one-power chain, `6e286a2` closeout | 19 | 46,496 | [Commands](evidence/v33bc/B/commands.log), [standard kernel](evidence/v33bc/B/leanchecker.log), [independent replay](evidence/v33bc/B/lean4lean.log) |
+| V3.3C equality subset, `6e286a2` closeout | 10 | 46,514 | [Commands](evidence/v33bc/E/commands.log), [standard kernel](evidence/v33bc/E/leanchecker.log), [independent replay](evidence/v33bc/E/lean4lean.log) |
+| V3.3C plateau and $r=2$ specialization, `6e286a2` closeout | 29 | 47,365 | [Commands](evidence/v33bc/C/commands.log), [standard kernel](evidence/v33bc/C/leanchecker.log), [independent replay](evidence/v33bc/C/lean4lean.log) |
+| V3.4A moments and row projection, `0c6c0cd` | 18 | 44,158 | [Commands](evidence/v34a/moments/commands.log), [standard kernel](evidence/v34a/moments/leanchecker.log), [independent replay](evidence/v34a/moments/lean4lean.log) |
+| V3.4A convex order and equality, `627e25a` | 62 | 46,581 | [Commands](evidence/v34a/structure/commands.log), [standard kernel](evidence/v34a/structure/leanchecker.log), [independent replay](evidence/v34a/structure/lean4lean.log) |
+| V3.4A distribution and risk limits, `3eaf8b1` | 54 | 46,852 | [Commands](evidence/v34a/sharpness/commands.log), [standard kernel](evidence/v34a/sharpness/leanchecker.log), [independent replay](evidence/v34a/sharpness/lean4lean.log) |
+| V3.4B optimized estimator family, `9034c18` | 19 | 47,481 | [Commands](evidence/v34b/family/commands.log), [standard kernel](evidence/v34b/family/leanchecker.log), [independent replay](evidence/v34b/family/lean4lean.log) |
+| V3.4B family and action spaces, `8a6a0c1` | 38 | 47,640 | [Commands](evidence/v34b/actions/commands.log), [standard kernel](evidence/v34b/actions/leanchecker.log), [independent replay](evidence/v34b/actions/lean4lean.log) |
+
+The staged Lean proof sources and Lake pins were copied byte-for-byte from `d5fec2706bfc5b36ee67c28712a07f3bda4b7249`. The package includes the minimal local closure for the selected proof roots, the earlier V3.3A inspection file used in its source manifest, and the default library smoke-test module. Inherited stage references in the transcripts identify private checkpoint provenance and can be used without access to the original Git history. [Release formal-source digest list](evidence/formal-sources.sha256) · [Reproduction procedures](REPRODUCE.md)
+
+## V4 standalone check with existing pinned dependencies
+
+On December 9, 2026, `sh scripts/verify.sh sources` and `sh scripts/verify.sh check` exited zero in a temporary release-only copy with the nine existing dependency checkouts and their build caches copied in. The local proof modules were built without preexisting project build outputs. There were 271 target checks across 11 overlapping sets, covering 180 distinct declarations. The V3.3B-C, V3.4A and V3.4B compact inspection reports exactly matched their archived counterparts. The V3.3A audit printed explicit binders and put each axiom report immediately after its theorem type. The source digests and all 11 archived export digests also matched. [V4 build and inspection transcript](evidence/v4/check-transcript.log) · [Archived export digest checks](evidence/v4/archived-export-checks.log)
+
+One fresh export tested the portable dual-replay path. The command `sh scripts/verify.sh replay v32/primary` submitted the 11 selected declarations for the migrated, one-power experiment to both kernels. The standard kernel reported acceptance, Lean4Lean checked 46,441 declarations, and the export occupied 303,916,760 bytes. This selected target set has its own export digest and uses the current `Lemmarc` namespace. [V4 replay transcript](evidence/v4/v32-replay-transcript.log) · [Standard kernel](evidence/v4/v32-primary-leanchecker.log) · [Lean4Lean](evidence/v4/v32-primary-lean4lean.log) · [Export digest](evidence/v4/v32-primary-export.sha256)
+
+The V4 audit also freshly inspected the migrated experiment, Gamma coupling, quantile regularity and non-strict Mendo anchor declarations. V4 relied on the historical V34A and V34B results above. The independent V5B.1 replays extended fresh dual-kernel coverage to all eleven V4 bundles. [Active V32 primary types](evidence/v4/v32-primary.log) · [Active V32 Mendo types](evidence/v4/v32-mendo.log)

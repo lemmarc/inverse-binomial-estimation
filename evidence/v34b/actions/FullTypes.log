@@ -1,0 +1,1730 @@
+@Lemmarc.D001.V34B.gammaRisk_integrable : ∀ {j : Nat} {q : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (c a b : Real),
+  @MeasureTheory.Integrable.{0, 0} Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@ESeminormedAddMonoid.toContinuousENorm.{0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@SeminormedAddGroup.toESeminormedAddMonoid.{0} Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))
+    Real Real.measurableSpace
+    (@Function.comp.{1, 1, 1} Real Real Real (Lemmarc.D001.asymmAbsLoss a b) (Lemmarc.D001.V34A.gammaPayoff q c))
+    (ProbabilityTheory.gammaMeasure
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+@Lemmarc.D001.V34B.family_risk_bounds : ∀ {j : Nat} {q c a b : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hc : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b),
+  And
+    (∀ (p : Real),
+      @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+          (@Set.Ioo.{0} Real Real.instPreorder
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          p →
+        @LT.lt.{0} Real Real.instLT (Lemmarc.D001.V34A.asymmetricRisk j p q c a b)
+          (Lemmarc.D001.V34B.gammaRisk j q c a b))
+    (And
+      (@Filter.Tendsto.{0, 0} Real Real (fun (p : Real) => Lemmarc.D001.V34A.asymmetricRisk j p q c a b)
+        (@nhdsWithin.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+          (@Set.Ioi.{0} Real Real.instPreorder
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+        (@nhds.{0} Real
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (Lemmarc.D001.V34B.gammaRisk j q c a b)))
+      (@Eq.{1} Real (Lemmarc.D001.V34B.familySup j q c a b) (Lemmarc.D001.V34B.gammaRisk j q c a b)))
+@Lemmarc.D001.V34B.gammaRisk_pos : ∀ {j : Nat} {q c a b : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hc : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b),
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (Lemmarc.D001.V34B.gammaRisk j q c a b)
+@Lemmarc.D001.V34B.gamma_withDensity_inversePower : ∀ {r q : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr : @LT.lt.{0} Real Real.instLT q r),
+  @Eq.{1} (@MeasureTheory.Measure.{0} Real Real.measurableSpace)
+    (@MeasureTheory.Measure.withDensity.{0} Real Real.measurableSpace
+      (ProbabilityTheory.gammaMeasure r (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      fun (x : Real) =>
+      ENNReal.ofReal
+        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) x
+          (@Neg.neg.{0} Real Real.instNeg q)))
+    (@HSMul.hSMul.{0, 0, 0} ENNReal (@MeasureTheory.Measure.{0} Real Real.measurableSpace)
+      (@MeasureTheory.Measure.{0} Real Real.measurableSpace)
+      (@instHSMul.{0, 0} ENNReal (@MeasureTheory.Measure.{0} Real Real.measurableSpace)
+        (@MeasureTheory.Measure.instSMul.{0, 0} Real ENNReal Real.measurableSpace
+          (@instSMulOfMul.{0} ENNReal
+            (@Distrib.toMul.{0} ENNReal
+              (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+          (@IsScalarTower.right.{0, 0} ENNReal ENNReal ENNReal.instCommSemiring
+            (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring)
+            (@Algebra.id.{0} ENNReal ENNReal.instCommSemiring))))
+      (ENNReal.ofReal (Lemmarc.D001.V34A.gammaRatio r q))
+      (ProbabilityTheory.gammaMeasure (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r q)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+@Lemmarc.D001.V34B.gammaPayoff_setIntegral : ∀ {r q : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr : @LT.lt.{0} Real Real.instLT q r) (c : Real) {s : Set.{0} Real}
+  (hs : @MeasurableSet.{0} Real Real.measurableSpace s),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} Real Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      Real.measurableSpace
+      (@MeasureTheory.Measure.restrict.{0} Real Real.measurableSpace
+        (ProbabilityTheory.gammaMeasure r (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))) s)
+      fun (x : Real) => Lemmarc.D001.V34A.gammaPayoff q c x)
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c (Lemmarc.D001.V34A.gammaRatio r q))
+      (@MeasureTheory.Measure.real.{0} Real Real.measurableSpace
+        (ProbabilityTheory.gammaMeasure (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r q)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        s))
+@Lemmarc.D001.V34B.gammaRisk_split : ∀ {r q m : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr : @LT.lt.{0} Real Real.instLT q r)
+  (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+  (a b : Real),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} Real Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      Real.measurableSpace
+      (ProbabilityTheory.gammaMeasure r (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      fun (x : Real) =>
+      Lemmarc.D001.asymmAbsLoss a b
+        (Lemmarc.D001.V34A.gammaPayoff q
+          (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q) x))
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) a
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+          (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (ProbabilityTheory.cdf
+              (ProbabilityTheory.gammaMeasure r
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+            m)))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q)
+          (Lemmarc.D001.V34A.gammaRatio r q))
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+            (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (ProbabilityTheory.cdf
+                (ProbabilityTheory.gammaMeasure
+                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r q)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+              m))
+          a)))
+@Lemmarc.D001.V34B.gammaRisk_of_numerator : ∀ {r q c : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr : @LT.lt.{0} Real Real.instLT q r)
+  (hc : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+  (a b : Real),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} Real Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      Real.measurableSpace
+      (ProbabilityTheory.gammaMeasure r (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      fun (x : Real) => Lemmarc.D001.asymmAbsLoss a b (Lemmarc.D001.V34A.gammaPayoff q c x))
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) a
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+          (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (ProbabilityTheory.cdf
+              (ProbabilityTheory.gammaMeasure r
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+            (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) c
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) q)))))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c (Lemmarc.D001.V34A.gammaRatio r q))
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+            (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (ProbabilityTheory.cdf
+                (ProbabilityTheory.gammaMeasure
+                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r q)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+              (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) c
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) q))))
+          a)))
+@Lemmarc.D001.V34B.gammaRisk_reweight : ∀ {r q : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr : @LT.lt.{0} Real Real.instLT q r) (a b c : Real),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} Real Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      Real.measurableSpace
+      (ProbabilityTheory.gammaMeasure r (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      fun (x : Real) => Lemmarc.D001.asymmAbsLoss a b (Lemmarc.D001.V34A.gammaPayoff q c x))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (Lemmarc.D001.V34A.gammaRatio r q)
+      (@MeasureTheory.integral.{0, 0} Real Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        Real.measurableSpace
+        (ProbabilityTheory.gammaMeasure (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r q)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        fun (x : Real) =>
+        @HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) a
+            (@Max.max.{0} Real Real.instMax
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) x q) c)
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) b
+            (@Max.max.{0} Real Real.instMax
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) c
+                (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) x q))
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))))
+@Lemmarc.D001.V34B.gammaRisk_integrable_pos : ∀ {r q m a b : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr : @LT.lt.{0} Real Real.instLT q r)
+  (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b),
+  And
+    (@MeasureTheory.Integrable.{0, 0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@ESeminormedAddMonoid.toContinuousENorm.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@SeminormedAddGroup.toESeminormedAddMonoid.{0} Real
+          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))
+      Real Real.measurableSpace
+      (@Function.comp.{1, 1, 1} Real Real Real (Lemmarc.D001.asymmAbsLoss a b)
+        (Lemmarc.D001.V34A.gammaPayoff q
+          (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q)))
+      (ProbabilityTheory.gammaMeasure r (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+    (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (@MeasureTheory.integral.{0, 0} Real Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        Real.measurableSpace
+        (ProbabilityTheory.gammaMeasure r (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        fun (x : Real) =>
+        Lemmarc.D001.asymmAbsLoss a b
+          (Lemmarc.D001.V34A.gammaPayoff q
+            (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q) x)))
+@Lemmarc.D001.V34B.gammaRisk_at_quantile : ∀ {r q m a b : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr : @LT.lt.{0} Real Real.instLT q r)
+  (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hF :
+    @Eq.{1} Real
+      (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (ProbabilityTheory.cdf
+          (ProbabilityTheory.gammaMeasure (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r q)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        m)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) a
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b))),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} Real Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      Real.measurableSpace
+      (ProbabilityTheory.gammaMeasure r (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      fun (x : Real) =>
+      Lemmarc.D001.asymmAbsLoss a b
+        (Lemmarc.D001.V34A.gammaPayoff q
+          (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q) x))
+    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) a
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+        (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (ProbabilityTheory.cdf
+            (ProbabilityTheory.gammaMeasure r
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+          m)))
+@Lemmarc.D001.V34B.gammaRisk_at_quantile_sub : ∀ {r q m a b : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr : @LT.lt.{0} Real Real.instLT q r)
+  (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hF :
+    @Eq.{1} Real
+      (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (ProbabilityTheory.cdf
+          (ProbabilityTheory.gammaMeasure (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r q)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        m)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) a
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b))),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} Real Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      Real.measurableSpace
+      (ProbabilityTheory.gammaMeasure r (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      fun (x : Real) =>
+      Lemmarc.D001.asymmAbsLoss a b
+        (Lemmarc.D001.V34A.gammaPayoff q
+          (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q) x))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+        (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (ProbabilityTheory.cdf
+            (ProbabilityTheory.gammaMeasure (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r q)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+          m)
+        (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (ProbabilityTheory.cdf
+            (ProbabilityTheory.gammaMeasure r
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+          m)))
+@Lemmarc.D001.V34B.gammaRisk_one_at_quantile : ∀ {j : Nat}
+  (hj : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) j) {m a b : Real}
+  (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hF :
+    @Eq.{1} Real
+      (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (ProbabilityTheory.cdf
+          (ProbabilityTheory.gammaMeasure (@Nat.cast.{0} Real Real.instNatCast j)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        m)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) a
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b))),
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} Real Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      Real.measurableSpace
+      (ProbabilityTheory.gammaMeasure
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      fun (x : Real) =>
+      Lemmarc.D001.asymmAbsLoss a b
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) m
+          x))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) m j)
+          (Real.exp (@Neg.neg.{0} Real Real.instNeg m)))
+        (Real.Gamma
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))))
+@Lemmarc.D001.V34B.gammaRisk_mendoMedian : ∀ {j : Nat}
+  (hj : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) j),
+  have m : Real := Lemmarc.D001.mendoMedian j hj;
+  @Eq.{1} Real
+    (@MeasureTheory.integral.{0, 0} Real Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      Real.measurableSpace
+      (ProbabilityTheory.gammaMeasure
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      fun (x : Real) =>
+      Lemmarc.D001.asymmAbsLoss (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) m
+          x))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfNat.ofNat.{0} Real (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+              (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) m j))
+        (Real.exp (@Neg.neg.{0} Real Real.instNeg m)))
+      (Real.Gamma
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+@Lemmarc.D001.V34B.gammaCDF_endpoints : ∀ {s : Real}
+  (hs : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) s),
+  And
+    (@Filter.Tendsto.{0, 0} Real Real
+      (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (ProbabilityTheory.cdf
+          (ProbabilityTheory.gammaMeasure s (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+      (@nhdsWithin.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (@Set.Ioi.{0} Real Real.instPreorder
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+    (@Filter.Tendsto.{0, 0} Real Real
+      (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (ProbabilityTheory.cdf
+          (ProbabilityTheory.gammaMeasure s (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+      (@Filter.atTop.{0} Real Real.instPreorder)
+      (@nhds.{0} Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+@Lemmarc.D001.V34B.gammaQuantile_existsUnique : ∀ {s u : Real}
+  (hs : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) s)
+  (hu : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) u)
+  (hu1 : @LT.lt.{0} Real Real.instLT u (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))),
+  @ExistsUnique.{1} Real fun (m : Real) =>
+    And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+      (@Eq.{1} Real
+        (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (ProbabilityTheory.cdf
+            (ProbabilityTheory.gammaMeasure s
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+          m)
+        u)
+@Lemmarc.D001.V34B.asymmetricQuantile_existsUnique : ∀ {s a b : Real}
+  (hs : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) s)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b),
+  @ExistsUnique.{1} Real fun (m : Real) =>
+    And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+      (@Eq.{1} Real
+        (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (ProbabilityTheory.cdf
+            (ProbabilityTheory.gammaMeasure s
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+          m)
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) a
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)))
+@Lemmarc.D001.V34B.gammaRisk_support : ∀ {j : Nat} {q t a b : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (ht : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) t)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (c : Real),
+  @LE.le.{0} Real Real.instLE
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (Lemmarc.D001.V34B.gammaRisk j q
+        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) t q) a b)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) c
+            (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) t q))
+          (Lemmarc.D001.V34A.gammaRatio
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+              (@Nat.cast.{0} Real Real.instNatCast j)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+            q))
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+            (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (ProbabilityTheory.cdf
+                (ProbabilityTheory.gammaMeasure
+                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                      (@Nat.cast.{0} Real Real.instNatCast j)
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                    q)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+              t))
+          a)))
+    (Lemmarc.D001.V34B.gammaRisk j q c a b)
+@Lemmarc.D001.V34B.gammaRisk_strict_min : ∀ {j : Nat} {q m a b c : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hF :
+    @Eq.{1} Real
+      (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (ProbabilityTheory.cdf
+          (ProbabilityTheory.gammaMeasure
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Nat.cast.{0} Real Real.instNatCast j)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              q)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        m)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) a
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)))
+  (hc : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+  (hne : @Ne.{1} Real c (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q)),
+  @LT.lt.{0} Real Real.instLT
+    (Lemmarc.D001.V34B.gammaRisk j q (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q)
+      a b)
+    (Lemmarc.D001.V34B.gammaRisk j q c a b)
+@Lemmarc.D001.V34B.optimalFamily : ∀ {j : Nat} {q m a b : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hF :
+    @Eq.{1} Real
+      (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (ProbabilityTheory.cdf
+          (ProbabilityTheory.gammaMeasure
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Nat.cast.{0} Real Real.instNatCast j)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              q)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        m)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) a
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b))),
+  have R : Real :=
+    @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) a
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+        (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (ProbabilityTheory.cdf
+            (ProbabilityTheory.gammaMeasure
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Nat.cast.{0} Real Real.instNatCast j)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+          m));
+  And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) R)
+    (And
+      (∀ (p : Real),
+        @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+            (@Set.Ioo.{0} Real Real.instPreorder
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+            p →
+          @LT.lt.{0} Real Real.instLT
+            (Lemmarc.D001.V34A.asymmetricRisk j p q
+              (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q) a b)
+            R)
+      (And
+        (@Filter.Tendsto.{0, 0} Real Real
+          (fun (p : Real) =>
+            Lemmarc.D001.V34A.asymmetricRisk j p q
+              (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q) a b)
+          (@nhdsWithin.{0} Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@Set.Ioi.{0} Real Real.instPreorder
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+          (@nhds.{0} Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            R))
+        (And
+          (@Eq.{1} Real
+            (Lemmarc.D001.V34B.familySup j q
+              (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q) a b)
+            R)
+          (∀ (c : Real),
+            @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c →
+              @Ne.{1} Real c (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q) →
+                @LT.lt.{0} Real Real.instLT R (Lemmarc.D001.V34B.familySup j q c a b)))))
+@Lemmarc.D001.V34B.clippedPayoff_eq : ∀ {p q : Real}
+  (hp : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) p)
+  (j : Nat) (c h : Real) (ω : Nat → Bool),
+  @Eq.{1} Real
+    (@Min.min.{0} Real Real.instMin (Lemmarc.D001.V34A.stoppedPayoff j p q c ω)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) h
+        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) p q)))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@Min.min.{0} Real Real.instMin (Lemmarc.D001.V34A.estimator j q c (Lemmarc.D001.stoppedFailures j ω)) h)
+      (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) p q))
+@Lemmarc.D001.V34B.clippedEstimator_mem : ∀ {j : Nat} {q c h : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hc : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+  (hh : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) h)
+  (hh1 : @LT.lt.{0} Real Real.instLT h (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (k : Nat),
+  @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+    (@Set.Ioo.{0} Real Real.instPreorder (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+    (@Min.min.{0} Real Real.instMin (Lemmarc.D001.V34A.estimator j q c k) h)
+@Lemmarc.D001.V34B.clippedRisk_le_of_target_le : ∀ {j : Nat} {p q c a b h : Real}
+  (hp : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) p)
+  (hp1 : @LT.lt.{0} Real Real.instLT p (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hc : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+  (hb : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hh :
+    @LE.le.{0} Real Real.instLE (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) p q) h),
+  @LE.le.{0} Real Real.instLE (Lemmarc.D001.V34B.clippedRisk j p q c a b h)
+    (Lemmarc.D001.V34A.asymmetricRisk j p q c a b)
+@Lemmarc.D001.V34B.clippedRisk_le_slack : ∀ {j : Nat} {p q c a b h : Real}
+  (hp : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) p)
+  (hp1 : @LT.lt.{0} Real Real.instLT p (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hc : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+  (ha : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hh : @LE.le.{0} Real Real.instLE h (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))),
+  @LE.le.{0} Real Real.instLE (Lemmarc.D001.V34B.clippedRisk j p q c a b h)
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (Lemmarc.D001.V34A.asymmetricRisk j p q c a b)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Max.max.{0} Real Real.instMax a b)
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) h))
+        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) p q)))
+@Lemmarc.D001.V34B.exists_open_cutoff : ∀ {j : Nat} {q c a b p₀ : Real}
+  (hp₀ : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) p₀)
+  (hp₀1 : @LT.lt.{0} Real Real.instLT p₀ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hc : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b),
+  @Exists.{1} Real fun (h : Real) =>
+    And
+      (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+        (@Set.Ioo.{0} Real Real.instPreorder
+          (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) p₀ q)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        h)
+      (∀ (p : Real),
+        @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+            (@Set.Ioo.{0} Real Real.instPreorder
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+            p →
+          @LT.lt.{0} Real Real.instLT (Lemmarc.D001.V34B.clippedRisk j p q c a b h)
+            (Lemmarc.D001.V34B.gammaRisk j q c a b))
+@Lemmarc.D001.V34B.action_loss_transform : ∀ {p q : Real}
+  (hp : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) p)
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (a b : Real)
+  (z :
+    @Set.Elem.{0} Real
+      (@Set.Ioi.{0} Real Real.instPreorder
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))),
+  @Eq.{1} Real
+    (Lemmarc.D001.asymmAbsLoss a b
+      (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@Subtype.val.{1} Real
+            (fun (x : Real) =>
+              @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                (@Set.Ioi.{0} Real Real.instPreorder
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                x)
+            (Lemmarc.D001.V34B.rootAction q z))
+          p)
+        q))
+    (Lemmarc.D001.asymmAbsLoss a b
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@Subtype.val.{1} Real
+          (fun (x : Real) =>
+            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+              (@Set.Ioi.{0} Real Real.instPreorder
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+              x)
+          z)
+        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) p q)))
+@Lemmarc.D001.V34B.rootRule_risk : ∀ {p q : Real}
+  (hp : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) p)
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (j : Nat) (K : Lemmarc.D001.V34B.PositiveCountRule) (a b : Real),
+  @Eq.{1} ENNReal (Lemmarc.D001.V34B.transformedRisk j (Lemmarc.D001.V34B.rootRule q K) p q a b)
+    (Lemmarc.D001.V34B.countRuleRisk j K p q a b)
+@Lemmarc.D001.V34B.positive_lower_of_mendo : ∀ {j : Nat} {q a b m : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hF :
+    @Eq.{1} Real
+      (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (ProbabilityTheory.cdf
+          (ProbabilityTheory.gammaMeasure
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Nat.cast.{0} Real Real.instNatCast j)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              q)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        m)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) a
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)))
+  (hM : Lemmarc.D001.V34B.MendoLimsupLower j q a b) (K : Lemmarc.D001.V34B.PositiveCountRule),
+  @LE.le.{0} ENNReal ENNReal.instLE
+    (ENNReal.ofReal
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) a
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+          (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (ProbabilityTheory.cdf
+              (ProbabilityTheory.gammaMeasure
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@Nat.cast.{0} Real Real.instNatCast j)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+            m))))
+    (@iSup.{0, 1} ENNReal
+      (@Set.Elem.{0} Real
+        (@Set.Ioo.{0} Real Real.instPreorder (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+      (@ConditionallyCompletePartialOrderSup.toSupSet.{0} ENNReal
+        (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} ENNReal
+          (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+            (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+              (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                  ENNReal.instCompleteLinearOrder))))))
+      fun
+        (p :
+          @Set.Elem.{0} Real
+            (@Set.Ioo.{0} Real Real.instPreorder
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) =>
+      Lemmarc.D001.V34B.countRuleRisk j K
+        (@Subtype.val.{1} Real
+          (fun (x : Real) =>
+            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+              (@Set.Ioo.{0} Real Real.instPreorder
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              x)
+          p)
+        q a b)
+@Lemmarc.D001.V34B.gammaRatioRule_risk : ∀ {j : Nat} {p q c a b : Real}
+  (hp : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) p)
+  (hp1 : @LT.lt.{0} Real Real.instLT p (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hc : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b),
+  @Eq.{1} ENNReal (Lemmarc.D001.V34B.countRuleRisk j (@Lemmarc.D001.V34B.gammaRatioRule j q c hq hqr hc) p q a b)
+    (ENNReal.ofReal (Lemmarc.D001.V34A.asymmetricRisk j p q c a b))
+@Lemmarc.D001.V34B.positive_minimax_of_mendo : ∀ {j : Nat} {q a b m : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hF :
+    @Eq.{1} Real
+      (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (ProbabilityTheory.cdf
+          (ProbabilityTheory.gammaMeasure
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Nat.cast.{0} Real Real.instNatCast j)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              q)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        m)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) a
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)))
+  (hM : Lemmarc.D001.V34B.MendoLimsupLower j q a b),
+  have V : ENNReal :=
+    ENNReal.ofReal
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) a
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+          (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (ProbabilityTheory.cdf
+              (ProbabilityTheory.gammaMeasure
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@Nat.cast.{0} Real Real.instNatCast j)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+            m)));
+  have Kstar : Lemmarc.D001.V34B.PositiveCountRule :=
+    @Lemmarc.D001.V34B.gammaRatioRule j q
+      (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q) hq hqr
+      (@Real.rpow_pos_of_pos m hm q);
+  And
+    (@Eq.{1} ENNReal
+      (@iInf.{0, 1} ENNReal Lemmarc.D001.V34B.PositiveCountRule
+        (@ConditionallyCompletePartialOrderInf.toInfSet.{0} ENNReal
+          (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf.{0} ENNReal
+            (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+              (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+                (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                  (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                    ENNReal.instCompleteLinearOrder))))))
+        fun (K : Lemmarc.D001.V34B.PositiveCountRule) =>
+        @iSup.{0, 1} ENNReal
+          (@Set.Elem.{0} Real
+            (@Set.Ioo.{0} Real Real.instPreorder
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+          (@ConditionallyCompletePartialOrderSup.toSupSet.{0} ENNReal
+            (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} ENNReal
+              (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+                (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+                  (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                    (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                      ENNReal.instCompleteLinearOrder))))))
+          fun
+            (p :
+              @Set.Elem.{0} Real
+                (@Set.Ioo.{0} Real Real.instPreorder
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) =>
+          Lemmarc.D001.V34B.countRuleRisk j K
+            (@Subtype.val.{1} Real
+              (fun (x : Real) =>
+                @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                  (@Set.Ioo.{0} Real Real.instPreorder
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                  x)
+              p)
+            q a b)
+      V)
+    (@Eq.{1} ENNReal
+      (@iSup.{0, 1} ENNReal
+        (@Set.Elem.{0} Real
+          (@Set.Ioo.{0} Real Real.instPreorder
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        (@ConditionallyCompletePartialOrderSup.toSupSet.{0} ENNReal
+          (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} ENNReal
+            (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+              (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+                (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                  (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                    ENNReal.instCompleteLinearOrder))))))
+        fun
+          (p :
+            @Set.Elem.{0} Real
+              (@Set.Ioo.{0} Real Real.instPreorder
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) =>
+        Lemmarc.D001.V34B.countRuleRisk j Kstar
+          (@Subtype.val.{1} Real
+            (fun (x : Real) =>
+              @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                (@Set.Ioo.{0} Real Real.instPreorder
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                x)
+            p)
+          q a b)
+      V)
+@Lemmarc.D001.V34B.clippedRule_risk : ∀ {j : Nat} {p q c a b h : Real}
+  (hp : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) p)
+  (hp1 : @LT.lt.{0} Real Real.instLT p (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hc : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hh : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) h),
+  @Eq.{1} ENNReal (Lemmarc.D001.V34B.countRuleRisk j (@Lemmarc.D001.V34B.clippedRule j q c h hq hqr hc hh) p q a b)
+    (ENNReal.ofReal (Lemmarc.D001.V34B.clippedRisk j p q c a b h))
+@Lemmarc.D001.V34B.unit_minimax_of_mendo : ∀ {j : Nat} {q m a b : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hF :
+    @Eq.{1} Real
+      (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (ProbabilityTheory.cdf
+          (ProbabilityTheory.gammaMeasure
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Nat.cast.{0} Real Real.instNatCast j)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              q)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        m)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) a
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)))
+  (hM : Lemmarc.D001.V34B.MendoLimsupLower j q a b),
+  have V : ENNReal :=
+    ENNReal.ofReal
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) a
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+          (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (ProbabilityTheory.cdf
+              (ProbabilityTheory.gammaMeasure
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@Nat.cast.{0} Real Real.instNatCast j)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+            m)));
+  And
+    (@Eq.{1} ENNReal
+      (@iInf.{0, 1} ENNReal
+        (Lemmarc.D001.V34B.SupportedRules
+          (@Set.Ioc.{0} Real Real.instPreorder
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        (@ConditionallyCompletePartialOrderInf.toInfSet.{0} ENNReal
+          (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf.{0} ENNReal
+            (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+              (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+                (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                  (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                    ENNReal.instCompleteLinearOrder))))))
+        fun
+          (K :
+            Lemmarc.D001.V34B.SupportedRules
+              (@Set.Ioc.{0} Real Real.instPreorder
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) =>
+        @iSup.{0, 1} ENNReal
+          (@Set.Elem.{0} Real
+            (@Set.Ioo.{0} Real Real.instPreorder
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+          (@ConditionallyCompletePartialOrderSup.toSupSet.{0} ENNReal
+            (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} ENNReal
+              (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+                (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+                  (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                    (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                      ENNReal.instCompleteLinearOrder))))))
+          fun
+            (p :
+              @Set.Elem.{0} Real
+                (@Set.Ioo.{0} Real Real.instPreorder
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) =>
+          Lemmarc.D001.V34B.countRuleRisk j
+            (@Subtype.val.{1} Lemmarc.D001.V34B.PositiveCountRule
+              (fun (K : Lemmarc.D001.V34B.PositiveCountRule) =>
+                ∀ (k : Nat),
+                  @Filter.Eventually.{0}
+                    (@Set.Elem.{0} Real
+                      (@Set.Ioi.{0} Real Real.instPreorder
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                    (fun
+                        (z :
+                          @Set.Elem.{0} Real
+                            (@Set.Ioi.{0} Real Real.instPreorder
+                              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))) =>
+                      @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                        (@Set.Ioc.{0} Real Real.instPreorder
+                          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                        (@Subtype.val.{1} Real
+                          (fun (x : Real) =>
+                            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                              (@Set.Ioi.{0} Real Real.instPreorder
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                              x)
+                          z))
+                    (@MeasureTheory.ae.{0, 0}
+                      (@Set.Elem.{0} Real
+                        (@Set.Ioi.{0} Real Real.instPreorder
+                          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                      (@MeasureTheory.Measure.{0}
+                        (@Set.Elem.{0} Real
+                          (@Set.Ioi.{0} Real Real.instPreorder
+                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                        (@Subtype.instMeasurableSpace.{0} Real
+                          (fun (x : Real) =>
+                            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                              (@Set.Ioi.{0} Real Real.instPreorder
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                              x)
+                          Real.measurableSpace))
+                      (@MeasureTheory.Measure.instFunLike.{0}
+                        (@Set.Elem.{0} Real
+                          (@Set.Ioi.{0} Real Real.instPreorder
+                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                        (@Subtype.instMeasurableSpace.{0} Real
+                          (fun (x : Real) =>
+                            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                              (@Set.Ioi.{0} Real Real.instPreorder
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                              x)
+                          Real.measurableSpace))
+                      Lemmarc.D001.V34B.SupportedRules._proof_1
+                      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}
+                        (@Set.Elem.{0} Real
+                          (@Set.Ioi.{0} Real Real.instPreorder
+                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                        (@Subtype.instMeasurableSpace.{0} Real
+                          (fun (x : Real) =>
+                            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                              (@Set.Ioi.{0} Real Real.instPreorder
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                              x)
+                          Real.measurableSpace)
+                        (K k))))
+              K)
+            (@Subtype.val.{1} Real
+              (fun (x : Real) =>
+                @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                  (@Set.Ioo.{0} Real Real.instPreorder
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                  x)
+              p)
+            q a b)
+      V)
+    (@Eq.{1} ENNReal
+      (@iSup.{0, 1} ENNReal
+        (@Set.Elem.{0} Real
+          (@Set.Ioo.{0} Real Real.instPreorder
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        (@ConditionallyCompletePartialOrderSup.toSupSet.{0} ENNReal
+          (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} ENNReal
+            (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+              (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+                (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                  (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                    ENNReal.instCompleteLinearOrder))))))
+        fun
+          (p :
+            @Set.Elem.{0} Real
+              (@Set.Ioo.{0} Real Real.instPreorder
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) =>
+        Lemmarc.D001.V34B.countRuleRisk j
+          (@Lemmarc.D001.V34B.clippedRule j q
+            (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) hq hqr
+            (@Real.rpow_pos_of_pos m hm q)
+            (@zero_lt_one.{0} Real Real.instZero Real.instOne Real.partialOrder Real.instZeroLEOneClass
+              (@NeZero.charZero_one.{0} Real
+                (@AddGroupWithOne.toAddMonoidWithOne.{0} Real (@Ring.toAddGroupWithOne.{0} Real Real.instRing))
+                (@FloorSemiring.instCharZero.{0} Real (@Ring.toSemiring.{0} Real Real.instRing) Real.partialOrder
+                  (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing)))))
+          (@Subtype.val.{1} Real
+            (fun (x : Real) =>
+              @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                (@Set.Ioo.{0} Real Real.instPreorder
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                x)
+            p)
+          q a b)
+      V)
+@Lemmarc.D001.V34B.open_unit_minimax_of_mendo : ∀ {j : Nat} {q m a b : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hF :
+    @Eq.{1} Real
+      (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (ProbabilityTheory.cdf
+          (ProbabilityTheory.gammaMeasure
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Nat.cast.{0} Real Real.instNatCast j)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              q)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        m)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) a
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)))
+  (hM : Lemmarc.D001.V34B.MendoLimsupLower j q a b),
+  have V : ENNReal :=
+    ENNReal.ofReal
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) a
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+          (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (ProbabilityTheory.cdf
+              (ProbabilityTheory.gammaMeasure
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@Nat.cast.{0} Real Real.instNatCast j)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+            m)));
+  @Exists.{1} Real fun (h : Real) =>
+    @Exists.{0}
+      (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) h)
+      fun
+        (hh :
+          @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) h) =>
+      And (@LT.lt.{0} Real Real.instLT h (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (And
+          (@Eq.{1} ENNReal
+            (@iInf.{0, 1} ENNReal
+              (Lemmarc.D001.V34B.SupportedRules
+                (@Set.Ioo.{0} Real Real.instPreorder
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+              (@ConditionallyCompletePartialOrderInf.toInfSet.{0} ENNReal
+                (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf.{0} ENNReal
+                  (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+                    (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+                      (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                        (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                          ENNReal.instCompleteLinearOrder))))))
+              fun
+                (K :
+                  Lemmarc.D001.V34B.SupportedRules
+                    (@Set.Ioo.{0} Real Real.instPreorder
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) =>
+              @iSup.{0, 1} ENNReal
+                (@Set.Elem.{0} Real
+                  (@Set.Ioo.{0} Real Real.instPreorder
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+                (@ConditionallyCompletePartialOrderSup.toSupSet.{0} ENNReal
+                  (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} ENNReal
+                    (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+                      (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+                        (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                          (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                            ENNReal.instCompleteLinearOrder))))))
+                fun
+                  (p :
+                    @Set.Elem.{0} Real
+                      (@Set.Ioo.{0} Real Real.instPreorder
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) =>
+                Lemmarc.D001.V34B.countRuleRisk j
+                  (@Subtype.val.{1} Lemmarc.D001.V34B.PositiveCountRule
+                    (fun (K : Lemmarc.D001.V34B.PositiveCountRule) =>
+                      ∀ (k : Nat),
+                        @Filter.Eventually.{0}
+                          (@Set.Elem.{0} Real
+                            (@Set.Ioi.{0} Real Real.instPreorder
+                              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                          (fun
+                              (z :
+                                @Set.Elem.{0} Real
+                                  (@Set.Ioi.{0} Real Real.instPreorder
+                                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))) =>
+                            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                              (@Set.Ioo.{0} Real Real.instPreorder
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                              (@Subtype.val.{1} Real
+                                (fun (x : Real) =>
+                                  @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                                    (@Set.Ioi.{0} Real Real.instPreorder
+                                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                                    x)
+                                z))
+                          (@MeasureTheory.ae.{0, 0}
+                            (@Set.Elem.{0} Real
+                              (@Set.Ioi.{0} Real Real.instPreorder
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                            (@MeasureTheory.Measure.{0}
+                              (@Set.Elem.{0} Real
+                                (@Set.Ioi.{0} Real Real.instPreorder
+                                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                              (@Subtype.instMeasurableSpace.{0} Real
+                                (fun (x : Real) =>
+                                  @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                                    (@Set.Ioi.{0} Real Real.instPreorder
+                                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                                    x)
+                                Real.measurableSpace))
+                            (@MeasureTheory.Measure.instFunLike.{0}
+                              (@Set.Elem.{0} Real
+                                (@Set.Ioi.{0} Real Real.instPreorder
+                                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                              (@Subtype.instMeasurableSpace.{0} Real
+                                (fun (x : Real) =>
+                                  @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                                    (@Set.Ioi.{0} Real Real.instPreorder
+                                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                                    x)
+                                Real.measurableSpace))
+                            Lemmarc.D001.V34B.SupportedRules._proof_1
+                            (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}
+                              (@Set.Elem.{0} Real
+                                (@Set.Ioi.{0} Real Real.instPreorder
+                                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                              (@Subtype.instMeasurableSpace.{0} Real
+                                (fun (x : Real) =>
+                                  @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                                    (@Set.Ioi.{0} Real Real.instPreorder
+                                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                                    x)
+                                Real.measurableSpace)
+                              (K k))))
+                    K)
+                  (@Subtype.val.{1} Real
+                    (fun (x : Real) =>
+                      @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                        (@Set.Ioo.{0} Real Real.instPreorder
+                          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                        x)
+                    p)
+                  q a b)
+            V)
+          (@Eq.{1} ENNReal
+            (@iSup.{0, 1} ENNReal
+              (@Set.Elem.{0} Real
+                (@Set.Ioo.{0} Real Real.instPreorder
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+              (@ConditionallyCompletePartialOrderSup.toSupSet.{0} ENNReal
+                (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} ENNReal
+                  (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+                    (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+                      (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                        (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                          ENNReal.instCompleteLinearOrder))))))
+              fun
+                (p :
+                  @Set.Elem.{0} Real
+                    (@Set.Ioo.{0} Real Real.instPreorder
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) =>
+              Lemmarc.D001.V34B.countRuleRisk j
+                (@Lemmarc.D001.V34B.clippedRule j q
+                  (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q) h hq hqr
+                  (@Real.rpow_pos_of_pos m hm q) hh)
+                (@Subtype.val.{1} Real
+                  (fun (x : Real) =>
+                    @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                      (@Set.Ioo.{0} Real Real.instPreorder
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                      x)
+                  p)
+                q a b)
+            V))
+@Lemmarc.D001.V34B.asymmAbsLoss_midpoint : ∀ {a b : Real}
+  (ha : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (u v : Real),
+  @LE.le.{0} Real Real.instLE
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@OfNat.ofNat.{0} Real (nat_lit 2)
+        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+          (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+            (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))
+      (Lemmarc.D001.asymmAbsLoss a b
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) u v)
+          (@OfNat.ofNat.{0} Real (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+              (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))))
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (Lemmarc.D001.asymmAbsLoss a b u)
+      (Lemmarc.D001.asymmAbsLoss a b v))
+Lemmarc.D001.V34B.midpointRule_risk_le : ∀ (j : Nat)
+  (A :
+    Nat →
+      @Set.Elem.{0} Real
+        (@Set.Ioi.{0} Real Real.instPreorder
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+  (K : Lemmarc.D001.V34B.NonnegativeCountRule) (p q : Real) {a b : Real}
+  (ha : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b),
+  @LE.le.{0} ENNReal ENNReal.instLE
+    (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+      (@instHMul.{0} ENNReal
+        (@Distrib.toMul.{0} ENNReal
+          (@instDistribOfSemiring.{0} ENNReal (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+          (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+            (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))
+      (Lemmarc.D001.V34B.countRuleRisk j (Lemmarc.D001.V34B.midpointRule A K) p q a b))
+    (@HAdd.hAdd.{0, 0, 0} ENNReal ENNReal ENNReal (@instHAdd.{0} ENNReal ENNReal.instAdd)
+      (Lemmarc.D001.V34B.nonnegativeRuleRisk j K p q a b)
+      (Lemmarc.D001.V34B.countRuleRisk j (Lemmarc.D001.V34B.referenceRule A) p q a b))
+@Lemmarc.D001.V34B.nonnegative_lower_of_mendo : ∀ {j : Nat} {q a b m : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hF :
+    @Eq.{1} Real
+      (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (ProbabilityTheory.cdf
+          (ProbabilityTheory.gammaMeasure
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Nat.cast.{0} Real Real.instNatCast j)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              q)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        m)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) a
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)))
+  (hM : Lemmarc.D001.V34B.MendoLimsupLower j q a b) (K : Lemmarc.D001.V34B.NonnegativeCountRule),
+  @LE.le.{0} ENNReal ENNReal.instLE
+    (ENNReal.ofReal
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) a
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+          (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (ProbabilityTheory.cdf
+              (ProbabilityTheory.gammaMeasure
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@Nat.cast.{0} Real Real.instNatCast j)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+            m))))
+    (@iSup.{0, 1} ENNReal
+      (@Set.Elem.{0} Real
+        (@Set.Ioo.{0} Real Real.instPreorder (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+      (@ConditionallyCompletePartialOrderSup.toSupSet.{0} ENNReal
+        (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} ENNReal
+          (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+            (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+              (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                  ENNReal.instCompleteLinearOrder))))))
+      fun
+        (p :
+          @Set.Elem.{0} Real
+            (@Set.Ioo.{0} Real Real.instPreorder
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) =>
+      Lemmarc.D001.V34B.nonnegativeRuleRisk j K
+        (@Subtype.val.{1} Real
+          (fun (x : Real) =>
+            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+              (@Set.Ioo.{0} Real Real.instPreorder
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              x)
+          p)
+        q a b)
+Lemmarc.D001.V34B.includePositiveRule_risk : ∀ (j : Nat) (K : Lemmarc.D001.V34B.PositiveCountRule) (p q a b : Real),
+  @Eq.{1} ENNReal (Lemmarc.D001.V34B.nonnegativeRuleRisk j (Lemmarc.D001.V34B.includePositiveRule K) p q a b)
+    (Lemmarc.D001.V34B.countRuleRisk j K p q a b)
+@Lemmarc.D001.V34B.nonnegative_minimax_of_mendo : ∀ {j : Nat} {q a b m : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hF :
+    @Eq.{1} Real
+      (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (ProbabilityTheory.cdf
+          (ProbabilityTheory.gammaMeasure
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Nat.cast.{0} Real Real.instNatCast j)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              q)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        m)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) a
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)))
+  (hM : Lemmarc.D001.V34B.MendoLimsupLower j q a b),
+  have V : ENNReal :=
+    ENNReal.ofReal
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) a
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+          (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (ProbabilityTheory.cdf
+              (ProbabilityTheory.gammaMeasure
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@Nat.cast.{0} Real Real.instNatCast j)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+            m)));
+  have Kstar : Lemmarc.D001.V34B.NonnegativeCountRule :=
+    Lemmarc.D001.V34B.includePositiveRule
+      (@Lemmarc.D001.V34B.gammaRatioRule j q
+        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q) hq hqr
+        (@Real.rpow_pos_of_pos m hm q));
+  And
+    (@Eq.{1} ENNReal
+      (@iInf.{0, 1} ENNReal Lemmarc.D001.V34B.NonnegativeCountRule
+        (@ConditionallyCompletePartialOrderInf.toInfSet.{0} ENNReal
+          (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf.{0} ENNReal
+            (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+              (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+                (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                  (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                    ENNReal.instCompleteLinearOrder))))))
+        fun (K : Lemmarc.D001.V34B.NonnegativeCountRule) =>
+        @iSup.{0, 1} ENNReal
+          (@Set.Elem.{0} Real
+            (@Set.Ioo.{0} Real Real.instPreorder
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+          (@ConditionallyCompletePartialOrderSup.toSupSet.{0} ENNReal
+            (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} ENNReal
+              (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+                (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+                  (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                    (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                      ENNReal.instCompleteLinearOrder))))))
+          fun
+            (p :
+              @Set.Elem.{0} Real
+                (@Set.Ioo.{0} Real Real.instPreorder
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) =>
+          Lemmarc.D001.V34B.nonnegativeRuleRisk j K
+            (@Subtype.val.{1} Real
+              (fun (x : Real) =>
+                @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                  (@Set.Ioo.{0} Real Real.instPreorder
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                  x)
+              p)
+            q a b)
+      V)
+    (@Eq.{1} ENNReal
+      (@iSup.{0, 1} ENNReal
+        (@Set.Elem.{0} Real
+          (@Set.Ioo.{0} Real Real.instPreorder
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        (@ConditionallyCompletePartialOrderSup.toSupSet.{0} ENNReal
+          (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} ENNReal
+            (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+              (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+                (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                  (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                    ENNReal.instCompleteLinearOrder))))))
+        fun
+          (p :
+            @Set.Elem.{0} Real
+              (@Set.Ioo.{0} Real Real.instPreorder
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) =>
+        Lemmarc.D001.V34B.nonnegativeRuleRisk j Kstar
+          (@Subtype.val.{1} Real
+            (fun (x : Real) =>
+              @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                (@Set.Ioo.{0} Real Real.instPreorder
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                x)
+            p)
+          q a b)
+      V)
+@Lemmarc.D001.V34B.closed_unit_minimax_of_mendo : ∀ {j : Nat} {q m a b : Real}
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hqr :
+    @LT.lt.{0} Real Real.instLT q
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Nat.cast.{0} Real Real.instNatCast j)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+  (hm : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) m)
+  (ha : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hF :
+    @Eq.{1} Real
+      (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (ProbabilityTheory.cdf
+          (ProbabilityTheory.gammaMeasure
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                (@Nat.cast.{0} Real Real.instNatCast j)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              q)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        m)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) a
+        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)))
+  (hM : Lemmarc.D001.V34B.MendoLimsupLower j q a b),
+  have V : ENNReal :=
+    ENNReal.ofReal
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) a
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b)
+          (@StieltjesFunction.toFun.{0} Real Real.linearOrder
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (ProbabilityTheory.cdf
+              (ProbabilityTheory.gammaMeasure
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@Nat.cast.{0} Real Real.instNatCast j)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+            m)));
+  have Kstar : Lemmarc.D001.V34B.NonnegativeCountRule :=
+    Lemmarc.D001.V34B.includePositiveRule
+      (@Lemmarc.D001.V34B.clippedRule j q
+        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow) m q)
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) hq hqr (@Real.rpow_pos_of_pos m hm q)
+        (@zero_lt_one.{0} Real Real.instZero Real.instOne Real.partialOrder Real.instZeroLEOneClass
+          (@NeZero.charZero_one.{0} Real
+            (@AddGroupWithOne.toAddMonoidWithOne.{0} Real (@Ring.toAddGroupWithOne.{0} Real Real.instRing))
+            (@FloorSemiring.instCharZero.{0} Real (@Ring.toSemiring.{0} Real Real.instRing) Real.partialOrder
+              (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder Real.instFloorRing)))));
+  And
+    (@Eq.{1} ENNReal
+      (@iInf.{0, 1} ENNReal Lemmarc.D001.V34B.ClosedUnitCountRule
+        (@ConditionallyCompletePartialOrderInf.toInfSet.{0} ENNReal
+          (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf.{0} ENNReal
+            (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+              (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+                (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                  (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                    ENNReal.instCompleteLinearOrder))))))
+        fun (K : Lemmarc.D001.V34B.ClosedUnitCountRule) =>
+        @iSup.{0, 1} ENNReal
+          (@Set.Elem.{0} Real
+            (@Set.Ioo.{0} Real Real.instPreorder
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+          (@ConditionallyCompletePartialOrderSup.toSupSet.{0} ENNReal
+            (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} ENNReal
+              (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+                (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+                  (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                    (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                      ENNReal.instCompleteLinearOrder))))))
+          fun
+            (p :
+              @Set.Elem.{0} Real
+                (@Set.Ioo.{0} Real Real.instPreorder
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) =>
+          Lemmarc.D001.V34B.nonnegativeRuleRisk j
+            (@Subtype.val.{1} Lemmarc.D001.V34B.NonnegativeCountRule
+              (fun (K : Lemmarc.D001.V34B.NonnegativeCountRule) =>
+                ∀ (k : Nat),
+                  @Filter.Eventually.{0}
+                    (@Set.Elem.{0} Real
+                      (@Set.Ici.{0} Real Real.instPreorder
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                    (fun
+                        (z :
+                          @Set.Elem.{0} Real
+                            (@Set.Ici.{0} Real Real.instPreorder
+                              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))) =>
+                      @LE.le.{0} Real Real.instLE
+                        (@Subtype.val.{1} Real
+                          (fun (x : Real) =>
+                            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                              (@Set.Ici.{0} Real Real.instPreorder
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                              x)
+                          z)
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                    (@MeasureTheory.ae.{0, 0}
+                      (@Set.Elem.{0} Real
+                        (@Set.Ici.{0} Real Real.instPreorder
+                          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                      (@MeasureTheory.Measure.{0}
+                        (@Set.Elem.{0} Real
+                          (@Set.Ici.{0} Real Real.instPreorder
+                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                        (@Subtype.instMeasurableSpace.{0} Real
+                          (fun (x : Real) =>
+                            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                              (@Set.Ici.{0} Real Real.instPreorder
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                              x)
+                          Real.measurableSpace))
+                      (@MeasureTheory.Measure.instFunLike.{0}
+                        (@Set.Elem.{0} Real
+                          (@Set.Ici.{0} Real Real.instPreorder
+                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                        (@Subtype.instMeasurableSpace.{0} Real
+                          (fun (x : Real) =>
+                            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                              (@Set.Ici.{0} Real Real.instPreorder
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                              x)
+                          Real.measurableSpace))
+                      Lemmarc.D001.V34B.ClosedUnitCountRule._proof_1
+                      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}
+                        (@Set.Elem.{0} Real
+                          (@Set.Ici.{0} Real Real.instPreorder
+                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                        (@Subtype.instMeasurableSpace.{0} Real
+                          (fun (x : Real) =>
+                            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                              (@Set.Ici.{0} Real Real.instPreorder
+                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                              x)
+                          Real.measurableSpace)
+                        (K k))))
+              K)
+            (@Subtype.val.{1} Real
+              (fun (x : Real) =>
+                @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                  (@Set.Ioo.{0} Real Real.instPreorder
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                  x)
+              p)
+            q a b)
+      V)
+    (@Eq.{1} ENNReal
+      (@iSup.{0, 1} ENNReal
+        (@Set.Elem.{0} Real
+          (@Set.Ioo.{0} Real Real.instPreorder
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+        (@ConditionallyCompletePartialOrderSup.toSupSet.{0} ENNReal
+          (@ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup.{0} ENNReal
+            (@ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.{0} ENNReal
+              (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice.{0} ENNReal
+                (@ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder.{0} ENNReal
+                  (@CompleteLinearOrder.toConditionallyCompleteLinearOrderBot.{0} ENNReal
+                    ENNReal.instCompleteLinearOrder))))))
+        fun
+          (p :
+            @Set.Elem.{0} Real
+              (@Set.Ioo.{0} Real Real.instPreorder
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) =>
+        Lemmarc.D001.V34B.nonnegativeRuleRisk j Kstar
+          (@Subtype.val.{1} Real
+            (fun (x : Real) =>
+              @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                (@Set.Ioo.{0} Real Real.instPreorder
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                x)
+            p)
+          q a b)
+      V)

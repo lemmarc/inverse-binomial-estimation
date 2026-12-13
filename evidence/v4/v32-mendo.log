@@ -1,0 +1,19 @@
+@Lemmarc.D001.gammaCDF_continuous : ∀ {a : ℝ},
+  0 < a → Continuous ↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure a 1))
+'Lemmarc.D001.gammaCDF_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lemmarc.D001.gammaCDF_strictMonoOn : ∀ {a : ℝ},
+  0 < a → StrictMonoOn (↑(ProbabilityTheory.cdf (ProbabilityTheory.gammaMeasure a 1))) (Set.Ioi 0)
+'Lemmarc.D001.gammaCDF_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.mendo_conjecture_section42 : ∀ (j : ℕ) (hj : 1 ≤ j) (p : ℝ),
+  0 < p →
+    p < 1 →
+      have m := Lemmarc.D001.mendoMedian j hj;
+      have μ := Lemmarc.D001.bernoulliPathMeasure p;
+      have X := fun ω => m / (p * (↑(Lemmarc.D001.stoppedTrials j ω) - 1));
+      MeasureTheory.Integrable (fun ω => |X ω - 1|) μ ∧
+        ∫ (ω : ℕ → Bool), |X ω - 1| ∂μ ≤ 2 * m ^ j * Real.exp (-m) / Real.Gamma (↑j + 1)
+'Lemmarc.D001.mendo_conjecture_section42' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lemmarc.D001.gamma_absoluteRisk_mendoMedian : ∀ (j : ℕ) (hj : 1 ≤ j),
+  have m := Lemmarc.D001.mendoMedian j hj;
+  ∫ (g : ℝ), |m / g - 1| ∂ProbabilityTheory.gammaMeasure (↑j + 1) 1 = 2 * m ^ j * Real.exp (-m) / Real.Gamma (↑j + 1)
+'Lemmarc.D001.gamma_absoluteRisk_mendoMedian' depends on axioms: [propext, Classical.choice, Quot.sound]

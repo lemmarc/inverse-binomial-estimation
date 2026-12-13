@@ -1,0 +1,28 @@
++ lean --version
+exit 0 (discoveries/MATH-001/v33bc/logs/C/toolchain.log)
++ git -C .lake/packages/mathlib rev-parse HEAD
+exit 0 (discoveries/MATH-001/v33bc/logs/C/mathlib.log)
++ lake build +Lemmarc.D001.V33C.MendoPlateau
+exit 0 (build/lemmarc-math001/v33bc/C/lake-build.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V33C/Contact.lean
+exit 0 (build/lemmarc-math001/v33bc/C/Contact.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V33C/Equality.lean
+exit 0 (build/lemmarc-math001/v33bc/C/Equality.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V33C/Losses.lean
+exit 0 (build/lemmarc-math001/v33bc/C/Losses.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V33C/MendoPlateau.lean
+exit 0 (build/lemmarc-math001/v33bc/C/MendoPlateau.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V33C/Plateau.lean
+exit 0 (build/lemmarc-math001/v33bc/C/Plateau.log)
++ lake env lean -DwarningAsError=true Lemmarc/D001/V33C/Support.lean
+exit 0 (build/lemmarc-math001/v33bc/C/Support.log)
++ lake env lean -DwarningAsError=true build/lemmarc-math001/v33bc/C/Inspect.lean
+exit 0 (discoveries/MATH-001/v33bc/logs/C/Inspect.log)
+Audited 29 elaborated theorem types and axiom reports.
++ lake env leanexport Lemmarc.D001.V33C.MendoPlateau -- Lemmarc.D001.countParameter_contact_of_eq Lemmarc.D001.stoppedPayoff_mem_Ioc Lemmarc.D001.inverseBinomial_parameter_eq_iff_affine Lemmarc.D001.inverseBinomial_parameter_lt_iff_not_affine Lemmarc.D001.stopLoss_convexOn Lemmarc.D001.stopLoss_eq_zero_of_le Lemmarc.D001.stopLoss_integrable Lemmarc.D001.stopLoss_affine_Ioc_iff Lemmarc.D001.asymmAbsLoss_eq_affine_add_stopLoss Lemmarc.D001.asymmAbsLoss_convexOn Lemmarc.D001.asymmAbsLoss_integrable Lemmarc.D001.asymmAbsLoss_integral Lemmarc.D001.asymmAbsLoss_affine_Ioc_iff Lemmarc.D001.mendo_absoluteRisk_comparison Lemmarc.D001.mendo_absoluteRisk_plateau_value Lemmarc.D001.mendoMedian_one_eq_log_two Lemmarc.D001.mendo_absoluteRisk_two_successes Lemmarc.D001.stoppedStopLoss_eq_zero Lemmarc.D001.inverseBinomial_stopLoss Lemmarc.D001.asymmetricRisk_eq_stopLoss Lemmarc.D001.inverseBinomial_asymmetric_comparison Lemmarc.D001.inverseBinomial_asymmetric_plateau_value Lemmarc.D001.inverseBinomial_asymmetric_plateau Lemmarc.D001.inverseCountPayoff_zero Lemmarc.D001.inverseCountPayoff_strictAnti Lemmarc.D001.inverseCountPayoff_mem_Ioc Lemmarc.D001.inverseCountPayoff_tendsto_zero Lemmarc.D001.inverseCountPayoff_interval_cover Lemmarc.D001.affine_on_Ioc_of_inverseCountPayoff_contact
+exit 0 (build/lemmarc-math001/v33bc/C/V33C.ndjson)
++ lake env leanchecker --from-export build/lemmarc-math001/v33bc/C/V33C.ndjson
+exit 0 (discoveries/MATH-001/v33bc/logs/C/leanchecker.log)
++ lake env lean4lean --import build/lemmarc-math001/v33bc/C/V33C.ndjson
+exit 0 (discoveries/MATH-001/v33bc/logs/C/lean4lean.log)
+Export bytes: 312919682
