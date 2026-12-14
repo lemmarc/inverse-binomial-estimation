@@ -13,7 +13,7 @@ The V3.4A audits cover 72 distinct public theorem declarations. The V3.4B action
 
 ## Version 1.0.0 candidate
 
-The 61 formal source and pin entries, all eleven ordered target lists, verification drivers, [theorem map](THEOREMS.md) and retained evidence are byte-identical to V5C. The historical replay results apply to those unchanged inputs. No new kernel exports were run for the attribution revision. The paper now explains the [Denuit–Robert comparison](PRIOR-ART.md#probabilistic-mechanism) and credits the project. The [rebuild](REPRODUCE.md#figure-and-manuscript) used cached inputs, separate from the fresh dependency acquisition for V4.
+The 61 formal source and pin entries, all eleven ordered target lists, verification drivers and retained evidence are byte-identical to V5C. The [theorem map](THEOREMS.md) preserves the mathematical statements under updated headings and formatting. The historical replay results apply to those unchanged inputs. No new kernel exports were run for the attribution revision. The paper now explains the [Denuit–Robert comparison](PRIOR-ART.md#probabilistic-mechanism) and credits the project. The [rebuild](REPRODUCE.md#figure-and-manuscript) used cached inputs, separate from the fresh dependency acquisition for V4.
 
 ## Independent V5 audits and the V5C candidate
 

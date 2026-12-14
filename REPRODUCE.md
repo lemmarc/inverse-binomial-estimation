@@ -1,4 +1,4 @@
-# Reproduce MATH-001
+# Reproduce the Lean proofs, manuscript and figure
 
 Run the commands from the release root. Keep generated files in a disposable working copy because the verification and typesetting commands write build outputs and the initial setup can download several gigabytes.
 

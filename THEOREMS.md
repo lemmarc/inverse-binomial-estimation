@@ -1,4 +1,4 @@
-# MATH-001 theorem inventory and Lean correspondence
+# Theorem inventory and Lean correspondence
 
 The principal theorem numbers and named results refer to *Convex Ordering, Exact Risk Equality, and Minimax Estimation under Inverse-Binomial Sampling*. Source links identify the declaration in the named Lean module. Evidence links identify the elaborated type, the axiom report, or the replay bundle. [Manuscript](manuscript/paper.tex) · [Verification records](VERIFICATION.md) · [Prior art](PRIOR-ART.md)
 

@@ -1,6 +1,7 @@
 # Convex Ordering, Exact Risk Equality, and Minimax Estimation under Inverse-Binomial Sampling
 
-**Lemmarc · MATH-001 · v1.0.0**  
+**Lemmarc · Version 1.0.0**
+
 [Read the paper](manuscript/paper.pdf) · [LaTeX](manuscript/paper.tex) · [Theorem-to-Lean map](THEOREMS.md) · [Lean architecture](README.md#lean-architecture) · [Reproduction guide](REPRODUCE.md)
 
 How accurately can we estimate $`p^q`$ if we stop a sequence of independent Bernoulli trials as soon as we have observed $`r`$ successes? Let $`N_p`$ be the total number of trials, with integer $`r\ge 2`$, $`0<p<1`$ and real $`0<q<r`$. For $`c>0`$ we study the estimator and its ratio to the target
@@ -77,7 +78,7 @@ Follow the [Lean setup](REPRODUCE.md#lean-and-dependencies) for the pinned depen
 
 ## Citation and correspondence
 
-Lemmarc. *Convex Ordering, Exact Risk Equality, and Minimax Estimation under Inverse-Binomial Sampling*. MATH-001, version 1.0.0. [Citation metadata](CITATION.cff)
+Lemmarc. *Convex Ordering, Exact Risk Equality, and Minimax Estimation under Inverse-Binomial Sampling*. Research manuscript, version 1.0.0. [Citation metadata](CITATION.cff)
 
 | Purpose | Address |
 | --- | --- |

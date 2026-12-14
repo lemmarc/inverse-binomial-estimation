@@ -1,6 +1,6 @@
 # Licensing and attribution
 
-Lemmarc · MATH-001 · Version 1.0.0
+Lemmarc · Version 1.0.0
 
 The following grants apply to the original material identified below, to the extent the licensors hold rights they can grant. Each license applies to its own scope.
 
@@ -18,7 +18,11 @@ Original research content is licensed under [Creative Commons Attribution 4.0 In
 
 This covers the original manuscript in PDF and LaTeX, original bibliography annotations, original figure artwork in the paper and standalone PDF, and original research documentation in Markdown, including the written audit summaries.
 
-For attribution, credit **Lemmarc**, *Convex Ordering, Exact Risk Equality, and Minimax Estimation under Inverse-Binomial Sampling*, MATH-001, version 1.0.0. Include the [source](https://github.com/lemmarc/inverse-binomial-estimation), the [license link](https://creativecommons.org/licenses/by/4.0/), applicable notices and an indication of changes. See [citation metadata](CITATION.cff).
+For attribution, use the following citation.
+
+Lemmarc. *Convex Ordering, Exact Risk Equality, and Minimax Estimation under Inverse-Binomial Sampling*. Research manuscript, version 1.0.0.
+
+Include the [source](https://github.com/lemmarc/inverse-binomial-estimation), the [license link](https://creativecommons.org/licenses/by/4.0/), applicable notices and an indication of changes. See [citation metadata](CITATION.cff).
 
 ## Exclusions
 

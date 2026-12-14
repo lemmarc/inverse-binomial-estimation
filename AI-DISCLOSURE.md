@@ -1,6 +1,6 @@
 # Contributions and AI assistance
 
-**Lemmarc** is the project credit for **MATH-001**. The project maintainer selected the problem, supplied source material and prior AI-assisted derivations, directed the research, specified the scope and oversees release. The record does not establish personal derivation of the proofs by the maintainer.
+The manuscript and accompanying Lean development are credited to **Lemmarc**. The project maintainer selected the problem, supplied source material and prior AI-assisted derivations, directed the research, specified the scope and oversees release. The record does not establish personal derivation of the proofs by the maintainer.
 
 AI systems contributed mathematical arguments, counterexample searches, literature analysis, computation, Lean proofs, verification drivers, figures and writing. Codex agents developed the Gamma quantile and risk optimization proofs and the conditional minimax interface. Other agents examined the statements, applications and exports. Codex agents also prepared the manuscript, bibliography, correspondence with Lean and portable package.
 
