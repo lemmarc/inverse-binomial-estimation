@@ -31,4 +31,8 @@ The strict inequality resolves the conjecture in Mendo’s §4.2 using establish
 
 The review included selected full texts and partial records, citation screens in Scholar and zbMATH, and repository-level searches. It did not cover MathSciNet or authenticated GitHub code search. Full texts of [Baran and Magiera](https://doi.org/10.1007/s00362-008-0137-0) and the Hubert (1986) and Baran (2008) dissertations remained unavailable. Coverage of Jokiel-Rokita and Magiera (2007), Huber and Jones (2019), recent adjacent work, publisher editions, citations and unindexed code was incomplete. Search records and abstracts cannot exclude equivalent theorems.
 
-V5A checked the applicability of Mendo's Theorem 3 in arXiv v3. Its source note concerns two occurrences of “maximum” in the proof of Theorem 2 after (157)–(158), where the argument requires “minimum.” Theorem 3 states the minimum explicitly. V5A did not establish equivalence to the publisher's typeset edition or undertake a fresh related-work search. Alm's theorem was checked in parsed text and DeGroot's proof through a scan of the original. [Mendo's arXiv v3, p. 26](https://arxiv.org/pdf/1001.3084v3#page=26) · [Audit scope](evidence/v5/README.md)
+The independent review checked the applicability of Mendo's Theorem 3 in arXiv v3. Its source note concerns two occurrences of “maximum” in the proof of Theorem 2 after (157)–(158), where the argument requires “minimum.” Theorem 3 states the minimum explicitly. The independent review did not establish equivalence to the publisher's typeset edition or undertake a fresh related-work search. Alm's theorem was checked in parsed text and DeGroot's proof through a scan of the original. [Mendo's arXiv v3, p. 26](https://arxiv.org/pdf/1001.3084v3#page=26) · [Audit scope](evidence/reproduction/README.md)
+
+## Scope of the comparison
+
+This account identifies related results and their bearing on the claims. It does not establish historical priority.

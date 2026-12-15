@@ -44,7 +44,7 @@ def main():
         metadata={
             "Title": "Risk and plateau for the symmetric r=2 rule",
             "Author": None,
-            "Creator": "MATH-001 figure script",
+            "Creator": "Lemmarc figure program",
             "CreationDate": None,
             "ModDate": None,
         },

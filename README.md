@@ -1,8 +1,14 @@
 # Convex Ordering, Exact Risk Equality, and Minimax Estimation under Inverse-Binomial Sampling
 
-**Lemmarc · Version 1.0.0**
+**Lemmarc · Repository version 1.0.1**
 
-[Read the paper](manuscript/paper.pdf) · [LaTeX](manuscript/paper.tex) · [Theorem-to-Lean map](THEOREMS.md) · [Lean architecture](README.md#lean-architecture) · [Reproduction guide](REPRODUCE.md)
+[Read the paper](manuscript/paper.pdf) · [LaTeX](manuscript/paper.tex) · [Theorem-to-Lean map](THEOREMS.md) · [Lean architecture](#lean-architecture)
+
+[Reproduction](REPRODUCE.md) · [Verification](VERIFICATION.md) · [Prior work](PRIOR-ART.md) · [Contributions](AI-DISCLOSURE.md) · [Citation](CITATION.cff) · [Licensing](LICENSING.md) · [Checksums](PUBLIC-MANIFEST.sha256)
+
+External human peer review has not yet occurred.
+
+## Research scope
 
 How accurately can we estimate $`p^q`$ if we stop a sequence of independent Bernoulli trials as soon as we have observed $`r`$ successes? Let $`N_p`$ be the total number of trials, with integer $`r\ge 2`$, $`0<p<1`$ and real $`0<q<r`$. For $`c>0`$ we study the estimator and its ratio to the target
 
@@ -11,7 +17,7 @@ How accurately can we estimate $`p^q`$ if we stop a sequence of independent Bern
 X_p=\frac{\delta_{q,c}(N_p)}{p^q}.
 ```
 
-## Three results
+### Three results
 
 **I. Convex order and sharpness.** Let $`G`$ have the unit-rate Gamma law of shape $`r`$. For $`0<p_1<p_2<1`$,
 
@@ -41,15 +47,15 @@ Theorem III gives deterministic attaining rules on $`(0,\infty)`$, $`[0,\infty)`
 
 For $`a=b=q=1`$, Corollary 2 resolves **Mendo’s uniform absolute-risk conjecture** strictly. With $`m`$ the Gamma median of shape $`r-1`$, the normalized absolute risk of $`m/(N_p-1)`$ is strictly below $`2m^{r-1}e^{-m}/\Gamma(r)`$ at every interior parameter and approaches it at zero.
 
-## Prior work and verification
+## Evidence and limitations
 
 Denuit and Robert’s [Proposition 2.1, p. 48](https://doi.org/10.1016/j.insmatheco.2022.11.003) gives the ordinary non-strict parameter order after Gamma–Poisson thinning throughout $`0<q<r`$. The conjecture proof uses established tools. The exact affinity interval, fractional-power minimax synthesis, sharp extended-risk theory and Lean development are the principal candidates for distinctive contributions. The [bounded literature review](PRIOR-ART.md) leaves mathematical and formalization priority open.
 
-A separate technical audit checked eleven fresh exports with both the standard kernel and Lean4Lean. The [audit summary](evidence/v5/README.md) records one raw digest discrepancy. Independent human peer review has not been obtained.
+A separate technical audit checked eleven fresh exports with both the standard kernel and Lean4Lean. The [audit summary](evidence/reproduction/README.md) records one raw digest discrepancy. Independent human peer review has not been obtained.
 
-[Verification boundary](VERIFICATION.md) · [Limitations](LIMITATIONS.md) · [AI contributions](AI-DISCLOSURE.md) · [Licensing and attribution](LICENSING.md)
+[Limitations](LIMITATIONS.md)
 
-## Lean architecture
+### Lean architecture
 
 Start with the [theorem inventory](THEOREMS.md) for hypotheses, source lines and checked types. For the full power range, go directly to **V34A** for Theorems I–II and **V34B** for Theorem III. To explore both in Lean, use `import Lemmarc.D001.V34B.Actions` after [building the proof modules](REPRODUCE.md#build-and-audit-the-frozen-proof-sources).
 
@@ -65,7 +71,7 @@ Start with the [theorem inventory](THEOREMS.md) for hypotheses, source lines and
 
 The estimator-specific proofs, including the family optimum, need no external lower bound. The five count-kernel implications take [`MendoLimsupLower`](Lemmarc/D001/V34B/External.lean#L53) as an explicit hypothesis. The paper applies Mendo’s Theorem 3 to discharge that hypothesis and proves the reduction from stopped histories by conventional arguments.
 
-## Reproduce the results
+### Reproduce the results
 
 In a disposable copy, verify the [manifest](PUBLIC-MANIFEST.sha256) and the frozen source hashes before building.
 
@@ -76,7 +82,7 @@ sh scripts/verify.sh sources
 
 Follow the [Lean setup](REPRODUCE.md#lean-and-dependencies) for the pinned dependencies, then run `sh scripts/verify.sh check`. The [replay loop](REPRODUCE.md#export-and-replay-the-proof-targets) exports the ordered declarations and runs both kernels. For the paper, follow the [figure and manuscript instructions](REPRODUCE.md#figure-and-manuscript) to regenerate the figure from the locked Python environment and compile with Tectonic. The plot illustrates an exact finite sum using floating-point evaluations.
 
-## Citation and correspondence
+## Citation and reuse
 
 Lemmarc. *Convex Ordering, Exact Risk Equality, and Minimax Estimation under Inverse-Binomial Sampling*. Research manuscript, version 1.0.0. [Citation metadata](CITATION.cff)
 
@@ -88,6 +94,6 @@ Lemmarc. *Convex Ordering, Exact Risk Equality, and Minimax Estimation under Inv
 
 For a correction, identify the theorem, parameter values and disputed step. For attribution, include a source and the relevant result or page. For reproduction issues, include the revision, platform, commands and a redacted error excerpt. Omit credentials and personal paths.
 
-## Reuse
+### Reuse
 
 Original software is licensed under [Apache-2.0](LICENSES/Apache-2.0.txt) and original research content under [CC BY 4.0](LICENSES/CC-BY-4.0.txt), within the [documented scope](LICENSING.md). Both grants exclude branding, [machine evidence and associated records](notices/MACHINE-EVIDENCE.md) and third-party material. Third-party terms and [notices](notices/README.md) remain in effect.

@@ -12,7 +12,7 @@ The Lake lock records Mathlib v4.36.0 at commit `fc4f59e577feb1a4956671bc04ac18a
 
 ### Set up a clean workspace
 
-With Elan, Git, a shell and Python already installed, use a disposable checkout or virtual machine for research code. Inspect the pinned dependency checkouts and Lake configurations before running their build or cache tools. Lake can materialize dependencies from the existing lock with `lake env true`. This setup requires network access. Existing pinned dependency directories and compiled caches can be reused to repeat the V4 local experiment.
+With Elan, Git, a shell and Python already installed, use a disposable checkout or virtual machine for research code. Inspect the pinned dependency checkouts and Lake configurations before running their build or cache tools. Lake can materialize dependencies from the existing lock with `lake env true`. This setup requires network access. Existing pinned dependency directories and compiled caches can be reused to repeat the standalone local experiment.
 
 ```sh
 elan toolchain install leanprover/lean4:v4.36.0
@@ -38,7 +38,7 @@ sh scripts/verify.sh check
 
 The first command verifies the frozen Lean source and Lake configuration digests. The second also checks the Lean version, the checker binaries, and the Git revisions and tracked-file status of all nine dependency checkouts. It builds the manuscript's Lean module roots and uses `#check` and `#print axioms` on each bundled target. It exits zero if the checks pass. Reports appear under `build/verification/`, including each bundle's generated `Inspect.lean` and the corresponding `Inspect.log`. Transitive proof axioms are restricted to `propext`, `Classical.choice` and `Quot.sound`. [Verification driver](scripts/verify.py) · [Proof-source digests](evidence/formal-sources.sha256)
 
-Lake prints module-system compatibility advisories for inherited non-module sources. The local inspections pass `-DwarningAsError=true` and the Lean library configuration passes the same flag to source compilation. V5B.1 obtained the nine pinned Lake checkouts and 3,257 official Mathlib cache archives independently and completed the build and inspection with the populated cache. V5C keeps the verified source, target lists and drivers byte-identical. [Verification results](VERIFICATION.md)
+Lake prints module-system compatibility advisories for inherited non-module sources. The local inspections pass `-DwarningAsError=true` and the Lean library configuration passes the same flag to source compilation. The technical reproduction obtained the nine pinned Lake checkouts and 3,257 official Mathlib cache archives independently and completed the build and inspection with the populated cache. The subsequent revision kept the verified source, target lists and drivers byte-identical at that time. [Verification results](VERIFICATION.md)
 
 ### Export and replay the proof targets
 
@@ -50,7 +50,7 @@ do
 done
 ```
 
-Each invocation builds and audits its named bundle, exports its ordered `targets.txt` declarations via `lake env leanexport`, and runs the standard Lean exported-kernel checker and independent Lean4Lean checker on the same generated `proof.ndjson`. The script requires a zero exit status and a positive acceptance report from each checker. It writes proof file size and declaration count to the transcript and creates the new `export.sha256`. The V5B.1 exports occupied 3,380,686,077 bytes in total, apart from the working toolchain, cache and build outputs. [Fresh comparison digests](evidence/v5/replay-digests.tsv)
+Each invocation builds and audits its named bundle, exports its ordered `targets.txt` declarations via `lake env leanexport`, and runs the standard Lean exported-kernel checker and independent Lean4Lean checker on the same generated `proof.ndjson`. The script requires a zero exit status and a positive acceptance report from each checker. It writes proof file size and declaration count to the transcript and creates the new `export.sha256`. The reproduced exports occupied 3,380,686,077 bytes in total, apart from the working toolchain, cache and build outputs. [Fresh comparison digests](evidence/reproduction/replay-digests.tsv)
 
 For independent targeted inspection of the bundle after `check`, use the generated audit fixture.
 
@@ -58,11 +58,11 @@ For independent targeted inspection of the bundle after `check`, use the generat
 lake env lean -DwarningAsError=true build/verification/v34b/actions/Inspect.lean
 ```
 
-The archived combined V3.4B export occupied 316,948,423 bytes. Allow space for regenerated exports and preserve each new digest with its toolchain, commands and checker logs. The historical hashes identify the originally checked exports. The retained reports use archive-relative paths. Regenerated outputs use `build/verification/`. Export byte identity across environments has not been established. Use the replay command to generate exports from the staged source and fetch dependency caches separately. [Archive scope and results](VERIFICATION.md#archived-replay-results)
+The archived combined V34B export occupied 316,948,423 bytes. Allow space for regenerated exports and preserve each new digest with its toolchain, commands and checker logs. The historical hashes identify the originally checked exports. The retained reports use archive-relative paths. Regenerated outputs use `build/verification/`. Export byte identity across environments has not been established. Use the replay command to generate exports from the staged source and fetch dependency caches separately. [Archive scope and results](VERIFICATION.md#archived-replay-results)
 
 ## Figure and manuscript
 
-Use uv `0.13.13` with managed CPython `3.14.10` and the locked wheels, including Matplotlib `3.11.2`. Use Tectonic `0.17.0` with the official v33 resource bundle. V5B.1 recorded bundle ID `6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c`. The first successful build with public access primes every resource actually used by the manuscript, including font resources. A synthetic warm-up alone can leave resources missing. V5B.1's initial restricted compile exited 1 for `lmroman12-italic`. The public build fetched eight remaining resources, and a subsequent cached rebuild succeeded. [Python version](.python-version) · [Python lock](uv.lock) · [Figure source](manuscript/figures/mendo_plateau.py)
+Use uv `0.13.13` with managed CPython `3.14.10` and the locked wheels, including Matplotlib `3.11.2`. Use Tectonic `0.17.0` with the official v33 resource bundle. The technical reproduction recorded bundle ID `6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c`. The first successful build with public access primes every resource actually used by the manuscript, including font resources. A synthetic warm-up alone can leave resources missing. The first restricted compilation in that reproduction exited 1 for `lmroman12-italic`. The public build fetched eight remaining resources, and a subsequent cached rebuild succeeded. [Python version](.python-version) · [Python lock](uv.lock) · [Figure source](manuscript/figures/mendo_plateau.py)
 
 ```sh
 export UV_CACHE_DIR="$PWD/.uv-cache"
@@ -79,12 +79,6 @@ sh scripts/build-paper.sh --bundle "$bundle" --only-cached --keep-intermediates
 cmp build/paper-first.pdf manuscript/paper.pdf
 ```
 
-The figure uses a finite excess-risk sum evaluated by floating-point arithmetic. Its parameters and numerical conventions appear in the script and manuscript. V5B.1 reproduced the frozen V4 figure and V4 manuscript byte-for-byte and measured zero differing pixels on all 11 pages at 105 dpi and on the figure at 150 dpi. V5C regenerated the unchanged figure and built the revised manuscript twice using a populated Tectonic cache. For this revision, two separate offline builds using the locked Python packages and copies of the populated v33 cache produced identical manuscript bytes and reproduced the original figure. Compare the two regenerated PDFs with the entries for this version using the command below. The fixed epoch controls PDF metadata and carries no publication date. The Python project version identifies the frozen build environment independently of the research release version. Bitwise portability to other platform and font configurations remains untested. [Typesetting driver](scripts/build-paper.sh) · [Independent reproduction summary](evidence/v5/README.md)
+The figure evaluates a finite excess-risk sum in floating-point arithmetic. The earlier technical reproduction matched its reference figure and eleven manuscript pages byte-for-byte. Those comparisons predate this repository correction. The current paper and figure PDFs have revised metadata. A fresh build may serialize objects differently. Check the distributed files against the public manifest before rebuilding. Compare rebuilt page content and metadata separately. The fixed epoch is a build input, not a publication date. The Python package version describes the build environment. [Typesetting driver](scripts/build-paper.sh) · [Reproduction summary](evidence/reproduction/README.md)
 
-The V5B.1 run used separate working directories for each lane and dedicated user, XDG, Python, Matplotlib and Tectonic state. Its uv sync added `--link-mode copy`. Its fontconfig file pointed at the managed environment's pinned Matplotlib `mpl-data/fonts/ttf` directory and a local fontconfig cache. The commands above give a standalone workflow. To match that audit configuration, use separate local state and set `FONTCONFIG_FILE` and `FONTCONFIG_PATH` to a configuration with those font and cache locations before running the figure and typesetting commands.
-
-Check both rebuilt files from the package root with the original manifest still in place.
-
-```sh
-grep -E '  manuscript/(paper|figures/mendo-plateau)\.pdf$' PUBLIC-MANIFEST.sha256 | shasum -a 256 -c -
-```
+The reproduction used separate working directories for each lane and dedicated user, XDG, Python, Matplotlib and Tectonic state. Its uv sync added `--link-mode copy`. Its fontconfig file pointed at the managed environment's pinned Matplotlib `mpl-data/fonts/ttf` directory and a local fontconfig cache. The commands above give a standalone workflow. To match that audit configuration, use separate local state and set `FONTCONFIG_FILE` and `FONTCONFIG_PATH` to a configuration with those font and cache locations before running the figure and typesetting commands.

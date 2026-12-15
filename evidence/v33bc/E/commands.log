@@ -1,22 +1,22 @@
 + lean --version
-exit 0 (discoveries/MATH-001/v33bc/logs/E/toolchain.log)
+exit 0 (records/v33bc/logs/E/toolchain.log)
 + git -C .lake/packages/mathlib rev-parse HEAD
-exit 0 (discoveries/MATH-001/v33bc/logs/E/mathlib.log)
+exit 0 (records/v33bc/logs/E/mathlib.log)
 + lake build +Lemmarc.D001.V33C.Equality
-exit 0 (build/lemmarc-math001/v33bc/E/lake-build.log)
+exit 0 (build/exports/v33bc/E/lake-build.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V33C/Contact.lean
-exit 0 (build/lemmarc-math001/v33bc/E/Contact.log)
+exit 0 (build/exports/v33bc/E/Contact.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V33C/Support.lean
-exit 0 (build/lemmarc-math001/v33bc/E/Support.log)
+exit 0 (build/exports/v33bc/E/Support.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V33C/Equality.lean
-exit 0 (build/lemmarc-math001/v33bc/E/Equality.log)
-+ lake env lean -DwarningAsError=true build/lemmarc-math001/v33bc/E/Inspect.lean
-exit 0 (discoveries/MATH-001/v33bc/logs/E/Inspect.log)
+exit 0 (build/exports/v33bc/E/Equality.log)
++ lake env lean -DwarningAsError=true build/exports/v33bc/E/Inspect.lean
+exit 0 (records/v33bc/logs/E/Inspect.log)
 Audited 10 elaborated theorem types and axiom reports.
 + lake env leanexport Lemmarc.D001.V33C.Equality -- Lemmarc.D001.countParameter_contact_of_eq Lemmarc.D001.inverseCountPayoff_zero Lemmarc.D001.inverseCountPayoff_strictAnti Lemmarc.D001.inverseCountPayoff_mem_Ioc Lemmarc.D001.inverseCountPayoff_tendsto_zero Lemmarc.D001.inverseCountPayoff_interval_cover Lemmarc.D001.affine_on_Ioc_of_inverseCountPayoff_contact Lemmarc.D001.stoppedPayoff_mem_Ioc Lemmarc.D001.inverseBinomial_parameter_eq_iff_affine Lemmarc.D001.inverseBinomial_parameter_lt_iff_not_affine
-exit 0 (build/lemmarc-math001/v33bc/E/V33E.ndjson)
-+ lake env leanchecker --from-export build/lemmarc-math001/v33bc/E/V33E.ndjson
-exit 0 (discoveries/MATH-001/v33bc/logs/E/leanchecker.log)
-+ lake env lean4lean --import build/lemmarc-math001/v33bc/E/V33E.ndjson
-exit 0 (discoveries/MATH-001/v33bc/logs/E/lean4lean.log)
+exit 0 (build/exports/v33bc/E/V33E.ndjson)
++ lake env leanchecker --from-export build/exports/v33bc/E/V33E.ndjson
+exit 0 (records/v33bc/logs/E/leanchecker.log)
++ lake env lean4lean --import build/exports/v33bc/E/V33E.ndjson
+exit 0 (records/v33bc/logs/E/lean4lean.log)
 Export bytes: 305780810

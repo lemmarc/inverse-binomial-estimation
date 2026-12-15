@@ -1,20 +1,20 @@
 + lean --version
-exit 0 (discoveries/MATH-001/v34a/logs/moments/toolchain.log)
+exit 0 (records/v34a/logs/moments/toolchain.log)
 + git -C .lake/packages/mathlib rev-parse HEAD
-exit 0 (discoveries/MATH-001/v34a/logs/moments/mathlib.log)
+exit 0 (records/v34a/logs/moments/mathlib.log)
 + lake build +Lemmarc.D001.V34A.Rows
-exit 0 (build/lemmarc-math001/v34a/moments/lake-build.log)
+exit 0 (build/exports/v34a/moments/lake-build.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Moments.lean
-exit 0 (build/lemmarc-math001/v34a/moments/Moments.log)
+exit 0 (build/exports/v34a/moments/Moments.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Rows.lean
-exit 0 (build/lemmarc-math001/v34a/moments/Rows.log)
-+ lake env lean -DwarningAsError=true build/lemmarc-math001/v34a/moments/Inspect.lean
-exit 0 (discoveries/MATH-001/v34a/logs/moments/Inspect.log)
+exit 0 (build/exports/v34a/moments/Rows.log)
++ lake env lean -DwarningAsError=true build/exports/v34a/moments/Inspect.lean
+exit 0 (records/v34a/logs/moments/Inspect.log)
 Audited 18 elaborated theorem types and axiom reports.
 + lake env leanexport Lemmarc.D001.V34A.Rows -- Lemmarc.D001.V34A.gammaRatio_pos Lemmarc.D001.V34A.countPayoff_pos Lemmarc.D001.V34A.mean_pos Lemmarc.D001.V34A.gammaPayoff_ae_pos Lemmarc.D001.V34A.measurable_gammaPayoff Lemmarc.D001.V34A.measurable_countPayoff Lemmarc.D001.V34A.gammaPayoff_moment Lemmarc.D001.V34A.gammaPayoff_mean Lemmarc.D001.V34A.gammaComponent_mean Lemmarc.D001.V34A.countPayoff_mean Lemmarc.D001.V34A.estimator_mean Lemmarc.D001.V34A.estimator_unbiased Lemmarc.D001.V34A.gammaRatio_one Lemmarc.D001.V34A.countPayoff_one Lemmarc.D001.V34A.gammaPayoff_one Lemmarc.D001.V34A.mean_one Lemmarc.D001.V34A.gammaRatio_nat Lemmarc.D001.V34A.countRow_projection
-exit 0 (build/lemmarc-math001/v34a/moments/V34A-moments.ndjson)
-+ lake env leanchecker --from-export build/lemmarc-math001/v34a/moments/V34A-moments.ndjson
-exit 0 (discoveries/MATH-001/v34a/logs/moments/leanchecker.log)
-+ lake env lean4lean --import build/lemmarc-math001/v34a/moments/V34A-moments.ndjson
-exit 0 (discoveries/MATH-001/v34a/logs/moments/lean4lean.log)
+exit 0 (build/exports/v34a/moments/V34A-moments.ndjson)
++ lake env leanchecker --from-export build/exports/v34a/moments/V34A-moments.ndjson
+exit 0 (records/v34a/logs/moments/leanchecker.log)
++ lake env lean4lean --import build/exports/v34a/moments/V34A-moments.ndjson
+exit 0 (records/v34a/logs/moments/lean4lean.log)
 Export bytes: 282392789

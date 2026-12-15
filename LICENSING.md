@@ -1,8 +1,8 @@
 # Licensing and attribution
 
-Lemmarc · Version 1.0.0
+**Lemmarc · Repository version 1.0.1**
 
-The following grants apply to the original material identified below, to the extent the licensors hold rights they can grant. Each license applies to its own scope.
+Each license applies only to the original material identified below, to the extent the licensors hold rights they can grant.
 
 ## Software
 

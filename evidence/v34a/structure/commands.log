@@ -1,38 +1,38 @@
 + lean --version
-exit 0 (discoveries/MATH-001/v34a/logs/structure/toolchain.log)
+exit 0 (records/v34a/logs/structure/toolchain.log)
 + git -C .lake/packages/mathlib rev-parse HEAD
-exit 0 (discoveries/MATH-001/v34a/logs/structure/mathlib.log)
+exit 0 (records/v34a/logs/structure/mathlib.log)
 + lake build +Lemmarc.D001.V34A.Plateau
-exit 0 (build/lemmarc-math001/v34a/structure/lake-build.log)
+exit 0 (build/exports/v34a/structure/lake-build.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Moments.lean
-exit 0 (build/lemmarc-math001/v34a/structure/Moments.log)
+exit 0 (build/exports/v34a/structure/Moments.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Stopped.lean
-exit 0 (build/lemmarc-math001/v34a/structure/Stopped.log)
+exit 0 (build/exports/v34a/structure/Stopped.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Rows.lean
-exit 0 (build/lemmarc-math001/v34a/structure/Rows.log)
+exit 0 (build/exports/v34a/structure/Rows.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Comparison.lean
-exit 0 (build/lemmarc-math001/v34a/structure/Comparison.log)
+exit 0 (build/exports/v34a/structure/Comparison.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Chain.lean
-exit 0 (build/lemmarc-math001/v34a/structure/Chain.log)
+exit 0 (build/exports/v34a/structure/Chain.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Contact.lean
-exit 0 (build/lemmarc-math001/v34a/structure/Contact.log)
+exit 0 (build/exports/v34a/structure/Contact.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Support.lean
-exit 0 (build/lemmarc-math001/v34a/structure/Support.log)
+exit 0 (build/exports/v34a/structure/Support.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Equality.lean
-exit 0 (build/lemmarc-math001/v34a/structure/Equality.log)
+exit 0 (build/exports/v34a/structure/Equality.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34A/GammaEquality.lean
-exit 0 (build/lemmarc-math001/v34a/structure/GammaEquality.log)
+exit 0 (build/exports/v34a/structure/GammaEquality.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34A/StoppedEquality.lean
-exit 0 (build/lemmarc-math001/v34a/structure/StoppedEquality.log)
+exit 0 (build/exports/v34a/structure/StoppedEquality.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34A/Plateau.lean
-exit 0 (build/lemmarc-math001/v34a/structure/Plateau.log)
-+ lake env lean -DwarningAsError=true build/lemmarc-math001/v34a/structure/Inspect.lean
-exit 0 (discoveries/MATH-001/v34a/logs/structure/Inspect.log)
+exit 0 (build/exports/v34a/structure/Plateau.log)
++ lake env lean -DwarningAsError=true build/exports/v34a/structure/Inspect.lean
+exit 0 (records/v34a/logs/structure/Inspect.log)
 Audited 62 elaborated theorem types and axiom reports.
 + lake env leanexport Lemmarc.D001.V34A.Plateau -- Lemmarc.D001.V34A.gammaRatio_pos Lemmarc.D001.V34A.countPayoff_pos Lemmarc.D001.V34A.mean_pos Lemmarc.D001.V34A.gammaPayoff_ae_pos Lemmarc.D001.V34A.measurable_gammaPayoff Lemmarc.D001.V34A.measurable_countPayoff Lemmarc.D001.V34A.gammaPayoff_moment Lemmarc.D001.V34A.gammaPayoff_mean Lemmarc.D001.V34A.gammaComponent_mean Lemmarc.D001.V34A.countPayoff_mean Lemmarc.D001.V34A.estimator_mean Lemmarc.D001.V34A.estimator_unbiased Lemmarc.D001.V34A.gammaRatio_one Lemmarc.D001.V34A.countPayoff_one Lemmarc.D001.V34A.gammaPayoff_one Lemmarc.D001.V34A.mean_one Lemmarc.D001.V34A.gammaRatio_nat Lemmarc.D001.V34A.stoppedPayoff_eq_count Lemmarc.D001.V34A.measurable_stoppedPayoff Lemmarc.D001.V34A.stoppedRisk_integrable_iff Lemmarc.D001.V34A.stoppedRisk_integral Lemmarc.D001.V34A.stoppedRisk_extended Lemmarc.D001.V34A.stoppedPayoff_moments Lemmarc.D001.V34A.estimator_expectation Lemmarc.D001.V34A.unbiased_estimator Lemmarc.D001.V34A.stoppedPayoff_one Lemmarc.D001.V34A.maximum_one Lemmarc.D001.V34A.countRow_projection Lemmarc.D001.V34A.countGamma_gap_le Lemmarc.D001.V34A.countGamma_comparison Lemmarc.D001.V34A.countRow_gap_le Lemmarc.D001.V34A.countParameter_comparison Lemmarc.D001.V34A.stoppedGamma_comparison Lemmarc.D001.V34A.stopped_parameter_chain Lemmarc.D001.V34A.countParameter_contact_of_eq Lemmarc.D001.V34A.tendsto_scaled_gammaRatio Lemmarc.D001.V34A.tendsto_scaled_estimatorRatio Lemmarc.D001.V34A.countPayoff_tendsto_zero Lemmarc.D001.V34A.countPayoff_zero Lemmarc.D001.V34A.countPayoff_succ Lemmarc.D001.V34A.countPayoff_strictAnti Lemmarc.D001.V34A.countPayoff_mem_Ioc Lemmarc.D001.V34A.countPayoff_interval_cover Lemmarc.D001.V34A.iUnion_countPayoff_intervals Lemmarc.D001.V34A.affine_on_Ioc_of_countPayoff_contact Lemmarc.D001.V34A.countParameter_eq_iff_affine Lemmarc.D001.V34A.countParameter_lt_iff_not_affine Lemmarc.D001.V34A.gammaComponent_open_pos Lemmarc.D001.V34A.countGamma_strict Lemmarc.D001.V34A.countGamma_eq_iff_affine Lemmarc.D001.V34A.stopped_parameter_eq_iff_affine Lemmarc.D001.V34A.stopped_parameter_lt_iff_not_affine Lemmarc.D001.V34A.stoppedGamma_eq_iff_affine Lemmarc.D001.V34A.stoppedGamma_lt_iff_not_affine Lemmarc.D001.V34A.stoppedStopLoss_eq_zero Lemmarc.D001.V34A.stopped_stopLoss_comparison Lemmarc.D001.V34A.plateauThreshold_one Lemmarc.D001.V34A.asymmetricRisk_eq_stopLoss Lemmarc.D001.V34A.maximum_le_one_iff Lemmarc.D001.V34A.stopped_asymmetric_comparison Lemmarc.D001.V34A.stopped_asymmetric_plateau_value Lemmarc.D001.V34A.stopped_asymmetric_plateau
-exit 0 (build/lemmarc-math001/v34a/structure/V34A-structure.ndjson)
-+ lake env leanchecker --from-export build/lemmarc-math001/v34a/structure/V34A-structure.ndjson
-exit 0 (discoveries/MATH-001/v34a/logs/structure/leanchecker.log)
-+ lake env lean4lean --import build/lemmarc-math001/v34a/structure/V34A-structure.ndjson
-exit 0 (discoveries/MATH-001/v34a/logs/structure/lean4lean.log)
+exit 0 (build/exports/v34a/structure/V34A-structure.ndjson)
++ lake env leanchecker --from-export build/exports/v34a/structure/V34A-structure.ndjson
+exit 0 (records/v34a/logs/structure/leanchecker.log)
++ lake env lean4lean --import build/exports/v34a/structure/V34A-structure.ndjson
+exit 0 (records/v34a/logs/structure/lean4lean.log)
 Export bytes: 306545805

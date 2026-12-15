@@ -1,4 +1,4 @@
-"""Verify the frozen Lemmarc MATH-001 proof package."""
+"""Verify the Lemmarc inverse-binomial proof package."""
 
 import argparse
 import hashlib

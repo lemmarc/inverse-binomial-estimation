@@ -1,26 +1,26 @@
 + lean --version
-exit 0 (discoveries/MATH-001/v34b/logs/family/toolchain.log)
+exit 0 (records/v34b/logs/family/toolchain.log)
 + git -C .lake/packages/mathlib rev-parse HEAD
-exit 0 (discoveries/MATH-001/v34b/logs/family/mathlib.log)
+exit 0 (records/v34b/logs/family/mathlib.log)
 + lake build +Lemmarc.D001.V34B.OptimalFamily
-exit 0 (build/lemmarc-math001/v34b/family/lake-build.log)
+exit 0 (build/exports/v34b/family/lake-build.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34B/Bounds.lean
-exit 0 (build/lemmarc-math001/v34b/family/Bounds.log)
+exit 0 (build/exports/v34b/family/Bounds.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34B/Risk.lean
-exit 0 (build/lemmarc-math001/v34b/family/Risk.log)
+exit 0 (build/exports/v34b/family/Risk.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34B/Quantile.lean
-exit 0 (build/lemmarc-math001/v34b/family/Quantile.log)
+exit 0 (build/exports/v34b/family/Quantile.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34B/Optimizer.lean
-exit 0 (build/lemmarc-math001/v34b/family/Optimizer.log)
+exit 0 (build/exports/v34b/family/Optimizer.log)
 + lake env lean -DwarningAsError=true Lemmarc/D001/V34B/OptimalFamily.lean
-exit 0 (build/lemmarc-math001/v34b/family/OptimalFamily.log)
-+ lake env lean -DwarningAsError=true build/lemmarc-math001/v34b/family/Inspect.lean
-exit 0 (discoveries/MATH-001/v34b/logs/family/Inspect.log)
+exit 0 (build/exports/v34b/family/OptimalFamily.log)
++ lake env lean -DwarningAsError=true build/exports/v34b/family/Inspect.lean
+exit 0 (records/v34b/logs/family/Inspect.log)
 Audited 19 elaborated theorem types and axiom reports.
 + lake env leanexport Lemmarc.D001.V34B.OptimalFamily -- Lemmarc.D001.V34B.gammaRisk_integrable Lemmarc.D001.V34B.family_risk_bounds Lemmarc.D001.V34B.gammaRisk_pos Lemmarc.D001.V34B.gamma_withDensity_inversePower Lemmarc.D001.V34B.gammaPayoff_setIntegral Lemmarc.D001.V34B.gammaRisk_split Lemmarc.D001.V34B.gammaRisk_of_numerator Lemmarc.D001.V34B.gammaRisk_reweight Lemmarc.D001.V34B.gammaRisk_integrable_pos Lemmarc.D001.V34B.gammaRisk_at_quantile Lemmarc.D001.V34B.gammaRisk_at_quantile_sub Lemmarc.D001.V34B.gammaRisk_one_at_quantile Lemmarc.D001.V34B.gammaRisk_mendoMedian Lemmarc.D001.V34B.gammaCDF_endpoints Lemmarc.D001.V34B.gammaQuantile_existsUnique Lemmarc.D001.V34B.asymmetricQuantile_existsUnique Lemmarc.D001.V34B.gammaRisk_support Lemmarc.D001.V34B.gammaRisk_strict_min Lemmarc.D001.V34B.optimalFamily
-exit 0 (build/lemmarc-math001/v34b/family/V34B-family.ndjson)
-+ lake env leanchecker --from-export build/lemmarc-math001/v34b/family/V34B-family.ndjson
-exit 0 (discoveries/MATH-001/v34b/logs/family/leanchecker.log)
-+ lake env lean4lean --import build/lemmarc-math001/v34b/family/V34B-family.ndjson
-exit 0 (discoveries/MATH-001/v34b/logs/family/lean4lean.log)
+exit 0 (build/exports/v34b/family/V34B-family.ndjson)
++ lake env leanchecker --from-export build/exports/v34b/family/V34B-family.ndjson
+exit 0 (records/v34b/logs/family/leanchecker.log)
++ lake env lean4lean --import build/exports/v34b/family/V34B-family.ndjson
+exit 0 (records/v34b/logs/family/lean4lean.log)
 Export bytes: 314579333
